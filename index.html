@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Семантичний каталог порід тварин із зазначенням розмірної групи, середньої ваги, тривалості життя, опису характеру та ознаки гіпоалергенності.">
+  <title>ЛапаДовідник - каталог порід тварин</title>
+  <!-- Стилі та сценарії буде підключено в наступних лабораторних роботах -->
+</head>
+<body>
+  <header id="site-header" class="site-header">
+    <h1>ЛапаДовідник - каталог порід тварин</h1>
+    <p>Довідник популярних порід собак і котів із характеристиками розміру, ваги, тривалості життя та характеру.</p>
+    <nav id="main-nav" class="main-nav" aria-label="Головна навігація">
+      <ul>
+        <li><a href="#filters">Фільтри</a></li>
+        <li><a href="#catalog">Каталог порід</a></li>
+        <li><a href="#reference">Довідка</a></li>
+        <li><a href="#contacts">Контакти</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="main-content">
+    <section id="filters" class="filters-section" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">Фільтр та сортування</h2>
+      <form id="catalog-filters" class="filters-form" action="#catalog" method="get">
+        <p>
+          <label for="search-input">Пошук за назвою:</label>
+          <input id="search-input" name="q" type="search" placeholder="Наприклад, бігль або пудель">
+        </p>
+        <p>
+          <label for="size-filter">Розмірна група:</label>
+          <select id="size-filter" name="size">
+            <option value="">Усі групи</option>
+            <option value="small">Мала (до 10 кг)</option>
+            <option value="medium">Середня (10-25 кг)</option>
+            <option value="large">Велика (понад 25 кг)</option>
+          </select>
+        </p>
+        <p>
+          <input id="hypoallergenic-filter" name="hypoallergenic" type="checkbox" value="true">
+          <label for="hypoallergenic-filter">Лише гіпоалергенні породи</label>
+        </p>
+        <p>
+          <label for="sort-select">Сортувати за:</label>
+          <select id="sort-select" name="sort">
+            <option value="name-asc">Назвою (А-Я)</option>
+            <option value="weight-asc">Вагою (за зростанням)</option>
+            <option value="weight-desc">Вагою (за спаданням)</option>
+            <option value="date-desc">Датою оновлення (спочатку новіші)</option>
+          </select>
+        </p>
+        <p>
+          <button id="apply-filters" type="submit">Застосувати</button>
+          <button id="reset-filters" type="reset">Скинути</button>
+        </p>
+      </form>
+    </section>
+
+    <section id="catalog" class="catalog-section" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">Каталог порід</h2>
+      <p id="catalog-summary" class="catalog-summary">
+        Показано порід: <data id="catalog-count" value="6">6</data>.
+        Останнє оновлення: <time datetime="2026-12-25">25 грудня 2026 року</time>.
+      </p>
+
+      <ul id="breed-list" class="breed-list">
+        <li class="breed-item">
+          <article id="breed-bichon-frise" class="breed-card" data-category="small" data-weight="5.5" data-hypoallergenic="true">
+            <h3>Бішон фрізе</h3>
+            <img
+              src="./images/breeds/bichon-frise-800.jpg"
+              srcset="./images/breeds/bichon-frise-480.jpg 480w, ./images/breeds/bichon-frise-800.jpg 800w"
+              sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              width="800"
+              height="600"
+              alt="Білий кучерявий пес породи бішон фрізе, що стоїть на світлому фоні"
+              title="Бішон фрізе - мала гіпоалергенна порода собак"
+              fetchpriority="high">
+            <dl class="breed-meta">
+              <dt>Вид</dt>
+              <dd>Собака</dd>
+              <dt>Розмірна група</dt>
+              <dd>Мала</dd>
+              <dt>Середня вага</dt>
+              <dd><data value="5.5">5,5 кг</data></dd>
+              <dt>Очікувана тривалість життя</dt>
+              <dd>12-15 років</dd>
+              <dt>Гіпоалергенна</dt>
+              <dd>Так</dd>
+              <dt>Додано до каталогу</dt>
+              <dd><time datetime="2026-12-20">20 грудня 2026 року</time></dd>
+            </dl>
+            <p class="breed-description">Життєрадісна, лагідна та товариська порода, яка добре ладнає з дітьми й іншими тваринами. Потребує регулярної уваги та догляду за кучерявою шерстю.</p>
+          </article>
+        </li>
+
+        <li class="breed-item">
+          <article id="breed-siamese-cat" class="breed-card" data-category="small" data-weight="4.0" data-hypoallergenic="false">
+            <h3>Сіамська кішка</h3>
+            <img
+              src="./images/breeds/siamese-cat-800.jpg"
+              srcset="./images/breeds/siamese-cat-480.jpg 480w, ./images/breeds/siamese-cat-800.jpg 800w"
+              sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              width="800"
+              height="600"
+              alt="Сіамська кішка зі світлою шерстю, темними вушками та блакитними очима"
+              title="Сіамська кішка - мала порода котів"
+              loading="lazy">
+            <dl class="breed-meta">
+              <dt>Вид</dt>
+              <dd>Кіт</dd>
+              <dt>Розмірна група</dt>
+              <dd>Мала</dd>
+              <dt>Середня вага</dt>
+              <dd><data value="4.0">4 кг</data></dd>
+              <dt>Очікувана тривалість життя</dt>
+              <dd>15-20 років</dd>
+              <dt>Гіпоалергенна</dt>
+              <dd>Ні</dd>
+              <dt>Додано до каталогу</dt>
+              <dd><time datetime="2026-12-21">21 грудня 2026 року</time></dd>
+            </dl>
+            <p class="breed-description">Допитлива, розумна та дуже говірка кішка, яка сильно прив’язується до господаря. Любить активні ігри й не переносить тривалої самотності.</p>
+          </article>
+        </li>
+
+        <li class="breed-item">
+          <article id="breed-medium-poodle" class="breed-card" data-category="medium" data-weight="12.0" data-hypoallergenic="true">
+            <h3>Середній пудель</h3>
+            <img
+              src="./images/breeds/medium-poodle-800.jpg"
+              srcset="./images/breeds/medium-poodle-480.jpg 480w, ./images/breeds/medium-poodle-800.jpg 800w"
+              sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              width="800"
+              height="600"
+              alt="Собака породи середній пудель із густою кучерявою шерстю абрикосового кольору"
+              title="Середній пудель - середня гіпоалергенна порода собак"
+              loading="lazy">
+            <dl class="breed-meta">
+              <dt>Вид</dt>
+              <dd>Собака</dd>
+              <dt>Розмірна група</dt>
+              <dd>Середня</dd>
+              <dt>Середня вага</dt>
+              <dd><data value="12.0">12 кг</data></dd>
+              <dt>Очікувана тривалість життя</dt>
+              <dd>12-15 років</dd>
+              <dt>Гіпоалергенна</dt>
+              <dd>Так</dd>
+              <dt>Додано до каталогу</dt>
+              <dd><time datetime="2026-12-22">22 грудня 2026 року</time></dd>
+            </dl>
+            <p class="breed-description">Врівноважений і кмітливий собака, який легко навчається новим командам. Добре пристосовується до життя у квартирі за умови щоденних прогулянок і розумових навантажень.</p>
+          </article>
+        </li>
+
+        <li class="breed-item">
+          <article id="breed-beagle" class="breed-card" data-category="medium" data-weight="11.5" data-hypoallergenic="false">
+            <h3>Бігль</h3>
+            <img
+              src="./images/breeds/beagle-800.jpg"
+              srcset="./images/breeds/beagle-480.jpg 480w, ./images/breeds/beagle-800.jpg 800w"
+              sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              width="800"
+              height="600"
+              alt="Триколірний бігль із довгими м’якими вухами на зеленому газоні"
+              title="Бігль - середня порода собак"
+              loading="lazy">
+            <dl class="breed-meta">
+              <dt>Вид</dt>
+              <dd>Собака</dd>
+              <dt>Розмірна група</dt>
+              <dd>Середня</dd>
+              <dt>Середня вага</dt>
+              <dd><data value="11.5">11,5 кг</data></dd>
+              <dt>Очікувана тривалість життя</dt>
+              <dd>12-15 років</dd>
+              <dt>Гіпоалергенна</dt>
+              <dd>Ні</dd>
+              <dt>Додано до каталогу</dt>
+              <dd><time datetime="2026-12-23">23 грудня 2026 року</time></dd>
+            </dl>
+            <p class="breed-description">Енергійний, доброзичливий і допитливий мисливський собака з розвиненим нюхом. Потребує активних прогулянок на свіжому повітрі та терплячого дресирування.</p>
+          </article>
+        </li>
+
+        <li class="breed-item">
+          <article id="breed-giant-schnauzer" class="breed-card" data-category="large" data-weight="38.0" data-hypoallergenic="true">
+            <h3>Різеншнауцер</h3>
+            <img
+              src="./images/breeds/giant-schnauzer-800.jpg"
+              srcset="./images/breeds/giant-schnauzer-480.jpg 480w, ./images/breeds/giant-schnauzer-800.jpg 800w"
+              sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              width="800"
+              height="600"
+              alt="Чорний різеншнауцер із густою бородою та виразними бровами"
+              title="Різеншнауцер - велика гіпоалергенна порода собак"
+              loading="lazy">
+            <dl class="breed-meta">
+              <dt>Вид</dt>
+              <dd>Собака</dd>
+              <dt>Розмірна група</dt>
+              <dd>Велика</dd>
+              <dt>Середня вага</dt>
+              <dd><data value="38.0">38 кг</data></dd>
+              <dt>Очікувана тривалість життя</dt>
+              <dd>12-15 років</dd>
+              <dt>Гіпоалергенна</dt>
+              <dd>Так</dd>
+              <dt>Додано до каталогу</dt>
+              <dd><time datetime="2026-12-24">24 грудня 2026 року</time></dd>
+            </dl>
+            <p class="breed-description">Відданий, спокійний і пильний собака-охоронець із високим рівнем інтелекту. Потребує послідовної соціалізації, регулярних тренувань та значної фізичної активності.</p>
+          </article>
+        </li>
+
+        <li class="breed-item">
+          <article id="breed-golden-retriever" class="breed-card" data-category="large" data-weight="30.0" data-hypoallergenic="false">
+            <h3>Золотистий ретривер</h3>
+            <img
+              src="./images/breeds/golden-retriever-800.jpg"
+              srcset="./images/breeds/golden-retriever-480.jpg 480w, ./images/breeds/golden-retriever-800.jpg 800w"
+              sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              width="800"
+              height="600"
+              alt="Золотистий ретривер із довгою світло-золотою шерстю, що сидить на траві"
+              title="Золотистий ретривер - велика порода собак"
+              loading="lazy">
+            <dl class="breed-meta">
+              <dt>Вид</dt>
+              <dd>Собака</dd>
+              <dt>Розмірна група</dt>
+              <dd>Велика</dd>
+              <dt>Середня вага</dt>
+              <dd><data value="30.0">30 кг</data></dd>
+              <dt>Очікувана тривалість життя</dt>
+              <dd>10-12 років</dd>
+              <dt>Гіпоалергенна</dt>
+              <dd>Ні</dd>
+              <dt>Додано до каталогу</dt>
+              <dd><time datetime="2026-12-25">25 грудня 2026 року</time></dd>
+            </dl>
+            <p class="breed-description">Доброзичлива, терпляча та слухняна сімейна порода. Добре піддається навчанню й охоче проводить час в активних іграх на природі.</p>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <aside id="reference" class="reference-aside" aria-labelledby="reference-heading">
+    <h2 id="reference-heading">Довідкова інформація</h2>
+    <section aria-labelledby="size-groups-heading">
+      <h3 id="size-groups-heading">Розмірні групи в каталозі</h3>
+      <ul>
+        <li>Мала: середня вага дорослої тварини до <data value="10">10 кг</data>.</li>
+        <li>Середня: середня вага від <data value="10">10</data> до <data value="25">25 кг</data>.</li>
+        <li>Велика: середня вага понад <data value="25">25 кг</data>.</li>
+      </ul>
+    </section>
+    <section aria-labelledby="hypo-note-heading">
+      <h3 id="hypo-note-heading">Примітка про гіпоалергенність</h3>
+      <p>Жодна порода не є на сто відсотків безалергенною. Позначка «гіпоалергенна» означає, що тварина зазвичай менше линяє та виділяє меншу кількість лупи, однак перед вибором улюбленця варто проконсультуватися з лікарем.</p>
+    </section>
+  </aside>
+
+  <footer id="contacts" class="site-footer">
+    <p>Контактна пошта: <a href="mailto:breeds.catalog@example.com">breeds.catalog@example.com</a></p>
+    <p>Автор навчального проєкту: Гиренко Ілля, група ІН-41.1, Сумський державний університет.</p>
+    <p>&copy; <time datetime="2026">2026</time> ЛапаДовідник. Усі матеріали підготовлено для навчальних цілей.</p>
+  </footer>
+</body>
+</html>
