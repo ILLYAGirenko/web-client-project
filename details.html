@@ -33,6 +33,7 @@
         <li><a href="#description">Опис породи</a></li>
         <li><a href="#traits">Характеристики</a></li>
         <li><a href="#measurements">Розміри за статтю</a></li>
+        <li><a href="#review">Відгук</a></li>
       </ul>
     </nav>
 
@@ -101,10 +102,77 @@
         </tbody>
       </table>
     </section>
+    <section id="review" aria-labelledby="review-heading">
+      <h2 id="review-heading">Відгук</h2>
+      <p>Для навчальної перевірки використовуйте вигадані дані. Вони з’являться в адресі сторінки. Відгук не публікується, запит не обробляється.</p>
+      <form id="review-form" action="./details.html#review" method="get">
+        <fieldset>
+          <legend>Контактні дані</legend>
+          <p>
+            <label for="visitor-name">Ім’я</label>
+            <input id="visitor-name" name="visitorName" type="text" autocomplete="name" required maxlength="80">
+          </p>
+          <p>
+            <label for="email">Електронна пошта</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </p>
+          <p>
+            <label for="phone">Телефон (необов’язково)</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-hint" pattern="[+][1-9][0-9]{7,14}">
+            <small id="phone-hint">Введіть + і від 8 до 15 цифр без пробілів. Наприклад, +380501234567.</small>
+          </p>
+        </fieldset>
+        <fieldset>
+          <legend>Оцініть корисність опису від 1 до 5</legend>
+          <input id="rating-1" name="rating" type="radio" value="1" required>
+          <label for="rating-1">1</label>
+          <input id="rating-2" name="rating" type="radio" value="2" required>
+          <label for="rating-2">2</label>
+          <input id="rating-3" name="rating" type="radio" value="3" required>
+          <label for="rating-3">3</label>
+          <input id="rating-4" name="rating" type="radio" value="4" required>
+          <label for="rating-4">4</label>
+          <input id="rating-5" name="rating" type="radio" value="5" required>
+          <label for="rating-5">5</label>
+        </fieldset>
+        <p>
+          <label for="comment">Коментар (10–1000 символів)</label>
+          <textarea id="comment" name="comment" rows="4" cols="40" minlength="10" maxlength="1000" required></textarea>
+        </p>
+        <fieldset>
+          <legend>Запит на консультацію (за бажанням)</legend>
+          <p>
+            <input id="consultation" name="consultation" type="checkbox" value="true">
+            <label for="consultation">Хочу отримати консультацію про золотистого ретривера</label>
+          </p>
+          <p>
+            <label for="topic">Тема консультації</label>
+            <input id="topic" name="topic" type="text" list="topics" maxlength="100">
+            <datalist id="topics">
+              <option value="Догляд за шерстю"></option>
+              <option value="Харчування"></option>
+              <option value="Прогулянки та тренування"></option>
+            </datalist>
+          </p>
+          <p>
+            <label for="contact-date">Бажана дата зв’язку</label>
+            <input id="contact-date" name="contactDate" type="date">
+          </p>
+        </fieldset>
+        <p>
+          <input id="consent" name="consent" type="checkbox" value="true" required aria-describedby="rules">
+          <label for="consent">Погоджуюся з правилами публікації</label>
+          <small id="rules">Пишіть про породу без образ і не вказуйте особистих даних у коментарі.</small>
+        </p>
+        <button type="submit">Надіслати відгук</button>
+        <button type="reset">Очистити</button>
+      </form>
+    </section>
     <p><a href="./index.html#breed-golden-retriever">Повернутися до картки в каталозі</a></p>
   </main>
 
   <footer id="contacts" class="site-footer">
+    <p><a href="./admin.html">Адміністрування</a></p>
     <address>
       <p>Контактна пошта: <a href="mailto:breeds.catalog@example.com">breeds.catalog@example.com</a></p>
       <p>Автор навчального проєкту: Гиренко Ілля, група ІН-41.1, Сумський державний університет.</p>
