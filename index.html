@@ -5,23 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Семантичний каталог порід тварин із зазначенням розмірної групи, середньої ваги, тривалості життя, опису характеру та ознаки гіпоалергенності.">
   <title>ЛапаДовідник - каталог порід тварин</title>
-  <!-- Стилі та сценарії буде підключено в наступних лабораторних роботах -->
+  <link rel="icon" href="./favicon.ico">
 </head>
 <body>
   <header id="site-header" class="site-header">
-    <h1>ЛапаДовідник - каталог порід тварин</h1>
-    <p>Довідник популярних порід собак і котів із характеристиками розміру, ваги, тривалості життя та характеру.</p>
-    <nav id="main-nav" class="main-nav" aria-label="Головна навігація">
+    <p><strong>ЛапаДовідник</strong></p>
+    <nav id="main-nav" class="main-nav" aria-label="Основна навігація">
       <ul>
-        <li><a href="#filters">Фільтри</a></li>
-        <li><a href="#catalog">Каталог порід</a></li>
-        <li><a href="#reference">Довідка</a></li>
-        <li><a href="#contacts">Контакти</a></li>
+        <li><a href="./index.html" aria-current="page">Каталог порід</a></li>
+        <li><a href="./details.html">Золотистий ретривер</a></li>
+        <li><a href="./about.html">Про проєкт</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main-content" class="main-content">
+    <h1>Каталог порід тварин</h1>
+    <p>Порівнюйте породи собак і котів за розміром, вагою, тривалістю життя та характером.</p>
+    <p><a href="#filters">Фільтри</a> · <a href="#catalog">Каталог</a> · <a href="#reference">Довідка</a> · <a href="#contacts">Контакти</a></p>
+
     <section id="filters" class="filters-section" aria-labelledby="filters-heading">
       <h2 id="filters-heading">Фільтр та сортування</h2>
       <form id="catalog-filters" class="filters-form" action="#catalog" method="get">
@@ -68,7 +70,7 @@
       <ul id="breed-list" class="breed-list">
         <li class="breed-item">
           <article id="breed-bichon-frise" class="breed-card" data-category="small" data-weight="5.5" data-hypoallergenic="true">
-            <h3>Бішон фрізе</h3>
+            <h3><a href="./details.html">Бішон фрізе</a></h3>
             <img
               src="./images/breeds/bichon-frise-800.jpg"
               srcset="./images/breeds/bichon-frise-480.jpg 480w, ./images/breeds/bichon-frise-800.jpg 800w"
@@ -98,7 +100,7 @@
 
         <li class="breed-item">
           <article id="breed-siamese-cat" class="breed-card" data-category="small" data-weight="4.0" data-hypoallergenic="false">
-            <h3>Сіамська кішка</h3>
+            <h3><a href="./details.html">Сіамська кішка</a></h3>
             <img
               src="./images/breeds/siamese-cat-800.jpg"
               srcset="./images/breeds/siamese-cat-480.jpg 480w, ./images/breeds/siamese-cat-800.jpg 800w"
@@ -128,7 +130,7 @@
 
         <li class="breed-item">
           <article id="breed-medium-poodle" class="breed-card" data-category="medium" data-weight="12.0" data-hypoallergenic="true">
-            <h3>Середній пудель</h3>
+            <h3><a href="./details.html">Середній пудель</a></h3>
             <img
               src="./images/breeds/medium-poodle-800.jpg"
               srcset="./images/breeds/medium-poodle-480.jpg 480w, ./images/breeds/medium-poodle-800.jpg 800w"
@@ -158,7 +160,7 @@
 
         <li class="breed-item">
           <article id="breed-beagle" class="breed-card" data-category="medium" data-weight="11.5" data-hypoallergenic="false">
-            <h3>Бігль</h3>
+            <h3><a href="./details.html">Бігль</a></h3>
             <img
               src="./images/breeds/beagle-800.jpg"
               srcset="./images/breeds/beagle-480.jpg 480w, ./images/breeds/beagle-800.jpg 800w"
@@ -188,7 +190,7 @@
 
         <li class="breed-item">
           <article id="breed-giant-schnauzer" class="breed-card" data-category="large" data-weight="38.0" data-hypoallergenic="true">
-            <h3>Різеншнауцер</h3>
+            <h3><a href="./details.html">Різеншнауцер</a></h3>
             <img
               src="./images/breeds/giant-schnauzer-800.jpg"
               srcset="./images/breeds/giant-schnauzer-480.jpg 480w, ./images/breeds/giant-schnauzer-800.jpg 800w"
@@ -218,7 +220,7 @@
 
         <li class="breed-item">
           <article id="breed-golden-retriever" class="breed-card" data-category="large" data-weight="30.0" data-hypoallergenic="false">
-            <h3>Золотистий ретривер</h3>
+            <h3><a href="./details.html">Золотистий ретривер</a></h3>
             <img
               src="./images/breeds/golden-retriever-800.jpg"
               srcset="./images/breeds/golden-retriever-480.jpg 480w, ./images/breeds/golden-retriever-800.jpg 800w"
@@ -266,8 +268,10 @@
   </aside>
 
   <footer id="contacts" class="site-footer">
-    <p>Контактна пошта: <a href="mailto:breeds.catalog@example.com">breeds.catalog@example.com</a></p>
-    <p>Автор навчального проєкту: Гиренко Ілля, група ІН-41.1, Сумський державний університет.</p>
+    <address>
+      <p>Контактна пошта: <a href="mailto:breeds.catalog@example.com">breeds.catalog@example.com</a></p>
+      <p>Автор навчального проєкту: Гиренко Ілля, група ІН-41.1, Сумський державний університет.</p>
+    </address>
     <p>&copy; <time datetime="2026">2026</time> ЛапаДовідник. Усі матеріали підготовлено для навчальних цілей.</p>
   </footer>
 </body>
