@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Адміністрування — ЛапаДовідник</title>
+  <link rel="icon" href="./favicon.ico">
+</head>
+<body>
+  <header id="site-header" class="site-header">
+    <p><strong>ЛапаДовідник</strong></p>
+    <nav id="main-nav" class="main-nav" aria-label="Основна навігація">
+      <ul>
+        <li><a href="./index.html">Каталог порід</a></li>
+        <li><a href="./details.html">Золотистий ретривер</a></li>
+        <li><a href="./about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="main-content">
+    <h1>Адміністрування</h1>
+    <p>Це навчальна імітація керування каталогом. Дані не зберігаються. Усі посилання відкривають один приклад редагування породи «Бішон фрізе».</p>
+    <p><a href="#add-breed">Додати породу</a></p>
+    <table>
+      <caption>Породи в каталозі</caption>
+      <thead>
+        <tr>
+          <th scope="col">Назва</th>
+          <th scope="col">Розмірна група</th>
+          <th scope="col">Середня вага, кг</th>
+          <th scope="col">Гіпоалергенна</th>
+          <th scope="col">Дії</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Бішон фрізе</th>
+          <td>Мала</td>
+          <td>5,5</td>
+          <td>Так</td>
+          <td><a href="./admin-edit.html">Редагувати: Бішон фрізе</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Сіамська кішка</th>
+          <td>Мала</td>
+          <td>4,0</td>
+          <td>Ні</td>
+          <td><a href="./admin-edit.html">Редагувати: Сіамська кішка</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Середній пудель</th>
+          <td>Середня</td>
+          <td>12,0</td>
+          <td>Так</td>
+          <td><a href="./admin-edit.html">Редагувати: Середній пудель</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Бігль</th>
+          <td>Середня</td>
+          <td>11,5</td>
+          <td>Ні</td>
+          <td><a href="./admin-edit.html">Редагувати: Бігль</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Різеншнауцер</th>
+          <td>Велика</td>
+          <td>38,0</td>
+          <td>Так</td>
+          <td><a href="./admin-edit.html">Редагувати: Різеншнауцер</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Золотистий ретривер</th>
+          <td>Велика</td>
+          <td>30,0</td>
+          <td>Ні</td>
+          <td><a href="./admin-edit.html">Редагувати: Золотистий ретривер</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="add-breed">Додавання породи</h2>
+    <form id="admin-form" action="./admin.html" method="get">
+      <fieldset>
+        <legend>Основні дані</legend>
+        <p>
+          <label for="title">Назва породи</label>
+          <input id="title" name="title" type="text" required minlength="2" maxlength="80">
+        </p>
+        <p>
+          <label for="code">Код породи</label>
+          <input id="code" name="code" type="text" required maxlength="50" pattern="[a-z0-9]+(-[a-z0-9]+)*" aria-describedby="code-hint">
+          <small id="code-hint">Малі латинські літери й цифри, між словами один дефіс. Наприклад, bichon-frise.</small>
+        </p>
+        <p>
+          <label for="species">Вид</label>
+          <select id="species" name="species" required>
+            <option value="">Оберіть зі списку</option>
+            <option value="dog">Собака</option>
+            <option value="cat">Кіт</option>
+          </select>
+        </p>
+        <p>
+          <label for="image">Фото (необов’язково)</label>
+          <input id="image" name="image" type="file" accept="image/jpeg,image/webp" aria-describedby="image-hint">
+          <small id="image-hint">Оберіть JPEG або WebP. У запиті буде лише назва файлу.</small>
+        </p>
+        <p>
+          <label for="addedAt">Дата додавання</label>
+          <input id="addedAt" name="addedAt" type="date" min="2000-01-01" max="2099-12-31" required>
+        </p>
+      </fieldset>
+      <fieldset>
+        <legend>Характеристики та опис</legend>
+        <p>
+          <label for="category">Розмірна група</label>
+          <select id="category" name="category" required>
+            <option value="">Оберіть зі списку</option>
+            <option value="small">Мала (до 10 кг включно)</option>
+            <option value="medium">Середня (понад 10 і до 25 кг включно)</option>
+            <option value="large">Велика (понад 25 кг)</option>
+          </select>
+        </p>
+        <p>
+          <label for="weight">Середня вага, кг</label>
+          <input id="weight" name="weight" type="number" min="0.1" max="150" step="0.1" required aria-describedby="weight-hint">
+          <small id="weight-hint">Від 0,1 до 150 кг із кроком 0,1 кг.</small>
+        </p>
+        <p>
+          <label for="lifeMin">Очікувана тривалість життя, від (років)</label>
+          <input id="lifeMin" name="lifeMin" type="number" min="1" max="40" step="1" required>
+        </p>
+        <p>
+          <label for="lifeMax">Очікувана тривалість життя, до (років)</label>
+          <input id="lifeMax" name="lifeMax" type="number" min="1" max="40" step="1" required>
+        </p>
+        <p>
+          <label for="description">Опис характеру (10–1000 символів)</label>
+          <textarea id="description" name="description" rows="4" cols="40" required minlength="10" maxlength="1000"></textarea>
+        </p>
+        <p>
+          <label for="hypoallergenic">Гіпоалергенна порода</label>
+          <input id="hypoallergenic" name="hypoallergenic" type="checkbox" value="true">
+        </p>
+      </fieldset>
+      <button type="submit">Додати</button>
+      <button type="reset">Очистити</button>
+    </form>
+  </main>
+
+  <aside id="reference" class="reference-aside" aria-labelledby="reference-heading">
+    <h2 id="reference-heading">Довідкова інформація</h2>
+    <section aria-labelledby="size-groups-heading">
+      <h3 id="size-groups-heading">Розмірні групи в каталозі</h3>
+      <ul>
+        <li>Мала: середня вага дорослої тварини до <data value="10">10 кг</data>.</li>
+        <li>Середня: середня вага від <data value="10">10</data> до <data value="25">25 кг</data>.</li>
+        <li>Велика: середня вага понад <data value="25">25 кг</data>.</li>
+      </ul>
+    </section>
+    <section aria-labelledby="hypo-note-heading">
+      <h3 id="hypo-note-heading">Примітка про гіпоалергенність</h3>
+      <p>Жодна порода не є на сто відсотків безалергенною. Позначка «гіпоалергенна» означає, що тварина зазвичай менше линяє та виділяє меншу кількість лупи, однак перед вибором улюбленця варто проконсультуватися з лікарем.</p>
+    </section>
+  </aside>
+
+  <footer id="contacts" class="site-footer">
+    <p><a href="./admin.html">Адміністрування</a></p>
+    <address>
+      <p>Контактна пошта: <a href="mailto:breeds.catalog@example.com">breeds.catalog@example.com</a></p>
+      <p>Автор навчального проєкту: Гиренко Ілля, група ІН-41.1, Сумський державний університет.</p>
+    </address>
+    <p>&copy; <time datetime="2026">2026</time> ЛапаДовідник. Усі матеріали підготовлено для навчальних цілей.</p>
+  </footer>
+</body>
+</html>
