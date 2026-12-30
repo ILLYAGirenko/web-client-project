@@ -229,6 +229,18 @@
   .chips label:hover { box-shadow: 0 0 0 2px var(--hover); }
   .chips input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 3px; }
 
+  .catalog-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-s) var(--space-m);
+    background: var(--sage);
+    padding: var(--space-m);
+    border-radius: var(--radius-card);
+  }
+
+  .catalog-stats dt { margin: 0; }
+  .catalog-stats dd { margin: 0; font-weight: 600; }
+
   .breed-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));

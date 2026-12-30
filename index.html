@@ -76,11 +76,22 @@
 
     <section id="catalog" class="catalog-section" aria-labelledby="catalog-heading">
       <h2 id="catalog-heading">Каталог порід</h2>
-      <p id="catalog-summary" class="catalog-summary">
+      <p id="catalog-summary" class="catalog-summary" aria-live="polite" aria-atomic="true">
         Показано порід: <data id="catalog-count" value="0">0</data>.
         Останнє оновлення: <time datetime="2026-12-30">30 грудня 2026 року</time>.
       </p>
 
+      <h3>Статистика відібраних порід</h3>
+      <dl id="catalog-stats" class="catalog-stats">
+        <div><dt>Середня вага</dt><dd data-stat="average">—</dd></div>
+        <div><dt>Найлегша порода</dt><dd data-stat="lightest">—</dd></div>
+        <div><dt>Найважча порода</dt><dd data-stat="heaviest">—</dd></div>
+        <div><dt>Гіпоалергенних порід</dt><dd data-stat="hypoallergenic">0</dd></div>
+        <div><dt>Мала група</dt><dd data-stat="small">0</dd></div>
+        <div><dt>Середня група</dt><dd data-stat="medium">0</dd></div>
+        <div><dt>Велика група</dt><dd data-stat="large">0</dd></div>
+        <div><dt>Без визначеної групи</dt><dd data-stat="unassigned">0</dd></div>
+      </dl>
       <noscript>Щоб переглянути породи, увімкніть JavaScript.</noscript>
       <ul id="breed-list" class="breed-list"></ul>
       <template id="breed-template">

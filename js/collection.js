@@ -35,3 +35,23 @@ export function applyFilters(items, state) {
     .filter(item => !state.hypoallergenic || item.hypoallergenic)
     .toSorted(getComparator(state.sort));
 }
+
+export function calculateStats(items) {
+  const { sum, ...stats } = items.reduce((result, item) => {
+    result.count++;
+    result.sum += item.weight;
+    if (item.hypoallergenic) result.hypoallergenic++;
+    if (!result.lightest || item.weight < result.lightest.weight) result.lightest = item;
+    if (!result.heaviest || item.weight > result.heaviest.weight) result.heaviest = item;
+    return result;
+  }, { count: 0, sum: 0, lightest: null, heaviest: null, hypoallergenic: 0 });
+
+  return { ...stats, average: stats.count ? sum / stats.count : null };
+}
+
+export function countByCategory(items) {
+  return items.reduce((counts, item) => {
+    counts[item.category]++;
+    return counts;
+  }, { small: 0, medium: 0, large: 0, unassigned: 0 });
+}
