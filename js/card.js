@@ -18,9 +18,11 @@ export function createCard(item, template, priority) {
   find("h3").textContent = item.title;
   find(".breed-card__allergy").textContent = `Гіпоалергенна: ${item.hypoallergenic ? "так" : "ні"}`;
   const description = find(".breed-description");
-  description.id = `description-${item.id}`;
   description.textContent = item.description;
-  find('[data-action="toggle-description"]').setAttribute("aria-controls", description.id);
+  const toggle = entry.querySelector('[data-action="toggle-description"]');
+  if (!toggle) return entry;
+  description.id = `description-${item.id}`;
+  toggle.setAttribute("aria-controls", description.id);
   const link = find("a");
   link.href = buildDetailsUrl(item.id, template.baseURI);
   link.setAttribute("aria-label", `Детальніше про породу — ${item.title}`);

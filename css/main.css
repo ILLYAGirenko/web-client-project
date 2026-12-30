@@ -480,4 +480,18 @@
   .choice label { flex: 1; }
   .choice .field-error { flex-basis: 100%; }
   fieldset > .field-error { grid-column: 1 / -1; }
+  .preview-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-m);
+    align-items: start;
+  }
+  .preview-content .breed-list { grid-template-columns: minmax(0, 1fr); }
+  .preview-content pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--surface);
+    padding: var(--space-m);
+    border-radius: var(--radius);
+  }
 }

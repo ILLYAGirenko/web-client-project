@@ -6,6 +6,7 @@
   <title>Адміністрування — ЛапаДовідник</title>
   <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="./css/main.css">
+  <script type="module" src="./js/admin-page.js"></script>
 </head>
 <body>
   <header id="site-header" class="site-header">
@@ -172,6 +173,35 @@
         <button type="reset">Очистити</button>
       </div>
     </form>
+    <section id="preview" tabindex="-1" aria-labelledby="preview-title" hidden>
+      <h2 id="preview-title">Попередній перегляд</h2>
+      <div class="preview-content">
+        <ul class="breed-list"></ul>
+        <pre></pre>
+      </div>
+      <template id="breed-template">
+        <li class="breed-item">
+          <article class="breed-card">
+            <h3 class="breed-card__title">Назва породи</h3>
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="800" height="600" alt="">
+            <span class="breed-card__size size"></span>
+            <dl class="breed-meta">
+              <dt>Вид</dt>
+              <dd class="species"></dd>
+              <dt>Очікувана тривалість життя</dt>
+              <dd class="life"></dd>
+              <dt>Додано до каталогу</dt>
+              <dd><time></time></dd>
+            </dl>
+            <p class="breed-description"></p>
+            <div class="breed-card__bottom">
+              <p>Середня вага <data value=""></data></p>
+              <p class="breed-card__allergy"></p>
+            </div>
+          </article>
+        </li>
+      </template>
+    </section>
   </main>
 
   <aside id="reference" class="reference-aside" aria-labelledby="reference-heading">

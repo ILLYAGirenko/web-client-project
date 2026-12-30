@@ -16,8 +16,16 @@ export function fillBreed(root, item, priority) {
   image.title = item.title;
   if (priority) image.fetchPriority = "high";
   else image.loading = "lazy";
-  image.srcset = `${path}-480.jpg 480w, ${path}-800.jpg 800w`;
-  image.src = `${path}-800.jpg`;
+  if (item.previewImage === null) {
+    const placeholder = image.ownerDocument.createElement("p");
+    placeholder.textContent = "Фото не додано";
+    image.replaceWith(placeholder);
+  } else if (item.previewImage) {
+    image.src = item.previewImage;
+  } else {
+    image.srcset = `${path}-480.jpg 480w, ${path}-800.jpg 800w`;
+    image.src = `${path}-800.jpg`;
+  }
 
   find(".species").textContent = item.species === "dog" ? "Собака" : "Кішка";
   find(".size").textContent = sizes[item.category];
