@@ -1,8 +1,9 @@
+import { requireElement } from "./dom.js";
 import { bindValidation } from "./form-validation.js";
 
-export function setupFeedback(form, id) {
-  form.elements.namedItem("id").value = id;
-  const status = document.querySelector("#review-status");
+export function setupFeedback(form: HTMLFormElement, id: string) {
+  requireElement(form, '[name="id"]', HTMLInputElement).value = id;
+  const status = requireElement(form.ownerDocument, "#review-status", HTMLElement);
   bindValidation(form, {}, () => {
     form.reset();
     status.textContent = "Дякуємо! Відгук успішно перевірено. У навчальному режимі дані не зберігаються.";

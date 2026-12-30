@@ -1,1 +1,1 @@
-{"version":3,"file":"admin-page.js","sources":["../src/admin-page.js"],"names":[],"mappings":"AAAA,OAAO,EAAE,MAAM,EAAE,MAAM,WAAW,CAAC;AACnC,OAAO,EAAE,UAAU,EAAE,MAAM,gBAAgB,CAAC;AAE5C,UAAU,CAAC,QAAQ,CAAC,aAAa,CAAC,aAAa,CAAC,EAAE,MAAM,CAAC,CAAC"}
+{"version":3,"file":"admin-page.js","sources":["../src/admin-page.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,cAAc,EAAE,MAAM,UAAU,CAAC;AAC1C,OAAO,EAAE,MAAM,EAAE,MAAM,WAAW,CAAC;AACnC,OAAO,EAAE,UAAU,EAAE,MAAM,gBAAgB,CAAC;AAE5C,UAAU,CAAC,cAAc,CAAC,QAAQ,EAAE,aAAa,EAAE,eAAe,CAAC,EAAE,MAAM,CAAC,CAAC"}
