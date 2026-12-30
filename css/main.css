@@ -133,7 +133,7 @@
   }
 
   .site-header, .site-footer, .main-nav ul, .breadcrumbs ol, .page-nav ul,
-  .filters-form, .chips, .breed-card__badges, .actions, .ratings {
+  .filters-form, .chips, .actions, .ratings {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -245,27 +245,40 @@
     border-radius: var(--radius-card);
   }
 
-  .breed-item { display: flex; min-inline-size: 0; }
+  /* Назва, фото, розмірна група, характеристики, опис і нижній блок. */
+  .breed-item, .breed-card {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-s);
+  }
+
   .breed-card {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-inline-size: 0;
+    position: relative;
     background: var(--surface);
     padding: var(--space-m);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow);
   }
 
-  .breed-card__title { margin-block-start: 0; font-size: 1.7rem; }
-  .breed-card img { inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .breed-card .breed-meta { margin-block: 0; }
-  .breed-card__bottom {
-    margin-block-start: auto;
-    border-block-start: 1px solid var(--border);
+  .breed-card::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: var(--space-l);
+    inline-size: 3rem;
+    block-size: var(--space-xs);
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: var(--accent);
   }
 
-  .breed-card__badges { font-size: 0.875rem; gap: var(--space-xs); }
+  .breed-card__title { margin: 0; font-size: 1.7rem; }
+  .breed-card img { inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .breed-card .breed-meta, .breed-description { margin: 0; }
+  .breed-card dt:first-child { margin-block-start: 0; }
+  .breed-card__bottom { border-block-start: 1px solid var(--border); }
+  .breed-card__allergy { font-size: 0.875rem; }
   .breed-meta data, .breed-card__bottom data { color: var(--accent); font-size: 1.2rem; }
   .breed-card__size {
     inline-size: fit-content;
