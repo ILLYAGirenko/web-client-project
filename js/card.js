@@ -1,4 +1,5 @@
 import { fillBreed, requireElement } from "./dom.js";
+import { buildDetailsUrl } from "./format.js";
 
 export function createCard(item, template, priority) {
   const entry = template.content.firstElementChild.cloneNode(true);
@@ -20,7 +21,7 @@ export function createCard(item, template, priority) {
   description.id = `description-${item.id}`;
   description.textContent = item.description;
   const link = find("a");
-  link.href = "./details.html";
+  link.href = buildDetailsUrl(item.id, template.baseURI);
   link.setAttribute("aria-label", `Детальніше про породу — ${item.title}`);
   return entry;
 }

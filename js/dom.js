@@ -1,3 +1,5 @@
+import { formatDate, formatWeight } from "./format.js";
+
 export function requireElement(root, selector) {
   const element = root.querySelector(selector);
   if (!element) throw new Error(`Елемент не знайдено — ${selector}`);
@@ -22,8 +24,8 @@ export function fillBreed(root, item, priority) {
   find(".life").textContent = `${item.lifeMin}–${item.lifeMax} років`;
   const weight = find("data");
   weight.value = item.weight;
-  weight.textContent = item.weight + " кг";
+  weight.textContent = formatWeight(item.weight);
   const date = find("time");
   date.dateTime = item.addedAt;
-  date.textContent = item.addedAt;
+  date.textContent = formatDate(item.addedAt);
 }
