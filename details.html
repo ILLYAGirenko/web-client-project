@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Характер і потреби золотистого ретривера, порівняння зросту, маси та довжини тулуба самців і самиць.">
-  <title>Золотистий ретривер — ЛапаДовідник</title>
+  <meta name="description" content="Характеристики породи та розміри за статтю.">
+  <title>Деталі породи — ЛапаДовідник</title>
   <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="./css/main.css">
+  <script type="module" src="./js/details-page.js"></script>
 </head>
 <body>
   <header id="site-header" class="site-header">
@@ -14,7 +15,7 @@
     <nav id="main-nav" class="main-nav" aria-label="Основна навігація">
       <ul>
         <li><a href="./index.html">Каталог порід</a></li>
-        <li><a href="./details.html" aria-current="page">Золотистий ретривер</a></li>
+        <li><a href="./details.html?id=breed-golden-retriever">Золотистий ретривер</a></li>
         <li><a href="./about.html">Про проєкт</a></li>
       </ul>
     </nav>
@@ -28,177 +29,159 @@
     <nav class="breadcrumbs" aria-label="Хлібні крихти">
       <ol>
         <li><a href="./index.html#catalog">Каталог порід</a></li>
-        <li aria-current="page">Золотистий ретривер</li>
+        <li aria-current="page">Деталі породи</li>
       </ol>
     </nav>
-    <h1>Золотистий ретривер</h1>
-    <nav class="page-nav" aria-label="На цій сторінці">
-      <p>На цій сторінці</p>
-      <ul>
-        <li><a href="#description">Опис породи</a></li>
-        <li><a href="#traits">Характеристики</a></li>
-        <li><a href="#measurements">Розміри за статтю</a></li>
-        <li><a href="#review">Відгук</a></li>
-      </ul>
-    </nav>
+    <h1>Деталі породи</h1>
+    <noscript>Для перегляду характеристик увімкніть JavaScript.</noscript>
+    <template id="details-template">
+      <nav class="page-nav" aria-label="На цій сторінці">
+        <p>На цій сторінці</p>
+        <ul>
+          <li><a href="#description">Опис породи</a></li>
+          <li><a href="#traits">Характеристики</a></li>
+          <li><a href="#measurements">Розміри за статтю</a></li>
+          <li><a href="#review">Відгук</a></li>
+        </ul>
+      </nav>
 
-    <section id="description">
-      <h2>Опис породи</h2>
-      <p><strong>Золотистий ретривер</strong> — доброзичливий і терплячий собака. Його виводили для роботи з мисливцем. Англійське дієслово <em lang="en">retrieve</em> означає «знаходити й приносити».</p>
-      <p>Ретривер охоче навчається під час гри. На прогулянці можна сховати улюблену іграшку й попросити собаку знайти її та принести.</p>
-      <p>Плануючи день із ретривером, виділіть час на <mark>щоденні активні прогулянки</mark>. Після ігор на природі огляньте довгу шерсть і вичешіть із неї суху траву.</p>
-    </section>
-
-    <figure>
-      <picture>
-        <source type="image/webp" srcset="./images/breeds/golden-retriever-800.webp">
-        <img src="./images/breeds/golden-retriever-800.jpg" width="800" height="600" fetchpriority="high"
-             alt="Собака зі світло-золотистою шерстю стоїть на опалому листі">
-      </picture>
-      <figcaption>Золотистий ретривер — представник великої розмірної групи.</figcaption>
-    </figure>
-    <section id="traits">
-      <h2>Характеристики</h2>
-      <dl class="breed-meta">
-        <div>
-          <dt>Вид</dt>
-          <dd>Собака</dd>
-        </div>
-        <div>
-          <dt>Розмірна група</dt>
-          <dd>Велика</dd>
-        </div>
-        <div>
-          <dt>Середня вага</dt>
-          <dd><data value="30.0">30 кг</data></dd>
-        </div>
-        <div>
-          <dt>Очікувана тривалість життя</dt>
-          <dd>10-12 років</dd>
-        </div>
-        <div>
-          <dt>Гіпоалергенна</dt>
-          <dd>Ні</dd>
-        </div>
-        <div>
-          <dt>Додано до каталогу</dt>
-          <dd><time datetime="2026-12-25">25 грудня 2026 року</time></dd>
-        </div>
-      </dl>
-    </section>
-
-    <section id="measurements">
-      <h2>Розміри за статтю</h2>
-      <p>За <a href="https://images.akc.org/pdf/breeds/standards/GoldenRetriever.pdf">стандартом <abbr title="Американський клуб собаківництва">AKC</abbr> (PDF)</a> довжина тулуба відноситься до висоти в холці як 12 до 11. За цією пропорцією розраховано останній рядок таблиці.</p>
-      <table class="measurements">
-        <caption>Зріст, маса та довжина тулуба дорослих золотистих ретриверів</caption>
-        <thead>
-          <tr>
-            <th scope="col">Показник</th>
-            <th scope="col">Самець</th>
-            <th scope="col">Самиця</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Висота в холці, см</th>
-            <td><data value="58.4">58,4</data>–<data value="61">61</data></td>
-            <td><data value="54.6">54,6</data>–<data value="57.2">57,2</data></td>
-          </tr>
-          <tr>
-            <th scope="row">Маса тіла, кг</th>
-            <td><data value="29.5">29,5</data>–<data value="34">34</data></td>
-            <td><data value="24.9">24,9</data>–<data value="29.5">29,5</data></td>
-          </tr>
-          <tr>
-            <th scope="row">Орієнтовна довжина тулуба, см</th>
-            <td><data value="63.7">63,7</data>–<data value="66.5">66,5</data></td>
-            <td><data value="59.6">59,6</data>–<data value="62.3">62,3</data></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-    <section id="review" aria-labelledby="review-heading">
-      <h2 id="review-heading">Відгук</h2>
-      <p>Для навчальної перевірки використовуйте вигадані дані. Вони з’являться в адресі сторінки. Відгук не публікується, запит не обробляється.</p>
-      <form class="field-grid" id="review-form" action="./details.html#review" method="get">
-        <fieldset>
-          <legend>Контактні дані</legend>
-          <p>
-            <label for="visitor-name">Ім’я</label>
-            <input id="visitor-name" name="visitorName" type="text" autocomplete="name" required maxlength="80">
-          </p>
-          <p>
-            <label for="email">Електронна пошта</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-          </p>
-          <p>
-            <label for="phone">Телефон (необов’язково)</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-hint" pattern="[+][1-9][0-9]{7,14}">
-            <small id="phone-hint">Введіть + і від 8 до 15 цифр без пробілів. Наприклад, +380501234567.</small>
-          </p>
-        </fieldset>
-        <fieldset>
-          <legend>Оцініть корисність опису від 1 до 5</legend>
-          <div class="ratings">
-            <div class="choice">
-              <input id="rating-1" name="rating" type="radio" value="1" required>
-              <label for="rating-1">1</label>
-            </div>
-            <div class="choice">
-              <input id="rating-2" name="rating" type="radio" value="2" required>
-              <label for="rating-2">2</label>
-            </div>
-            <div class="choice">
-              <input id="rating-3" name="rating" type="radio" value="3" required>
-              <label for="rating-3">3</label>
-            </div>
-            <div class="choice">
-              <input id="rating-4" name="rating" type="radio" value="4" required>
-              <label for="rating-4">4</label>
-            </div>
-            <div class="choice">
-              <input id="rating-5" name="rating" type="radio" value="5" required>
-              <label for="rating-5">5</label>
-            </div>
+      <section id="description">
+        <h2>Опис породи</h2>
+        <p></p>
+      </section>
+      <figure>
+        <picture>
+          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="800" height="600" sizes="(max-width: 48rem) 100vw, 36rem" alt="">
+        </picture>
+        <figcaption></figcaption>
+      </figure>
+      <section id="traits">
+        <h2>Характеристики</h2>
+        <dl class="breed-meta">
+          <div>
+            <dt>Вид</dt>
+            <dd class="species"></dd>
           </div>
-        </fieldset>
-        <p>
-          <label for="comment">Коментар (10–1000 символів)</label>
-          <textarea id="comment" name="comment" rows="4" cols="40" minlength="10" maxlength="1000" required></textarea>
-        </p>
-        <fieldset>
-          <legend>Запит на консультацію (за бажанням)</legend>
+          <div>
+            <dt>Розмірна група</dt>
+            <dd class="size"></dd>
+          </div>
+          <div>
+            <dt>Середня вага</dt>
+            <dd><data value=""></data></dd>
+          </div>
+          <div>
+            <dt>Очікувана тривалість життя</dt>
+            <dd class="life"></dd>
+          </div>
+          <div>
+            <dt>Гіпоалергенна</dt>
+            <dd class="allergy"></dd>
+          </div>
+          <div>
+            <dt>Додано до каталогу</dt>
+            <dd><time></time></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="measurements">
+        <h2>Розміри за статтю</h2>
+        <table class="measurements">
+          <caption>Орієнтовні розміри дорослих тварин (навчальні дані)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Показник</th>
+              <th scope="col">Самець</th>
+              <th scope="col">Самиця</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+      <section id="review" aria-labelledby="review-heading">
+        <h2 id="review-heading">Відгук</h2>
+        <p>Для навчальної перевірки використовуйте вигадані дані. Вони з’являться в адресі сторінки. Відгук не публікується, запит не обробляється.</p>
+        <form class="field-grid" id="review-form" action="./details.html#review" method="get">
+          <input type="hidden" name="id">
+          <fieldset>
+            <legend>Контактні дані</legend>
+            <p>
+              <label for="visitor-name">Ім’я</label>
+              <input id="visitor-name" name="visitorName" type="text" autocomplete="name" required maxlength="80">
+            </p>
+            <p>
+              <label for="email">Електронна пошта</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </p>
+            <p>
+              <label for="phone">Телефон (необов’язково)</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-hint" pattern="[+][1-9][0-9]{7,14}">
+              <small id="phone-hint">Введіть + і від 8 до 15 цифр без пробілів. Наприклад, +380501234567.</small>
+            </p>
+          </fieldset>
+          <fieldset>
+            <legend>Оцініть корисність опису від 1 до 5</legend>
+            <div class="ratings">
+              <div class="choice">
+                <input id="rating-1" name="rating" type="radio" value="1" required>
+                <label for="rating-1">1</label>
+              </div>
+              <div class="choice">
+                <input id="rating-2" name="rating" type="radio" value="2" required>
+                <label for="rating-2">2</label>
+              </div>
+              <div class="choice">
+                <input id="rating-3" name="rating" type="radio" value="3" required>
+                <label for="rating-3">3</label>
+              </div>
+              <div class="choice">
+                <input id="rating-4" name="rating" type="radio" value="4" required>
+                <label for="rating-4">4</label>
+              </div>
+              <div class="choice">
+                <input id="rating-5" name="rating" type="radio" value="5" required>
+                <label for="rating-5">5</label>
+              </div>
+            </div>
+          </fieldset>
+          <p>
+            <label for="comment">Коментар (10–1000 символів)</label>
+            <textarea id="comment" name="comment" rows="4" cols="40" minlength="10" maxlength="1000" required></textarea>
+          </p>
+          <fieldset>
+            <legend>Запит на консультацію (за бажанням)</legend>
+            <p class="choice">
+              <input id="consultation" name="consultation" type="checkbox" value="true">
+              <label for="consultation">Хочу отримати консультацію про золотистого ретривера</label>
+            </p>
+            <p>
+              <label for="topic">Тема консультації</label>
+              <input id="topic" name="topic" type="text" list="topics" maxlength="100">
+              <datalist id="topics">
+                <option value="Догляд за шерстю"></option>
+                <option value="Харчування"></option>
+                <option value="Прогулянки та тренування"></option>
+              </datalist>
+            </p>
+            <p>
+              <label for="contact-date">Бажана дата зв’язку</label>
+              <input id="contact-date" name="contactDate" type="date">
+            </p>
+          </fieldset>
           <p class="choice">
-            <input id="consultation" name="consultation" type="checkbox" value="true">
-            <label for="consultation">Хочу отримати консультацію про золотистого ретривера</label>
+            <input id="consent" name="consent" type="checkbox" value="true" required aria-describedby="rules">
+            <label for="consent">Погоджуюся з правилами публікації</label>
           </p>
-          <p>
-            <label for="topic">Тема консультації</label>
-            <input id="topic" name="topic" type="text" list="topics" maxlength="100">
-            <datalist id="topics">
-              <option value="Догляд за шерстю"></option>
-              <option value="Харчування"></option>
-              <option value="Прогулянки та тренування"></option>
-            </datalist>
-          </p>
-          <p>
-            <label for="contact-date">Бажана дата зв’язку</label>
-            <input id="contact-date" name="contactDate" type="date">
-          </p>
-        </fieldset>
-        <p class="choice">
-          <input id="consent" name="consent" type="checkbox" value="true" required aria-describedby="rules">
-          <label for="consent">Погоджуюся з правилами публікації</label>
-        </p>
-        <small id="rules">Пишіть про породу без образ і не вказуйте особистих даних у коментарі.</small>
-        <div class="actions">
-          <button type="submit">Надіслати відгук</button>
-          <button type="reset">Очистити</button>
-        </div>
-      </form>
-    </section>
-    <p><a href="./index.html#breed-golden-retriever">Повернутися до картки в каталозі</a></p>
+          <small id="rules">Пишіть про породу без образ і не вказуйте особистих даних у коментарі.</small>
+          <div class="actions">
+            <button type="submit">Надіслати відгук</button>
+            <button type="reset">Очистити</button>
+          </div>
+        </form>
+      </section>
+      <p><a href="./index.html#breed-golden-retriever">Повернутися до картки в каталозі</a></p>
+    </template>
   </main>
 
   <footer id="contacts" class="site-footer">
