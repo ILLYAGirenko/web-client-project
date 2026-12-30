@@ -1,9 +1,5 @@
-export const DEFAULT_STATE = Object.freeze({
-    q: "",
-    category: "",
-    hypoallergenic: false,
-    sort: "name-asc",
-});
+import { DEFAULT_STATE, SORT_KEYS } from "./types/filter-state.js";
+import { SIZE_GROUPS } from "./types/breed.js";
 export function readFilterState(form) {
     const data = new FormData(form);
     return {
@@ -18,10 +14,10 @@ export function restoreFilters(form, params) {
     fields.q.value = params.get("q") ?? DEFAULT_STATE.q;
     fields.hypoallergenic.checked = params.get("hypoallergenic") === "true";
     const category = params.get("category");
-    fields.category.value = Array.from(fields.category).some(input => input.value === category)
+    fields.category.value = SIZE_GROUPS.includes(category)
         ? category : DEFAULT_STATE.category;
     const sort = params.get("sort");
-    fields.sort.value = Array.from(fields.sort.options).some(option => option.value === sort)
+    fields.sort.value = SORT_KEYS.includes(sort)
         ? sort : DEFAULT_STATE.sort;
     return readFilterState(form);
 }

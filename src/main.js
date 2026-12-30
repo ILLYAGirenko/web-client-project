@@ -3,7 +3,8 @@ import { requireElement } from "./dom.js";
 import { renderCatalog } from "./catalog.js";
 import { handleAction } from "./actions.js";
 import { applyFilters } from "./collection.js";
-import { DEFAULT_STATE, readFilterState, restoreFilters, updateUrl } from "./filters.js";
+import { DEFAULT_STATE } from "./types/filter-state.js";
+import { readFilterState, restoreFilters, updateUrl } from "./filters.js";
 import { debounce } from "./debounce.js";
 import { renderStats } from "./stats.js";
 
