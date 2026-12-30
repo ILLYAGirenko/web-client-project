@@ -20,6 +20,7 @@ export function createCard(item, template, priority) {
   const description = find(".breed-description");
   description.id = `description-${item.id}`;
   description.textContent = item.description;
+  find('[data-action="toggle-description"]').setAttribute("aria-controls", description.id);
   const link = find("a");
   link.href = buildDetailsUrl(item.id, template.baseURI);
   link.setAttribute("aria-label", `Детальніше про породу — ${item.title}`);

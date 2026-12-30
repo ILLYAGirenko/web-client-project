@@ -277,6 +277,12 @@
   .breed-card img { inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   .breed-card .breed-meta, .breed-description { margin: 0; }
   .breed-card dt:first-child { margin-block-start: 0; }
+  .breed-description:not([hidden]) { margin-block-start: var(--space-s); }
+  .breed-card button[aria-pressed="true"], .breed-card button[aria-expanded="true"] {
+    background: var(--sage);
+    color: var(--text);
+  }
+  .breed-card button[aria-pressed="true"]::before { content: "✓ "; }
   .breed-card__bottom { border-block-start: 1px solid var(--border); }
   .breed-card__allergy { font-size: 0.875rem; }
   .breed-meta data, .breed-card__bottom data { color: var(--accent); font-size: 1.2rem; }
