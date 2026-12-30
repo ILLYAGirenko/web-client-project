@@ -1,10 +1,12 @@
+import { lookupItem } from "./collection.js";
 import { setupFeedback } from "./feedback.js";
 import { breeds } from "./data.js";
 import { requireElement } from "./dom.js";
 import { renderDetails } from "./details.js";
 
 const id = new URLSearchParams(location.search).get("id");
-const item = breeds.find(breed => breed.id === id);
+const result = lookupItem(breeds, id);
+const item = result.status === "found" ? result.item : undefined;
 const template = requireElement(document, "#details-template");
 const heading = requireElement(document, "h1");
 const crumb = requireElement(document, '.breadcrumbs [aria-current="page"]');
