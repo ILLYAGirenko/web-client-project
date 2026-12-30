@@ -175,6 +175,60 @@
   .faq summary { cursor: pointer; font-weight: 700; color: var(--accent); }
   .faq summary::marker { content: "+  "; }
   .faq[open] summary::marker { content: "−  "; }
+
+  /* Форми та перевірка введення */
+  form {
+    max-inline-size: 65ch;
+    padding: var(--space-m);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    accent-color: var(--accent);
+  }
+
+  fieldset {
+    margin: 0 0 var(--space-m);
+    padding: var(--space-s);
+    min-inline-size: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  legend { font-weight: 700; color: var(--accent); padding-inline: var(--space-xs); }
+  label { display: block; margin-block-end: var(--space-xs); font-weight: 600; }
+  :is([type="radio"], [type="checkbox"]) + label { display: inline; cursor: pointer; }
+  input:not([type="radio"], [type="checkbox"], [type="hidden"]), select, textarea {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    background: var(--surface);
+    color: var(--text);
+    padding: var(--space-s);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  textarea { resize: vertical; }
+  ::placeholder { color: var(--muted); }
+  form :is(input, select, textarea):user-invalid {
+    border-color: var(--error);
+    box-shadow: 0 0 0 2px var(--error);
+  }
+
+  button {
+    background: var(--accent);
+    color: var(--on-accent);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    font-weight: 700;
+    padding: var(--space-s) var(--space-m);
+    margin-block: var(--space-xs);
+    cursor: pointer;
+  }
+
+  button[type="reset"] { background: var(--surface); color: var(--accent); }
+  button:hover { background: var(--hover); border-color: var(--hover); color: var(--on-accent); }
+  button[type="reset"]:hover { background: var(--sage); color: var(--text); }
 }
 
 @layer utilities {
