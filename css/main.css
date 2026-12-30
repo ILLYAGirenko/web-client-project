@@ -1,0 +1,29 @@
+@layer reset, base, components, utilities;
+
+@layer base {
+  /* Палітра й розміри */
+  :root {
+    --page: #f7f5ed;
+    --surface: #ffffff;
+    --text: #20372e;
+    --muted: #52645c;
+    --accent: #176044;
+    --hover: #884320;
+    --on-accent: #ffffff;
+    --border: #738279;
+    --focus: #2156bb;
+    --error: #af2336;
+    --sage: #dceee0;
+    --sand: #f8e5bc;
+    --clay: #fadace;
+    --font: system-ui, sans-serif;
+    --space-xs: 0.25rem;
+    --space-s: 0.625rem;
+    --space-m: 1rem;
+    --space-l: 1.75rem;
+    --space-xl: 3rem;
+    --radius: 0.5rem;
+    --radius-card: 1.25rem;
+    --shadow: 0 0.4rem 1.5rem rgb(35 54 40 / 9%);
+  }
+}
