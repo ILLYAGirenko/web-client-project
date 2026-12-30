@@ -1,6 +1,8 @@
+import type { LookupResult } from "./collection.js";
+import type { BreedStat } from "./types/breed.js";
 import { fillBreed, requireElement } from "./dom.js";
 
-function renderStats(body, stats) {
+function renderStats(body: HTMLTableSectionElement, stats: readonly BreedStat[]) {
   const doc = body.ownerDocument;
   for (const { metric, male, female } of stats) {
     const row = doc.createElement("tr");
@@ -17,7 +19,10 @@ function renderStats(body, stats) {
   }
 }
 
-export function renderDetails(item, template, heading, crumb) {
+export function renderDetails(
+  result: LookupResult, template: HTMLTemplateElement, heading: HTMLHeadingElement, crumb: HTMLElement,
+): void {
+  const item = result.status === "found" ? result.item : undefined;
   const doc = template.ownerDocument;
   const title = item?.title ?? "Позицію не знайдено";
   doc.title = `${title} — ЛапаДовідник`;
@@ -32,7 +37,7 @@ export function renderDetails(item, template, heading, crumb) {
   }
 
   const content = doc.importNode(template.content, true);
-  const find = selector => requireElement(content, selector, HTMLElement);
+  const find = (selector: string) => requireElement(content, selector, HTMLElement);
   if (item.code === "golden-retriever") {
     const source = doc.createElement("source");
     source.type = "image/webp";
@@ -43,6 +48,6 @@ export function renderDetails(item, template, heading, crumb) {
   find("#description p").textContent = item.description;
   find("figcaption").textContent = item.title;
   find(".allergy").textContent = item.hypoallergenic ? "Так" : "Ні";
-  renderStats(find("tbody"), item.stats);
+  renderStats(requireElement(content, "tbody", HTMLTableSectionElement), item.stats);
   template.replaceWith(content);
 }

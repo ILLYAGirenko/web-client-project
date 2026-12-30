@@ -15,7 +15,8 @@ function renderStats(body, stats) {
         body.append(row);
     }
 }
-export function renderDetails(item, template, heading, crumb) {
+export function renderDetails(result, template, heading, crumb) {
+    const item = result.status === "found" ? result.item : undefined;
     const doc = template.ownerDocument;
     const title = item?.title ?? "Позицію не знайдено";
     doc.title = `${title} — ЛапаДовідник`;
@@ -29,7 +30,7 @@ export function renderDetails(item, template, heading, crumb) {
         return;
     }
     const content = doc.importNode(template.content, true);
-    const find = selector => requireElement(content, selector, HTMLElement);
+    const find = (selector) => requireElement(content, selector, HTMLElement);
     if (item.code === "golden-retriever") {
         const source = doc.createElement("source");
         source.type = "image/webp";
@@ -40,7 +41,7 @@ export function renderDetails(item, template, heading, crumb) {
     find("#description p").textContent = item.description;
     find("figcaption").textContent = item.title;
     find(".allergy").textContent = item.hypoallergenic ? "Так" : "Ні";
-    renderStats(find("tbody"), item.stats);
+    renderStats(requireElement(content, "tbody", HTMLTableSectionElement), item.stats);
     template.replaceWith(content);
 }
 //# sourceMappingURL=details.js.map
