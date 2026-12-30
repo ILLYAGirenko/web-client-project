@@ -1,12 +1,10 @@
-import { formatDate, formatWeight } from "./format.js";
+import { categoryLabel, formatDate, formatWeight } from "./format.js";
 
 export function requireElement(root, selector) {
   const element = root.querySelector(selector);
   if (!element) throw new Error(`Елемент не знайдено — ${selector}`);
   return element;
 }
-
-const sizes = { small: "Мала", medium: "Середня", large: "Велика" };
 
 export function fillBreed(root, item, priority) {
   const find = selector => requireElement(root, selector);
@@ -28,7 +26,7 @@ export function fillBreed(root, item, priority) {
   }
 
   find(".species").textContent = item.species === "dog" ? "Собака" : "Кішка";
-  find(".size").textContent = sizes[item.category];
+  find(".size").textContent = categoryLabel(item.category);
   find(".life").textContent = `${item.lifeMin}–${item.lifeMax} років`;
   const weight = find("data");
   weight.value = item.weight;
