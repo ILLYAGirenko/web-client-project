@@ -68,3 +68,48 @@ export function validateForm(form, summary, context) {
   if (!summary.hidden) summary.focus();
   return summary.hidden;
 }
+
+export function bindValidation(form, context, onSuccess, clearResult) {
+  const summary = document.querySelector(".error-summary");
+  form.noValidate = true;
+
+  function currentContext() {
+    const today = new Date().toLocaleDateString("sv-SE");
+    return { ...context, today };
+  }
+
+  function check(event) {
+    const field = event.target;
+    if (!field.name || !field.willValidate) return;
+    if (event.type !== "focusout") clearResult();
+    let changed = false;
+    function recheck(input) {
+      const previous = errorBox(input).textContent;
+      validateField(input, currentContext());
+      if (previous !== errorBox(input).textContent) changed = true;
+    }
+    const choice = ["radio", "checkbox", "select-one", "file"].includes(field.type);
+    if (event.type === "focusout" || (choice && event.type === "change") ||
+        field.hasAttribute("aria-invalid")) {
+      recheck(field);
+    }
+    if (field.name === "lifeMin") {
+      const maximum = form.elements.namedItem("lifeMax");
+      if (maximum.hasAttribute("aria-invalid")) recheck(maximum);
+    }
+    if (changed && !summary.hidden) renderErrorSummary(form, summary);
+  }
+
+  for (const type of ["input", "change", "focusout"]) form.addEventListener(type, check);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    clearResult();
+    if (validateForm(form, summary, currentContext())) onSuccess();
+  });
+  form.addEventListener("reset", () => {
+    for (const field of fields(form)) clearFieldError(field);
+    summary.hidden = true;
+    summary.replaceChildren();
+    clearResult();
+  });
+}
