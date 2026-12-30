@@ -110,16 +110,49 @@
     padding-block: var(--space-l);
   }
 
-  .site-header, .site-footer { background: var(--surface); }
+  .site-header, .site-footer {
+    padding-inline: max(var(--space-m), (100% - 72rem) / 2);
+  }
+
+  .site-header, .site-footer, .main-nav ul, .breadcrumbs ol, .page-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .site-header, .site-footer {
+    background: var(--surface);
+    gap: var(--space-m);
+    padding-block: var(--space-m);
+  }
+
+  .site-header > *, .site-footer > * { min-inline-size: 0; }
+  .site-header p, .site-footer p { margin: 0; }
+  .site-footer { justify-content: space-between; align-items: flex-start; }
+  .site-footer address { flex: 1 1 22rem; }
+  .site-footer > p:last-child { flex: 0 1 19rem; }
+  .header-search {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    margin-inline-start: auto;
+    flex: 0 1 19rem;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .header-search button { flex: none; }
   .site-header { border-block-start: 0.35rem solid var(--accent); }
-  .site-header p { margin-block-start: 0; font-size: 1.4rem; color: var(--accent); }
+  .site-header p { font-size: 1.4rem; color: var(--accent); }
   .site-footer { color: var(--muted); font-size: 0.95rem; }
   .site-footer address { font-style: normal; }
   .reference-aside { background: var(--sage); }
   .reference-aside h2, .main-content > h1:first-child { margin-block-start: 0; }
 
   .main-nav ul, .breadcrumbs ol, .breed-list { list-style: none; padding: 0; margin: 0; }
-  .main-nav li, .breadcrumbs li { display: inline; }
+  .main-nav ul, .page-nav ul { max-inline-size: none; }
+  .page-nav ul { list-style: none; padding: 0; gap: var(--space-m); }
   .main-nav a {
     display: inline-block;
     padding: var(--space-xs) var(--space-s);
@@ -134,9 +167,14 @@
   }
 
   .breadcrumbs { color: var(--muted); }
-  .breadcrumbs [aria-current="page"]::before {
+  .breadcrumbs li + li {
+    display: flex;
+    gap: var(--space-s);
+    align-items: baseline;
+  }
+
+  .breadcrumbs li + li::before {
     content: "›";
-    margin-inline: var(--space-s);
   }
 
   /* Каталог */
