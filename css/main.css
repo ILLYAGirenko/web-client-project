@@ -10,6 +10,7 @@
 @layer base {
   /* Палітра й розміри */
   :root {
+    color-scheme: light dark;
     --page: #f7f5ed;
     --surface: #ffffff;
     --text: #20372e;
@@ -32,6 +33,25 @@
     --radius: 0.5rem;
     --radius-card: 1.25rem;
     --shadow: 0 0.4rem 1.5rem rgb(35 54 40 / 9%);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #12211c;
+      --surface: #1d3029;
+      --text: #f2f5eb;
+      --muted: #becfc4;
+      --accent: #97e5b7;
+      --hover: #ffc299;
+      --on-accent: #12211c;
+      --border: #97ac9e;
+      --focus: #9ecbff;
+      --error: #ff9fa5;
+      --sage: #264d39;
+      --sand: #544327;
+      --clay: #60382f;
+      --shadow: 0 0.4rem 1.5rem rgb(0 0 0 / 22%);
+    }
   }
 
   /* Текст і взаємодія */
