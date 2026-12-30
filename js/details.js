@@ -43,7 +43,6 @@ export function renderDetails(item, template, heading, crumb) {
   find("#description p").textContent = item.description;
   find("figcaption").textContent = item.title;
   find(".allergy").textContent = item.hypoallergenic ? "Так" : "Ні";
-  find('input[name="id"]').value = item.id;
   renderStats(find("tbody"), item.stats);
   template.replaceWith(content);
 }

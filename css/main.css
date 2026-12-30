@@ -480,6 +480,7 @@
   .choice label { flex: 1; }
   .choice .field-error { flex-basis: 100%; }
   fieldset > .field-error { grid-column: 1 / -1; }
+  #review-status { color: var(--accent); font-weight: 700; }
   .preview-content {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
