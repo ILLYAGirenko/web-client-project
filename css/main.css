@@ -115,7 +115,7 @@
   }
 
   .site-header, .site-footer, .main-nav ul, .breadcrumbs ol, .page-nav ul,
-  .filters-form, .chips, .actions {
+  .filters-form, .chips, .breed-card__badges, .actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -211,17 +211,36 @@
   .chips label:hover { box-shadow: 0 0 0 2px var(--hover); }
   .chips input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 3px; }
 
+  .breed-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    max-inline-size: none;
+    margin-block-start: var(--space-m);
+  }
+
+  .breed-item { display: flex; flex: 1 1 16rem; min-inline-size: 0; }
   .breed-card {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-inline-size: 0;
     background: var(--surface);
-    padding: var(--space-l);
-    margin-block: var(--space-l);
+    padding: var(--space-m);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow);
   }
 
   .breed-card__title { margin-block-start: 0; font-size: 1.7rem; }
-  .breed-card img { max-inline-size: min(100%, 30rem); }
-  .breed-meta data { color: var(--accent); font-size: 1.2rem; }
+  .breed-card img { inline-size: 100%; }
+  .breed-card .breed-meta { margin-block: 0; }
+  .breed-card__bottom {
+    margin-block-start: auto;
+    border-block-start: 1px solid var(--border);
+  }
+
+  .breed-card__badges { font-size: 0.875rem; gap: var(--space-xs); }
+  .breed-meta data, .breed-card__bottom data { color: var(--accent); font-size: 1.2rem; }
   .breed-card__size {
     inline-size: fit-content;
     padding-inline: var(--space-s);
