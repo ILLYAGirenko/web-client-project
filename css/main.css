@@ -399,7 +399,27 @@
   .choice input { flex: none; margin: 0; }
   .choice label { margin: 0; }
   .ratings { gap: var(--space-m); }
-  form > div.actions { margin-block-start: var(--space-m); }
+
+  .field-grid, .field-grid fieldset {
+    display: grid;
+    gap: var(--space-m);
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: none;
+  }
+
+  .field-grid fieldset {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+
+  .field-grid :is(.ratings, .choice, p:has(> textarea), .actions) {
+    grid-column: 1 / -1;
+  }
+
+  .field-grid fieldset, .field-grid p {
+    margin: 0;
+    min-inline-size: 0;
+    max-inline-size: none;
+  }
 
   button {
     background: var(--accent);
