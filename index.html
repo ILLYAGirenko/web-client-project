@@ -35,7 +35,7 @@
       <h2 id="filters-heading">Фільтр та сортування</h2>
       <form id="catalog-filters" class="filters-form" action="#catalog" method="get">
         <p class="filter-field">
-          <label for="search-input">Пошук за назвою:</label>
+          <label for="search-input">Пошук за назвою або характером:</label>
           <input id="search-input" name="q" type="search" placeholder="Наприклад, бігль або пудель">
         </p>
         <fieldset>
@@ -49,6 +49,8 @@
             <label for="size-medium">Середня (10–25 кг)</label>
             <input id="size-large" type="radio" name="category" value="large">
             <label for="size-large">Велика (понад 25 кг)</label>
+            <input id="size-unassigned" type="radio" name="category" value="unassigned">
+            <label for="size-unassigned">Без визначеної групи</label>
           </div>
         </fieldset>
         <p class="choice">
