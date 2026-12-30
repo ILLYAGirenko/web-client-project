@@ -24,7 +24,7 @@
     </form>
   </header>
 
-  <main id="main-content" class="main-content">
+  <main id="main-content" class="main-content catalog-page">
     <h1>Каталог порід тварин</h1>
     <p>Порівнюйте породи собак і котів за розміром, вагою, тривалістю життя та характером.</p>
     <p><a href="#filters">Фільтри</a> · <a href="#catalog">Каталог</a> · <a href="#reference">Довідка</a> · <a href="#contacts">Контакти</a></p>
@@ -32,33 +32,37 @@
     <section id="filters" class="filters-section" aria-labelledby="filters-heading">
       <h2 id="filters-heading">Фільтр та сортування</h2>
       <form id="catalog-filters" class="filters-form" action="#catalog" method="get">
-        <p>
+        <p class="filter-field">
           <label for="search-input">Пошук за назвою:</label>
           <input id="search-input" name="q" type="search" placeholder="Наприклад, бігль або пудель">
         </p>
-        <p>
-          <label for="size-filter">Розмірна група:</label>
-          <select id="size-filter" name="size">
-            <option value="">Усі групи</option>
-            <option value="small">Мала (до 10 кг)</option>
-            <option value="medium">Середня (10-25 кг)</option>
-            <option value="large">Велика (понад 25 кг)</option>
-          </select>
-        </p>
-        <p>
+        <fieldset>
+          <legend>Розмірна група</legend>
+          <div class="chips">
+            <input id="size-all" type="radio" name="category" value="" checked>
+            <label for="size-all">Усі групи</label>
+            <input id="size-small" type="radio" name="category" value="small">
+            <label for="size-small">Мала (до 10 кг)</label>
+            <input id="size-medium" type="radio" name="category" value="medium">
+            <label for="size-medium">Середня (10–25 кг)</label>
+            <input id="size-large" type="radio" name="category" value="large">
+            <label for="size-large">Велика (понад 25 кг)</label>
+          </div>
+        </fieldset>
+        <p class="choice">
           <input id="hypoallergenic-filter" name="hypoallergenic" type="checkbox" value="true">
           <label for="hypoallergenic-filter">Лише гіпоалергенні породи</label>
         </p>
-        <p>
+        <p class="filter-field">
           <label for="sort-select">Сортувати за:</label>
           <select id="sort-select" name="sort">
             <option value="name-asc">Назвою (А-Я)</option>
             <option value="weight-asc">Вагою (за зростанням)</option>
             <option value="weight-desc">Вагою (за спаданням)</option>
-            <option value="date-desc">Датою оновлення (спочатку новіші)</option>
+            <option value="date-desc">Датою додавання (спочатку новіші)</option>
           </select>
         </p>
-        <p>
+        <p class="actions">
           <button id="apply-filters" type="submit">Застосувати</button>
           <button id="reset-filters" type="reset">Скинути</button>
         </p>

@@ -110,11 +110,12 @@
     padding-block: var(--space-l);
   }
 
-  .site-header, .site-footer {
+  .site-header, .site-footer, .catalog-page {
     padding-inline: max(var(--space-m), (100% - 72rem) / 2);
   }
 
-  .site-header, .site-footer, .main-nav ul, .breadcrumbs ol, .page-nav ul {
+  .site-header, .site-footer, .main-nav ul, .breadcrumbs ol, .page-nav ul,
+  .filters-form, .chips, .actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -127,7 +128,7 @@
     padding-block: var(--space-m);
   }
 
-  .site-header > *, .site-footer > * { min-inline-size: 0; }
+  .site-header > *, .site-footer > *, .filters-form > * { min-inline-size: 0; }
   .site-header p, .site-footer p { margin: 0; }
   .site-footer { justify-content: space-between; align-items: flex-start; }
   .site-footer address { flex: 1 1 22rem; }
@@ -178,6 +179,38 @@
   }
 
   /* Каталог */
+  .filters-form {
+    max-inline-size: none;
+    gap: var(--space-m);
+    align-items: flex-end;
+  }
+
+  .filters-form > * { margin: 0; }
+  .filter-field { flex: 1 1 17rem; }
+  .filters-form fieldset { flex: 2 1 38rem; }
+  .chips input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    clip-path: inset(50%);
+  }
+
+  .chips label {
+    margin: 0;
+    padding: var(--space-xs) var(--space-s);
+    border: 2px solid var(--border);
+    border-radius: 2rem;
+  }
+
+  .chips input:checked + label {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .chips label:hover { box-shadow: 0 0 0 2px var(--hover); }
+  .chips input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 3px; }
+
   .breed-card {
     background: var(--surface);
     padding: var(--space-l);
