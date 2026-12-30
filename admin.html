@@ -92,67 +92,79 @@
       </table>
     </section>
     <h2 id="add-breed">Додавання породи</h2>
+    <div class="error-summary" tabindex="-1" hidden></div>
     <form class="field-grid" id="admin-form" action="./admin.html" method="get">
       <fieldset>
         <legend>Основні дані</legend>
         <p>
           <label for="title">Назва породи</label>
-          <input id="title" name="title" type="text" required minlength="2" maxlength="80">
+          <input id="title" name="title" type="text" required minlength="2" maxlength="80" aria-describedby="title-error">
+          <small class="field-error" id="title-error"></small>
         </p>
         <p>
           <label for="code">Код породи</label>
-          <input id="code" name="code" type="text" required maxlength="50" pattern="[a-z0-9]+(-[a-z0-9]+)*" aria-describedby="code-hint">
+          <input id="code" name="code" type="text" required maxlength="50" pattern="[a-z0-9]+(-[a-z0-9]+)*" aria-describedby="code-hint code-error">
           <small id="code-hint">Малі латинські літери й цифри, між словами один дефіс. Наприклад, bichon-frise.</small>
+          <small class="field-error" id="code-error"></small>
         </p>
         <p>
           <label for="species">Вид</label>
-          <select id="species" name="species" required>
+          <select id="species" name="species" required aria-describedby="species-error">
             <option value="">Оберіть зі списку</option>
             <option value="dog">Собака</option>
             <option value="cat">Кіт</option>
           </select>
+          <small class="field-error" id="species-error"></small>
         </p>
         <p>
           <label for="image">Фото (необов’язково)</label>
-          <input id="image" name="image" type="file" accept="image/jpeg,image/webp" aria-describedby="image-hint">
-          <small id="image-hint">Оберіть JPEG або WebP. У запиті буде лише назва файлу.</small>
+          <input id="image" name="image" type="file" accept="image/jpeg,image/webp" aria-describedby="image-hint image-error">
+          <small id="image-hint">Оберіть JPEG або WebP.</small>
+          <small class="field-error" id="image-error"></small>
         </p>
         <p>
           <label for="addedAt">Дата додавання</label>
-          <input id="addedAt" name="addedAt" type="date" min="2000-01-01" max="2099-12-31" required>
+          <input id="addedAt" name="addedAt" type="date" min="2000-01-01" max="2099-12-31" required aria-describedby="addedAt-error">
+          <small class="field-error" id="addedAt-error"></small>
         </p>
       </fieldset>
       <fieldset>
         <legend>Характеристики та опис</legend>
         <p>
           <label for="category">Розмірна група</label>
-          <select id="category" name="category" required>
+          <select id="category" name="category" required aria-describedby="category-error">
             <option value="">Оберіть зі списку</option>
             <option value="small">Мала (до 10 кг включно)</option>
             <option value="medium">Середня (понад 10 і до 25 кг включно)</option>
             <option value="large">Велика (понад 25 кг)</option>
           </select>
+          <small class="field-error" id="category-error"></small>
         </p>
         <p>
           <label for="weight">Середня вага, кг</label>
-          <input id="weight" name="weight" type="number" min="0.1" max="150" step="0.1" required aria-describedby="weight-hint">
+          <input id="weight" name="weight" type="number" min="0.1" max="150" step="0.1" required aria-describedby="weight-hint weight-error">
           <small id="weight-hint">Від 0,1 до 150 кг із кроком 0,1 кг.</small>
+          <small class="field-error" id="weight-error"></small>
         </p>
         <p>
           <label for="lifeMin">Очікувана тривалість життя, від (років)</label>
-          <input id="lifeMin" name="lifeMin" type="number" min="1" max="40" step="1" required>
+          <input id="lifeMin" name="lifeMin" type="number" min="1" max="40" step="1" required aria-describedby="lifeMin-error">
+          <small class="field-error" id="lifeMin-error"></small>
         </p>
         <p>
           <label for="lifeMax">Очікувана тривалість життя, до (років)</label>
-          <input id="lifeMax" name="lifeMax" type="number" min="1" max="40" step="1" required>
+          <input id="lifeMax" name="lifeMax" type="number" min="1" max="40" step="1" required aria-describedby="lifeMax-error">
+          <small class="field-error" id="lifeMax-error"></small>
         </p>
         <p>
           <label for="description">Опис характеру (10–1000 символів)</label>
-          <textarea id="description" name="description" rows="4" cols="40" required minlength="10" maxlength="1000"></textarea>
+          <textarea id="description" name="description" rows="4" cols="40" required minlength="10" maxlength="1000" aria-describedby="description-error"></textarea>
+          <small class="field-error" id="description-error"></small>
         </p>
         <p class="choice">
-          <input id="hypoallergenic" name="hypoallergenic" type="checkbox" value="true">
+          <input id="hypoallergenic" name="hypoallergenic" type="checkbox" value="true" aria-describedby="hypoallergenic-error">
           <label for="hypoallergenic">Гіпоалергенна порода</label>
+          <small class="field-error" id="hypoallergenic-error"></small>
         </p>
       </fieldset>
       <div class="actions">

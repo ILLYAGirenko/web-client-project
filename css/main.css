@@ -405,7 +405,8 @@
 
   textarea { resize: vertical; }
   ::placeholder { color: var(--muted); }
-  form :is(input, select, textarea):user-invalid {
+  form:not([novalidate]) :is(input, select, textarea):user-invalid,
+  .field-grid [aria-invalid="true"] {
     border-color: var(--error);
     box-shadow: 0 0 0 2px var(--error);
   }
@@ -460,4 +461,23 @@
 @layer utilities {
   /* Відступ для переходу за якорем */
   :target { scroll-margin-block-start: var(--space-m); }
+}
+
+@layer components {
+  .field-error:empty { display: none; }
+  .field-error, .error-summary {
+    color: var(--error);
+    font-weight: 600;
+    border-inline-start: 0.25rem solid currentColor;
+    padding-inline-start: var(--space-s);
+  }
+  .error-summary {
+    margin-block: var(--space-m);
+    padding: var(--space-m);
+    background: var(--surface);
+  }
+  .field-grid .choice { flex-wrap: wrap; }
+  .choice label { flex: 1; }
+  .choice .field-error { flex-basis: 100%; }
+  fieldset > .field-error { grid-column: 1 / -1; }
 }
