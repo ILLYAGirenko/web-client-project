@@ -1,7 +1,7 @@
 import { breeds } from "./data.js";
 import { requireElement } from "./dom.js";
 import { renderCatalog } from "./catalog.js";
-import { handleAction } from "./actions.js";
+import { handleCatalogClick } from "./actions.js";
 import { applyFilters } from "./collection.js";
 import { DEFAULT_STATE } from "./types/filter-state.js";
 import { readFilterState, restoreFilters, updateUrl } from "./filters.js";
@@ -53,6 +53,6 @@ form.addEventListener("reset", () => {
     state = DEFAULT_STATE;
     updatePage();
 });
-list.addEventListener("click", event => handleAction(event, favorites, favoriteIds));
+list.addEventListener("click", event => handleCatalogClick(event, list, favorites, favoriteIds));
 updatePage();
 //# sourceMappingURL=main.js.map
