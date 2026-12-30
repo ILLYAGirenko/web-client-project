@@ -240,6 +240,8 @@
 
   .catalog-stats dt { margin: 0; }
   .catalog-stats dd { margin: 0; font-weight: 600; }
+  .breed-card__title mark { border-radius: var(--space-xs); }
+  .breed-list__empty p { margin-inline: auto; overflow-wrap: anywhere; }
 
   .breed-list {
     display: grid;

@@ -18,7 +18,11 @@ let state = restoreFilters(form, new URLSearchParams(location.search));
 
 function updatePage() {
   const items = applyFilters(breeds, state);
+  const category = Array.from(form.elements.category).find(input => input.value === state.category);
   count.value = renderCatalog(items, list, template, {
+    query: state.q,
+    category: category.labels[0].textContent,
+    hasData: breeds.length > 0,
     favoriteIds,
   });
   count.textContent = count.value;
@@ -45,6 +49,7 @@ form.addEventListener("submit", event => {
 });
 form.addEventListener("reset", () => {
   delayedSearch.cancel();
+  if (list.contains(document.activeElement)) form.elements.q.focus();
   state = DEFAULT_STATE;
   updatePage();
 });
