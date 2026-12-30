@@ -1,4 +1,4 @@
-import { rules } from "./validators.js";
+import { validateValue } from "./validators.js";
 import { validityMessage } from "./messages.js";
 function group(field) {
     return field.type === "radio" ? field.form.elements.namedItem(field.name) : [field];
@@ -20,12 +20,12 @@ export function clearFieldError(field) {
 }
 export function validateField(field, context) {
     field.setCustomValidity("");
-    const message = validityMessage(field) || rules[field.name]?.(field.value, {
+    const message = validityMessage(field) || validateValue(field.name, field.value, {
         ...context,
         minLength: field.minLength,
         lifeMin: field.form.elements.namedItem("lifeMin")?.value,
         file: field.files?.[0],
-    }) || "";
+    });
     field.setCustomValidity(message);
     if (field.checkValidity())
         clearFieldError(field);
