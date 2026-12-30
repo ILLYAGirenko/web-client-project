@@ -25,10 +25,10 @@ export function renderCatalog(items, list, template, { query, category, hasData,
   const cards = items.map((item, index) => {
     const entry = createCard(item, template, index === 0);
     if (query.trim()) {
-      requireElement(entry, "h3").replaceChildren(createHighlightedText(item.title, query));
+      requireElement(entry, "h3", HTMLElement).replaceChildren(createHighlightedText(item.title, query));
     }
     if (favoriteIds.has(item.id)) {
-      requireElement(entry, '[data-action="favorite"]').setAttribute("aria-pressed", "true");
+      requireElement(entry, '[data-action="favorite"]', HTMLElement).setAttribute("aria-pressed", "true");
     }
     return entry;
   });

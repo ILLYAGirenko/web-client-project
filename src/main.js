@@ -8,12 +8,12 @@ import { readFilterState, restoreFilters, updateUrl } from "./filters.js";
 import { debounce } from "./debounce.js";
 import { renderStats } from "./stats.js";
 
-const list = requireElement(document, "#breed-list");
-const template = requireElement(document, "#breed-template");
-const favorites = requireElement(document, "#favorites");
-const count = requireElement(document, "#catalog-count");
-const form = requireElement(document, "#catalog-filters");
-const panel = requireElement(document, "#catalog-stats");
+const list = requireElement(document, "#breed-list", HTMLElement);
+const template = requireElement(document, "#breed-template", HTMLElement);
+const favorites = requireElement(document, "#favorites", HTMLElement);
+const count = requireElement(document, "#catalog-count", HTMLElement);
+const form = requireElement(document, "#catalog-filters", HTMLElement);
+const panel = requireElement(document, "#catalog-stats", HTMLElement);
 const favoriteIds = new Set();
 let state = restoreFilters(form, new URLSearchParams(location.search));
 

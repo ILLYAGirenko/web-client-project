@@ -14,7 +14,7 @@ export function handleAction(event, counter, favoriteIds) {
     else favoriteIds.add(id);
     counter.textContent = `У вибраному ${pluralize(favoriteIds.size)}`;
   } else if (button.dataset.action === "toggle-description") {
-    const description = requireElement(button.parentElement, ".breed-description");
+    const description = requireElement(button.parentElement, ".breed-description", HTMLElement);
     description.hidden = !description.hidden;
     button.setAttribute("aria-expanded", String(!description.hidden));
     button.textContent = description.hidden ? "Показати опис" : "Сховати опис";

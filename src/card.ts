@@ -1,17 +1,18 @@
-import { fillBreed, requireElement } from "./dom.js";
+import { type CardBreed, fillBreed, requireElement } from "./dom.js";
 import { buildDetailsUrl } from "./format.js";
 
-export function createCard(item, template, priority) {
-  const entry = template.content.firstElementChild.cloneNode(true);
-  const find = selector => requireElement(entry, selector);
+export function createCard(item: CardBreed, template: HTMLTemplateElement, priority: boolean): HTMLLIElement {
+  const content = document.importNode(template.content, true);
+  const entry = requireElement(content, "li", HTMLLIElement);
+  const find = (selector: string) => requireElement(entry, selector, HTMLElement);
   const card = find("article");
   card.id = item.id;
   Object.assign(card.dataset, {
     id: item.id,
     category: item.category,
-    weight: item.weight,
-    hypoallergenic: item.hypoallergenic,
-    available: item.available,
+    weight: String(item.weight),
+    hypoallergenic: String(item.hypoallergenic),
+    available: String(item.available),
   });
   card.classList.toggle("breed-card--unavailable", !item.available);
   fillBreed(card, item, priority);
@@ -20,10 +21,10 @@ export function createCard(item, template, priority) {
   const description = find(".breed-description");
   description.textContent = item.description;
   const toggle = entry.querySelector('[data-action="toggle-description"]');
-  if (!toggle) return entry;
+  if (!(toggle instanceof HTMLButtonElement)) return entry;
   description.id = `description-${item.id}`;
   toggle.setAttribute("aria-controls", description.id);
-  const link = find("a");
+  const link = requireElement(entry, "a", HTMLAnchorElement);
   link.href = buildDetailsUrl(item.id, template.baseURI);
   link.setAttribute("aria-label", `Детальніше про породу — ${item.title}`);
   return entry;

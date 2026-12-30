@@ -31,8 +31,8 @@ export function renderDetails(item, template, heading, crumb) {
     return;
   }
 
-  const content = template.content.cloneNode(true);
-  const find = selector => requireElement(content, selector);
+  const content = doc.importNode(template.content, true);
+  const find = selector => requireElement(content, selector, HTMLElement);
   if (item.code === "golden-retriever") {
     const source = doc.createElement("source");
     source.type = "image/webp";

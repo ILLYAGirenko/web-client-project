@@ -14,7 +14,7 @@ export function renderStats(panel, items) {
         ...countByCategory(items),
     };
     for (const [key, value] of Object.entries(values)) {
-        requireElement(panel, `[data-stat="${key}"]`).textContent = value;
+        requireElement(panel, `[data-stat="${key}"]`, HTMLElement).textContent = value;
     }
 }
 //# sourceMappingURL=stats.js.map

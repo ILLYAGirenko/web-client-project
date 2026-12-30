@@ -1,14 +1,22 @@
 import { categoryLabel, formatDate, formatWeight } from "./format.js";
+import type { Breed } from "./types/breed.js";
 
-export function requireElement(root, selector) {
+export type CardBreed = Omit<Breed, "stats"> & { previewImage?: string | null };
+
+export function requireElement<T extends Element>(
+  root: ParentNode, selector: string, expected: new () => T,
+): T {
   const element = root.querySelector(selector);
   if (!element) throw new Error(`Елемент не знайдено — ${selector}`);
+  if (!(element instanceof expected)) {
+    throw new Error(`Очікується ${expected.name} для ${selector}, отримано ${element.constructor.name}`);
+  }
   return element;
 }
 
-export function fillBreed(root, item, priority) {
-  const find = selector => requireElement(root, selector);
-  const image = find("img");
+export function fillBreed(root: ParentNode, item: CardBreed, priority: boolean) {
+  const find = (selector: string) => requireElement(root, selector, HTMLElement);
+  const image = requireElement(root, "img", HTMLImageElement);
   const path = `./images/breeds/${item.code}`;
   image.alt = item.imageAlt;
   image.title = item.title;
@@ -28,10 +36,10 @@ export function fillBreed(root, item, priority) {
   find(".species").textContent = item.species === "dog" ? "Собака" : "Кішка";
   find(".size").textContent = categoryLabel(item.category);
   find(".life").textContent = `${item.lifeMin}–${item.lifeMax} років`;
-  const weight = find("data");
-  weight.value = item.weight;
+  const weight = requireElement(root, "data", HTMLDataElement);
+  weight.value = String(item.weight);
   weight.textContent = formatWeight(item.weight);
-  const date = find("time");
+  const date = requireElement(root, "time", HTMLTimeElement);
   date.dateTime = item.addedAt;
   date.textContent = formatDate(item.addedAt);
 }
