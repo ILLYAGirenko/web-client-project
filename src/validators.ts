@@ -47,16 +47,20 @@ function contactDate(value: string, { today }: ValidationContext): string {
   return value && value <= today ? "Оберіть дату не раніше завтрашнього дня." : "";
 }
 
-const fieldRules: Readonly<Record<string, readonly Validator[]>> = {
+const fieldRules = new Map<string, readonly Validator[]>(Object.entries({
   ...RULES,
   image: [imageType],
   visitorName: [visitorName],
   comment: [minText],
   contactDate: [contactDate],
-};
+}));
+
+export function getRules(name: string): readonly Validator[] {
+  return fieldRules.get(name) ?? [];
+}
 
 export function validateValue(name: string, value: string, context: ValidationContext): string {
-  for (const rule of fieldRules[name] ?? []) {
+  for (const rule of getRules(name)) {
     const message = rule(value, context);
     if (message) return message;
   }

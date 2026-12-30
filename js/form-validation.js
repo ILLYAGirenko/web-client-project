@@ -1,10 +1,16 @@
+import { requireElement } from "./dom.js";
+import { getFields, isFormField } from "./form-fields.js";
 import { validateValue } from "./validators.js";
-import { validityMessage } from "./messages.js";
+import { getNativeMessage } from "./messages.js";
 function group(field) {
-    return field.type === "radio" ? field.form.elements.namedItem(field.name) : [field];
+    if (field.type !== "radio" || !field.form)
+        return [field];
+    return getFields(field.form).filter(input => input.type === "radio" && input.name === field.name);
 }
 function errorBox(field) {
-    return field.form.querySelector(`#${field.name}-error`);
+    if (!field.form)
+        throw new Error("Поле поза формою");
+    return requireElement(field.form, `#${field.name}-error`, HTMLElement);
 }
 export function showFieldError(field, message) {
     errorBox(field).textContent = message;
@@ -20,11 +26,12 @@ export function clearFieldError(field) {
 }
 export function validateField(field, context) {
     field.setCustomValidity("");
-    const message = validityMessage(field) || validateValue(field.name, field.value, {
+    const minimum = field.form?.elements.namedItem("lifeMin");
+    const message = getNativeMessage(field) || validateValue(field.name, field.value, {
         ...context,
-        minLength: field.minLength,
-        lifeMin: field.form.elements.namedItem("lifeMin")?.value,
-        file: field.files?.[0],
+        minLength: "minLength" in field ? field.minLength : undefined,
+        lifeMin: minimum instanceof HTMLInputElement ? minimum.value : undefined,
+        file: field instanceof HTMLInputElement ? field.files?.[0] : undefined,
     });
     field.setCustomValidity(message);
     if (field.checkValidity())
@@ -34,7 +41,7 @@ export function validateField(field, context) {
     return field.validity.valid;
 }
 function fields(form) {
-    return Array.from(form.elements).filter(field => field.willValidate && field.type !== "submit" && field === group(field)[0]);
+    return getFields(form).filter(field => field.willValidate && field.type !== "submit" && field === group(field)[0]);
 }
 export function renderErrorSummary(form, summary) {
     const invalid = fields(form).filter(field => field.hasAttribute("aria-invalid"));
@@ -48,7 +55,7 @@ export function renderErrorSummary(form, summary) {
     for (const field of invalid) {
         const link = document.createElement("a");
         link.href = "#" + field.id;
-        const label = field.type === "radio" ? "Оцінка" : field.labels[0].textContent;
+        const label = field.type === "radio" ? "Оцінка" : field.labels?.[0]?.textContent ?? field.name;
         link.textContent = `${label} — ${errorBox(field).textContent}`;
         const row = document.createElement("li");
         row.append(link);
@@ -65,7 +72,7 @@ export function validateForm(form, summary, context) {
     return summary.hidden;
 }
 export function bindValidation(form, context, onSuccess, clearResult) {
-    const summary = document.querySelector(".error-summary");
+    const summary = requireElement(form.ownerDocument, ".error-summary", HTMLElement);
     form.noValidate = true;
     function currentContext() {
         const today = new Date().toLocaleDateString("sv-SE");
@@ -73,7 +80,7 @@ export function bindValidation(form, context, onSuccess, clearResult) {
     }
     function check(event) {
         const field = event.target;
-        if (!field.name || !field.willValidate)
+        if (!isFormField(field) || !field.name || !field.willValidate)
             return;
         if (event.type !== "focusout")
             clearResult();
@@ -91,7 +98,7 @@ export function bindValidation(form, context, onSuccess, clearResult) {
         }
         if (field.name === "lifeMin") {
             const maximum = form.elements.namedItem("lifeMax");
-            if (maximum.hasAttribute("aria-invalid"))
+            if (isFormField(maximum) && maximum.hasAttribute("aria-invalid"))
                 recheck(maximum);
         }
         if (changed && !summary.hidden)

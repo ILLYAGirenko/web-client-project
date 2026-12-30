@@ -1,46 +1,67 @@
 import { createCard } from "./card.js";
-import { bindValidation } from "./form-validation.js";
+import { requireElement } from "./dom.js";
+import { getFields } from "./form-fields.js";
+import { bindValidation, showFieldError } from "./form-validation.js";
+import { parseOptionalNumber, readText } from "./form-values.js";
+import { isCategory, isSpecies } from "./guards.js";
 export function formDataToItem(data) {
-    const text = name => data.get(name)?.trim() || null;
-    const number = name => text(name) === null ? null : Number(text(name));
+    const text = (name) => readText(data, name).trim();
+    const species = text("species");
+    const category = text("category");
+    if (!isSpecies(species))
+        return { ok: false, field: "species", message: "Оберіть вид зі списку." };
+    if (!isCategory(category) || category === "unassigned") {
+        return { ok: false, field: "category", message: "Оберіть розмірну групу зі списку." };
+    }
+    const weight = parseOptionalNumber(text("weight"));
+    const lifeMin = parseOptionalNumber(text("lifeMin"));
+    const lifeMax = parseOptionalNumber(text("lifeMax"));
+    if (weight === null)
+        return { ok: false, field: "weight", message: "Введіть вагу числом." };
+    if (lifeMin === null)
+        return { ok: false, field: "lifeMin", message: "Введіть мінімальну кількість років числом." };
+    if (lifeMax === null)
+        return { ok: false, field: "lifeMax", message: "Введіть максимальну кількість років числом." };
     const image = data.get("image");
     return {
-        ...(data.has("id") && { id: text("id") }),
-        title: text("title")?.replace(/\s+/g, " ") ?? null,
-        code: text("code"),
-        species: text("species"),
-        category: text("category"),
-        weight: number("weight"),
-        lifeMin: number("lifeMin"),
-        lifeMax: number("lifeMax"),
-        addedAt: text("addedAt"),
-        description: text("description"),
-        hypoallergenic: data.has("hypoallergenic"),
-        image: image?.name ? image : null,
+        ok: true,
+        item: {
+            ...(data.has("id") && { id: text("id") }),
+            title: text("title").replace(/\s+/g, " "),
+            code: text("code"),
+            species, category, weight, lifeMin, lifeMax,
+            addedAt: text("addedAt"),
+            description: text("description"),
+            hypoallergenic: readText(data, "hypoallergenic") === "true",
+            image: image instanceof File && image.name ? image : null,
+        },
     };
 }
 export function fillForm(form, item) {
-    for (const field of form.elements) {
-        if (!field.name || field.type === "file")
+    const values = new Map(Object.entries(item));
+    for (const field of getFields(form)) {
+        const value = values.get(field.name);
+        if (field.type === "file" || value === undefined)
             continue;
-        const value = item[field.name];
-        if (field.type === "checkbox")
-            field.defaultChecked = value;
-        else if (field.type === "select-one") {
+        if (field instanceof HTMLInputElement && field.type === "checkbox") {
+            field.defaultChecked = value === true;
+        }
+        else if (field instanceof HTMLSelectElement) {
             for (const option of field.options)
                 option.defaultSelected = option.value === value;
         }
         else
-            field.defaultValue = value;
+            field.defaultValue = String(value);
     }
     form.reset();
 }
 export function setupAdmin(form, items, original) {
-    const preview = document.querySelector("#preview");
-    const list = preview.querySelector("ul");
-    const json = preview.querySelector("pre");
-    const template = document.querySelector("#breed-template");
-    let imageUrl;
+    const doc = form.ownerDocument;
+    const preview = requireElement(doc, "#preview", HTMLElement);
+    const list = requireElement(preview, "ul", HTMLUListElement);
+    const json = requireElement(preview, "pre", HTMLPreElement);
+    const template = requireElement(doc, "#breed-template", HTMLTemplateElement);
+    let imageUrl = null;
     function clearPreview() {
         if (imageUrl)
             URL.revokeObjectURL(imageUrl);
@@ -50,7 +71,17 @@ export function setupAdmin(form, items, original) {
         json.textContent = "";
     }
     function showPreview() {
-        const item = formDataToItem(new FormData(form));
+        const result = formDataToItem(new FormData(form));
+        if (!result.ok) {
+            const field = getFields(form).find(input => input.name === result.field);
+            if (!field)
+                throw new Error("Поле не знайдено — " + result.field);
+            field.setCustomValidity(result.message);
+            showFieldError(field, result.message);
+            field.focus();
+            return;
+        }
+        const { item } = result;
         imageUrl = item.image ? URL.createObjectURL(item.image) : null;
         const card = createCard({
             ...item,

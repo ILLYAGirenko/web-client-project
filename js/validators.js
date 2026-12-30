@@ -35,15 +35,18 @@ function visitorName(value) {
 function contactDate(value, { today }) {
     return value && value <= today ? "Оберіть дату не раніше завтрашнього дня." : "";
 }
-const fieldRules = {
+const fieldRules = new Map(Object.entries({
     ...RULES,
     image: [imageType],
     visitorName: [visitorName],
     comment: [minText],
     contactDate: [contactDate],
-};
+}));
+export function getRules(name) {
+    return fieldRules.get(name) ?? [];
+}
 export function validateValue(name, value, context) {
-    for (const rule of fieldRules[name] ?? []) {
+    for (const rule of getRules(name)) {
         const message = rule(value, context);
         if (message)
             return message;
