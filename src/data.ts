@@ -1,4 +1,6 @@
-export const breeds = [
+import type { Breed } from "./types/breed.js";
+
+export const breeds: readonly Breed[] = [
   {
     id: "breed-bichon-frise",
     code: "bichon-frise",
