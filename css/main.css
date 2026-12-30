@@ -264,6 +264,26 @@
     font: 1rem var(--font);
   }
 
+  /* Сторінка породи */
+  .breed-overview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-l);
+    margin-block-start: var(--space-l);
+  }
+
+  .breed-overview > * { flex: 1 1 22rem; min-inline-size: 0; margin: 0; }
+  .breed-overview h2 { margin-block-start: 0; }
+  .breed-overview .breed-meta > div {
+    display: flex;
+    gap: var(--space-s);
+    align-items: baseline;
+    padding-block: var(--space-xs);
+  }
+
+  .breed-overview dt { flex: 0 0 48%; margin: 0; }
+  .breed-overview dd { min-inline-size: 0; }
+
   /* Числові стовпці та часті запитання */
   .measurements tr > :not(:first-child), .catalog-table tr > :nth-child(3) {
     text-align: end;
