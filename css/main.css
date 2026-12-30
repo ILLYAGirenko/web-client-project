@@ -82,3 +82,102 @@
   dt { color: var(--muted); font-size: 0.9rem; margin-block-start: var(--space-s); }
   dd { margin: 0; font-weight: 600; }
 }
+
+@layer components {
+  /* Спільні частини сторінок */
+  .main-content, .reference-aside, .site-header, .site-footer {
+    padding-inline: max(var(--space-m), (100% - 54rem) / 2);
+    padding-block: var(--space-l);
+  }
+
+  .site-header, .site-footer { background: var(--surface); }
+  .site-header { border-block-start: 0.35rem solid var(--accent); }
+  .site-header p { margin-block-start: 0; font-size: 1.4rem; color: var(--accent); }
+  .site-footer { color: var(--muted); font-size: 0.95rem; }
+  .site-footer address { font-style: normal; }
+  .reference-aside { background: var(--sage); }
+  .reference-aside h2, .main-content > h1:first-child { margin-block-start: 0; }
+
+  .main-nav ul, .breadcrumbs ol, .breed-list { list-style: none; padding: 0; margin: 0; }
+  .main-nav li, .breadcrumbs li { display: inline; }
+  .main-nav a {
+    display: inline-block;
+    padding: var(--space-xs) var(--space-s);
+    border-radius: var(--radius);
+  }
+
+  [aria-current="page"] { font-weight: 700; }
+  .main-nav [aria-current="page"], .site-footer [aria-current="page"] {
+    color: var(--on-accent);
+    background: var(--accent);
+    text-decoration: none;
+  }
+
+  .breadcrumbs { color: var(--muted); }
+  .breadcrumbs [aria-current="page"]::before {
+    content: "›";
+    margin-inline: var(--space-s);
+  }
+
+  /* Каталог */
+  .breed-card {
+    background: var(--surface);
+    padding: var(--space-l);
+    margin-block: var(--space-l);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+  }
+
+  .breed-card__title { margin-block-start: 0; font-size: 1.7rem; }
+  .breed-card img { max-inline-size: min(100%, 30rem); }
+  .breed-meta data { color: var(--accent); font-size: 1.2rem; }
+  .breed-card__size {
+    inline-size: fit-content;
+    padding-inline: var(--space-s);
+    border-radius: 2rem;
+    background: var(--sage);
+  }
+
+  .breed-card[data-category="medium"] .breed-card__size { background: var(--sand); }
+  .breed-card[data-category="large"] .breed-card__size { background: var(--clay); }
+  .breed-card[data-hypoallergenic="true"] .breed-card__allergy {
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .breed-card[data-hypoallergenic="true"] .breed-card__allergy::before { content: "✓ "; }
+  .breed-card--unavailable { border: 2px dashed var(--border); box-shadow: none; }
+  .breed-card--unavailable img { filter: grayscale(1); }
+  .breed-card--unavailable .breed-card__title::after {
+    content: " (недоступно)";
+    color: var(--muted);
+    font: 1rem var(--font);
+  }
+
+  /* Числові стовпці та часті запитання */
+  .measurements tr > :not(:first-child), .catalog-table tr > :nth-child(3) {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 42rem) {
+    .catalog-table { display: block; overflow-x: auto; }
+    .catalog-table :is(th, td) { min-inline-size: 8rem; }
+  }
+
+  .faq {
+    background: var(--surface);
+    padding: var(--space-m);
+    margin-block: var(--space-s);
+    border-radius: var(--radius);
+  }
+
+  .faq summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+  .faq summary::marker { content: "+  "; }
+  .faq[open] summary::marker { content: "−  "; }
+}
+
+@layer utilities {
+  /* Відступ для переходу за якорем */
+  :target { scroll-margin-block-start: var(--space-m); }
+}
