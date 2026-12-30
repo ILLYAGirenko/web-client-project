@@ -7,6 +7,7 @@
   <title>ЛапаДовідник - каталог порід тварин</title>
   <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="./css/main.css">
+  <script type="module" src="./js/main.js"></script>
 </head>
 <body>
   <header id="site-header" class="site-header">
@@ -72,215 +73,43 @@
     <section id="catalog" class="catalog-section" aria-labelledby="catalog-heading">
       <h2 id="catalog-heading">Каталог порід</h2>
       <p id="catalog-summary" class="catalog-summary">
-        Показано порід: <data id="catalog-count" value="6">6</data>.
-        Останнє оновлення: <time datetime="2026-12-25">25 грудня 2026 року</time>.
+        Показано порід: <data id="catalog-count" value="0">0</data>.
+        Останнє оновлення: <time datetime="2026-12-27">27 грудня 2026 року</time>.
       </p>
 
-      <ul id="breed-list" class="breed-list">
+      <noscript>Щоб переглянути породи, увімкніть JavaScript.</noscript>
+      <ul id="breed-list" class="breed-list"></ul>
+      <template id="breed-template">
         <li class="breed-item">
-          <article id="breed-bichon-frise" class="breed-card" data-category="small" data-weight="5.5" data-hypoallergenic="true">
-            <h3 class="breed-card__title">Бішон фрізе</h3>
-            <img
-              src="./images/breeds/bichon-frise-800.jpg"
-              srcset="./images/breeds/bichon-frise-480.jpg 480w, ./images/breeds/bichon-frise-800.jpg 800w"
-              sizes="(width < 35rem) calc(100vw - 4rem),
+          <article class="breed-card">
+            <h3 class="breed-card__title">Назва породи</h3>
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="800" height="600" alt="" sizes="(width < 35rem) calc(100vw - 4rem),
                      (width < 52rem) calc(50vw - 3.5rem),
                      (width < 69rem) calc((100vw - 10rem) / 3),
                      (width < 74rem) calc(25vw - 3.25rem),
-                     15.25rem"
-              width="800"
-              height="600"
-              alt="Білий кучерявий пес породи бішон фрізе, що стоїть на темному фоні"
-              title="Бішон фрізе - мала гіпоалергенна порода собак"
-              fetchpriority="high">
-            <span class="breed-card__size">Мала</span>
+                     15.25rem">
+            <span class="breed-card__size size"></span>
             <dl class="breed-meta">
               <dt>Вид</dt>
-              <dd>Собака</dd>
+              <dd class="species"></dd>
               <dt>Очікувана тривалість життя</dt>
-              <dd>12-15 років</dd>
+              <dd class="life"></dd>
               <dt>Додано до каталогу</dt>
-              <dd><time datetime="2026-12-20">20 грудня 2026 року</time></dd>
+              <dd><time></time></dd>
             </dl>
-            <p class="breed-description">Життєрадісна, лагідна та товариська порода, яка добре ладнає з дітьми й іншими тваринами. Потребує регулярної уваги та догляду за кучерявою шерстю.</p>
+            <div>
+              <p class="breed-description"></p>
+            </div>
             <div class="breed-card__bottom">
-              <p>Середня вага <data value="5.5">5,5 кг</data></p>
-              <p class="breed-card__allergy">Гіпоалергенна: так</p>
-              <a href="./details.html" aria-label="Детальніше про породу — Бішон фрізе">Детальніше</a>
+              <p>Середня вага <data value=""></data></p>
+              <p class="breed-card__allergy"></p>
+              <div class="actions">
+                <a>Детальніше</a>
+              </div>
             </div>
           </article>
         </li>
-
-        <li class="breed-item">
-          <article id="breed-siamese-cat" class="breed-card" data-category="small" data-weight="4.0" data-hypoallergenic="false">
-            <h3 class="breed-card__title">Сіамська кішка</h3>
-            <img
-              src="./images/breeds/siamese-cat-800.jpg"
-              srcset="./images/breeds/siamese-cat-480.jpg 480w, ./images/breeds/siamese-cat-800.jpg 800w"
-              sizes="(width < 35rem) calc(100vw - 4rem),
-                     (width < 52rem) calc(50vw - 3.5rem),
-                     (width < 69rem) calc((100vw - 10rem) / 3),
-                     (width < 74rem) calc(25vw - 3.25rem),
-                     15.25rem"
-              width="800"
-              height="600"
-              alt="Сіамська кішка зі світлою шерстю, темними вушками та блакитними очима"
-              title="Сіамська кішка - мала порода котів"
-              loading="lazy">
-            <span class="breed-card__size">Мала</span>
-            <dl class="breed-meta">
-              <dt>Вид</dt>
-              <dd>Кіт</dd>
-              <dt>Очікувана тривалість життя</dt>
-              <dd>15-20 років</dd>
-              <dt>Додано до каталогу</dt>
-              <dd><time datetime="2026-12-21">21 грудня 2026 року</time></dd>
-            </dl>
-            <p class="breed-description">Допитлива, розумна та дуже говірка кішка, яка сильно прив’язується до господаря. Любить активні ігри й не переносить тривалої самотності.</p>
-            <div class="breed-card__bottom">
-              <p>Середня вага <data value="4.0">4 кг</data></p>
-              <p class="breed-card__allergy">Гіпоалергенна: ні</p>
-              <a href="./details.html" aria-label="Детальніше про породу — Сіамська кішка">Детальніше</a>
-            </div>
-          </article>
-        </li>
-
-        <li class="breed-item">
-          <article id="breed-medium-poodle" class="breed-card" data-category="medium" data-weight="12.0" data-hypoallergenic="true">
-            <h3 class="breed-card__title">Середній пудель</h3>
-            <img
-              src="./images/breeds/medium-poodle-800.jpg"
-              srcset="./images/breeds/medium-poodle-480.jpg 480w, ./images/breeds/medium-poodle-800.jpg 800w"
-              sizes="(width < 35rem) calc(100vw - 4rem),
-                     (width < 52rem) calc(50vw - 3.5rem),
-                     (width < 69rem) calc((100vw - 10rem) / 3),
-                     (width < 74rem) calc(25vw - 3.25rem),
-                     15.25rem"
-              width="800"
-              height="600"
-              alt="Собака породи середній пудель із густою кучерявою шерстю абрикосового кольору"
-              title="Середній пудель - середня гіпоалергенна порода собак"
-              loading="lazy">
-            <span class="breed-card__size">Середня</span>
-            <dl class="breed-meta">
-              <dt>Вид</dt>
-              <dd>Собака</dd>
-              <dt>Очікувана тривалість життя</dt>
-              <dd>12-15 років</dd>
-              <dt>Додано до каталогу</dt>
-              <dd><time datetime="2026-12-22">22 грудня 2026 року</time></dd>
-            </dl>
-            <p class="breed-description">Врівноважений і кмітливий собака, який легко навчається новим командам. Добре пристосовується до життя у квартирі за умови щоденних прогулянок і розумових навантажень.</p>
-            <div class="breed-card__bottom">
-              <p>Середня вага <data value="12.0">12 кг</data></p>
-              <p class="breed-card__allergy">Гіпоалергенна: так</p>
-              <a href="./details.html" aria-label="Детальніше про породу — Середній пудель">Детальніше</a>
-            </div>
-          </article>
-        </li>
-
-        <li class="breed-item">
-          <article id="breed-beagle" class="breed-card" data-category="medium" data-weight="11.5" data-hypoallergenic="false">
-            <h3 class="breed-card__title">Бігль</h3>
-            <img
-              src="./images/breeds/beagle-800.jpg"
-              srcset="./images/breeds/beagle-480.jpg 480w, ./images/breeds/beagle-800.jpg 800w"
-              sizes="(width < 35rem) calc(100vw - 4rem),
-                     (width < 52rem) calc(50vw - 3.5rem),
-                     (width < 69rem) calc((100vw - 10rem) / 3),
-                     (width < 74rem) calc(25vw - 3.25rem),
-                     15.25rem"
-              width="800"
-              height="600"
-              alt="Триколірний бігль із довгими м’якими вухами на осінній дорозі"
-              title="Бігль - середня порода собак"
-              loading="lazy">
-            <span class="breed-card__size">Середня</span>
-            <dl class="breed-meta">
-              <dt>Вид</dt>
-              <dd>Собака</dd>
-              <dt>Очікувана тривалість життя</dt>
-              <dd>12-15 років</dd>
-              <dt>Додано до каталогу</dt>
-              <dd><time datetime="2026-12-23">23 грудня 2026 року</time></dd>
-            </dl>
-            <p class="breed-description">Енергійний, доброзичливий і допитливий мисливський собака з розвиненим нюхом. Потребує активних прогулянок на свіжому повітрі та терплячого дресирування.</p>
-            <div class="breed-card__bottom">
-              <p>Середня вага <data value="11.5">11,5 кг</data></p>
-              <p class="breed-card__allergy">Гіпоалергенна: ні</p>
-              <a href="./details.html" aria-label="Детальніше про породу — Бігль">Детальніше</a>
-            </div>
-          </article>
-        </li>
-
-        <li class="breed-item">
-          <article id="breed-giant-schnauzer" class="breed-card" data-category="large" data-weight="38.0" data-hypoallergenic="true">
-            <h3 class="breed-card__title">Різеншнауцер</h3>
-            <img
-              src="./images/breeds/giant-schnauzer-800.jpg"
-              srcset="./images/breeds/giant-schnauzer-480.jpg 480w, ./images/breeds/giant-schnauzer-800.jpg 800w"
-              sizes="(width < 35rem) calc(100vw - 4rem),
-                     (width < 52rem) calc(50vw - 3.5rem),
-                     (width < 69rem) calc((100vw - 10rem) / 3),
-                     (width < 74rem) calc(25vw - 3.25rem),
-                     15.25rem"
-              width="800"
-              height="600"
-              alt="Чорний різеншнауцер із густою бородою та виразними бровами"
-              title="Різеншнауцер - велика гіпоалергенна порода собак"
-              loading="lazy">
-            <span class="breed-card__size">Велика</span>
-            <dl class="breed-meta">
-              <dt>Вид</dt>
-              <dd>Собака</dd>
-              <dt>Очікувана тривалість життя</dt>
-              <dd>12-15 років</dd>
-              <dt>Додано до каталогу</dt>
-              <dd><time datetime="2026-12-24">24 грудня 2026 року</time></dd>
-            </dl>
-            <p class="breed-description">Відданий, спокійний і пильний собака-охоронець із високим рівнем інтелекту. Потребує послідовної соціалізації, регулярних тренувань та значної фізичної активності.</p>
-            <div class="breed-card__bottom">
-              <p>Середня вага <data value="38.0">38 кг</data></p>
-              <p class="breed-card__allergy">Гіпоалергенна: так</p>
-              <a href="./details.html" aria-label="Детальніше про породу — Різеншнауцер">Детальніше</a>
-            </div>
-          </article>
-        </li>
-
-        <li class="breed-item">
-          <article id="breed-golden-retriever" class="breed-card" data-category="large" data-weight="30.0" data-hypoallergenic="false">
-            <h3 class="breed-card__title">Золотистий ретривер</h3>
-            <img
-              src="./images/breeds/golden-retriever-800.jpg"
-              srcset="./images/breeds/golden-retriever-480.jpg 480w, ./images/breeds/golden-retriever-800.jpg 800w"
-              sizes="(width < 35rem) calc(100vw - 4rem),
-                     (width < 52rem) calc(50vw - 3.5rem),
-                     (width < 69rem) calc((100vw - 10rem) / 3),
-                     (width < 74rem) calc(25vw - 3.25rem),
-                     15.25rem"
-              width="800"
-              height="600"
-              alt="Золотистий ретривер із довгою світло-золотою шерстю, що стоїть на листі"
-              title="Золотистий ретривер - велика порода собак"
-              loading="lazy">
-            <span class="breed-card__size">Велика</span>
-            <dl class="breed-meta">
-              <dt>Вид</dt>
-              <dd>Собака</dd>
-              <dt>Очікувана тривалість життя</dt>
-              <dd>10-12 років</dd>
-              <dt>Додано до каталогу</dt>
-              <dd><time datetime="2026-12-25">25 грудня 2026 року</time></dd>
-            </dl>
-            <p class="breed-description">Доброзичлива, терпляча та слухняна сімейна порода. Добре піддається навчанню й охоче проводить час в активних іграх на природі.</p>
-            <div class="breed-card__bottom">
-              <p>Середня вага <data value="30.0">30 кг</data></p>
-              <p class="breed-card__allergy">Гіпоалергенна: ні</p>
-              <a href="./details.html" aria-label="Детальніше про породу — Золотистий ретривер">Детальніше</a>
-            </div>
-          </article>
-        </li>
-      </ul>
+      </template>
     </section>
   </main>
 
