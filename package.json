@@ -1,0 +1,14 @@
+{
+  "name": "lapa-dovidnyk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "checks": "npm run build && node js/checks.js"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2"
+  }
+}
