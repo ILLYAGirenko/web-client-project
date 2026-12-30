@@ -230,14 +230,22 @@
   .chips input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 3px; }
 
   .breed-list {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
     gap: var(--space-m);
     max-inline-size: none;
     margin-block-start: var(--space-m);
   }
 
-  .breed-item { display: flex; flex: 1 1 16rem; min-inline-size: 0; }
+  .breed-list__empty {
+    grid-column: 1 / -1;
+    padding: var(--space-l);
+    text-align: center;
+    background: var(--surface);
+    border-radius: var(--radius-card);
+  }
+
+  .breed-item { display: flex; min-inline-size: 0; }
   .breed-card {
     display: flex;
     flex-direction: column;
@@ -250,7 +258,7 @@
   }
 
   .breed-card__title { margin-block-start: 0; font-size: 1.7rem; }
-  .breed-card img { inline-size: 100%; }
+  .breed-card img { inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   .breed-card .breed-meta { margin-block: 0; }
   .breed-card__bottom {
     margin-block-start: auto;
