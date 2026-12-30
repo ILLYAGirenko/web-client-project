@@ -304,24 +304,32 @@
   }
 
   /* Сторінка породи */
-  .breed-overview {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-l);
-    margin-block-start: var(--space-l);
+  .details-page {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    column-gap: var(--space-l);
+    align-content: start;
   }
 
-  .breed-overview > * { flex: 1 1 22rem; min-inline-size: 0; margin: 0; }
-  .breed-overview h2 { margin-block-start: 0; }
-  .breed-overview .breed-meta > div {
-    display: flex;
-    gap: var(--space-s);
+  .details-page > :not(figure, #traits) { grid-column: 1 / -1; }
+  .details-page > figure, #traits { margin-block: var(--space-l) 0; }
+  #traits h2 { margin-block-start: 0; }
+  #traits .breed-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-s);
+  }
+
+  #traits .breed-meta > div {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
     align-items: baseline;
     padding-block: var(--space-xs);
   }
 
-  .breed-overview dt { flex: 0 0 48%; margin: 0; }
-  .breed-overview dd { min-inline-size: 0; }
+  #traits .breed-meta > div:not(:last-child) { border-block-end: 1px solid var(--border); }
+  #traits dt { margin: 0; }
 
   /* Числові стовпці та часті запитання */
   .measurements tr > :not(:first-child), .catalog-table tr > :nth-child(3) {
