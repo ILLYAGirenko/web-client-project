@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Редагування: Бішон фрізе — ЛапаДовідник</title>
+  <title>Редагування породи — ЛапаДовідник</title>
   <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="./css/main.css">
+  <script type="module" src="./js/admin-edit-page.js"></script>
 </head>
 <body>
   <header id="site-header" class="site-header">
@@ -28,74 +29,86 @@
       <ol>
         <li><a href="./index.html#catalog">Каталог порід</a></li>
         <li><a href="./admin.html">Адміністрування</a></li>
-        <li aria-current="page">Редагування: Бішон фрізе</li>
+        <li aria-current="page">Редагування породи</li>
       </ol>
     </nav>
-    <h1>Редагування: Бішон фрізе</h1>
-    <p>Статичний приклад редагування однієї породи. Зміни не зберігаються.</p>
+    <h1>Редагування породи</h1>
+    <p id="edit-note">Навчальний режим. Зміни не зберігаються.</p>
+    <div class="error-summary" tabindex="-1" hidden></div>
     <form class="field-grid" id="admin-edit-form" action="./admin-edit.html" method="get">
-      <input type="hidden" name="id" value="breed-bichon-frise">
+      <input type="hidden" name="id">
       <fieldset>
         <legend>Основні дані</legend>
         <p>
           <label for="title">Назва породи</label>
-          <input id="title" name="title" type="text" required minlength="2" maxlength="80" value="Бішон фрізе">
+          <input id="title" name="title" type="text" required minlength="2" maxlength="80" aria-describedby="title-error">
+          <small class="field-error" id="title-error"></small>
         </p>
         <p>
           <label for="code">Код породи</label>
-          <input id="code" name="code" type="text" required maxlength="50" pattern="[a-z0-9]+(-[a-z0-9]+)*" aria-describedby="code-hint" value="bichon-frise">
+          <input id="code" name="code" type="text" required maxlength="50" pattern="[a-z0-9]+(-[a-z0-9]+)*" aria-describedby="code-hint code-error">
           <small id="code-hint">Малі латинські літери й цифри, між словами один дефіс. Наприклад, bichon-frise.</small>
+          <small class="field-error" id="code-error"></small>
         </p>
         <p>
           <label for="species">Вид</label>
-          <select id="species" name="species" required>
+          <select id="species" name="species" required aria-describedby="species-error">
             <option value="">Оберіть зі списку</option>
-            <option value="dog" selected>Собака</option>
+            <option value="dog">Собака</option>
             <option value="cat">Кіт</option>
           </select>
+          <small class="field-error" id="species-error"></small>
         </p>
-        <p><a href="./images/breeds/bichon-frise-800.jpg">Поточне фото породи</a></p>
+        <p><a id="current-image">Поточне фото породи</a></p>
         <p>
           <label for="image">Фото (необов’язково)</label>
-          <input id="image" name="image" type="file" accept="image/jpeg,image/webp" aria-describedby="image-hint">
-          <small id="image-hint">Оберіть JPEG або WebP. У запиті буде лише назва файлу.</small>
+          <input id="image" name="image" type="file" accept="image/jpeg,image/webp" aria-describedby="image-hint image-error">
+          <small id="image-hint">Оберіть JPEG або WebP.</small>
+          <small class="field-error" id="image-error"></small>
         </p>
         <p>
           <label for="addedAt">Дата додавання</label>
-          <input id="addedAt" name="addedAt" type="date" min="2000-01-01" max="2099-12-31" required value="2026-12-20">
+          <input id="addedAt" name="addedAt" type="date" min="2000-01-01" max="2099-12-31" required aria-describedby="addedAt-error">
+          <small class="field-error" id="addedAt-error"></small>
         </p>
       </fieldset>
       <fieldset>
         <legend>Характеристики та опис</legend>
         <p>
           <label for="category">Розмірна група</label>
-          <select id="category" name="category" required>
+          <select id="category" name="category" required aria-describedby="category-error">
             <option value="">Оберіть зі списку</option>
-            <option value="small" selected>Мала (до 10 кг включно)</option>
+            <option value="small">Мала (до 10 кг включно)</option>
             <option value="medium">Середня (понад 10 і до 25 кг включно)</option>
             <option value="large">Велика (понад 25 кг)</option>
           </select>
+          <small class="field-error" id="category-error"></small>
         </p>
         <p>
           <label for="weight">Середня вага, кг</label>
-          <input id="weight" name="weight" type="number" min="0.1" max="150" step="0.1" required aria-describedby="weight-hint" value="5.5">
+          <input id="weight" name="weight" type="number" min="0.1" max="150" step="0.1" required aria-describedby="weight-hint weight-error">
           <small id="weight-hint">Від 0,1 до 150 кг із кроком 0,1 кг.</small>
+          <small class="field-error" id="weight-error"></small>
         </p>
         <p>
           <label for="lifeMin">Очікувана тривалість життя, від (років)</label>
-          <input id="lifeMin" name="lifeMin" type="number" min="1" max="40" step="1" required value="12">
+          <input id="lifeMin" name="lifeMin" type="number" min="1" max="40" step="1" required aria-describedby="lifeMin-error">
+          <small class="field-error" id="lifeMin-error"></small>
         </p>
         <p>
           <label for="lifeMax">Очікувана тривалість життя, до (років)</label>
-          <input id="lifeMax" name="lifeMax" type="number" min="1" max="40" step="1" required value="15">
+          <input id="lifeMax" name="lifeMax" type="number" min="1" max="40" step="1" required aria-describedby="lifeMax-error">
+          <small class="field-error" id="lifeMax-error"></small>
         </p>
         <p>
           <label for="description">Опис характеру (10–1000 символів)</label>
-          <textarea id="description" name="description" rows="4" cols="40" required minlength="10" maxlength="1000">Життєрадісна, лагідна та товариська порода, яка добре ладнає з дітьми й іншими тваринами. Потребує регулярної уваги та догляду за кучерявою шерстю.</textarea>
+          <textarea id="description" name="description" rows="4" cols="40" required minlength="10" maxlength="1000" aria-describedby="description-error"></textarea>
+          <small class="field-error" id="description-error"></small>
         </p>
         <p class="choice">
-          <input id="hypoallergenic" name="hypoallergenic" type="checkbox" value="true" checked>
+          <input id="hypoallergenic" name="hypoallergenic" type="checkbox" value="true" aria-describedby="hypoallergenic-error">
           <label for="hypoallergenic">Гіпоалергенна порода</label>
+          <small class="field-error" id="hypoallergenic-error"></small>
         </p>
       </fieldset>
       <div class="actions">
@@ -103,6 +116,35 @@
         <button type="reset">Скасувати зміни</button>
       </div>
     </form>
+    <section id="preview" tabindex="-1" aria-labelledby="preview-title" hidden>
+      <h2 id="preview-title">Попередній перегляд</h2>
+      <div class="preview-content">
+        <ul class="breed-list"></ul>
+        <pre></pre>
+      </div>
+      <template id="breed-template">
+        <li class="breed-item">
+          <article class="breed-card">
+            <h3 class="breed-card__title">Назва породи</h3>
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="800" height="600" alt="">
+            <span class="breed-card__size size"></span>
+            <dl class="breed-meta">
+              <dt>Вид</dt>
+              <dd class="species"></dd>
+              <dt>Очікувана тривалість життя</dt>
+              <dd class="life"></dd>
+              <dt>Додано до каталогу</dt>
+              <dd><time></time></dd>
+            </dl>
+            <p class="breed-description"></p>
+            <div class="breed-card__bottom">
+              <p>Середня вага <data value=""></data></p>
+              <p class="breed-card__allergy"></p>
+            </div>
+          </article>
+        </li>
+      </template>
+    </section>
     <p><a href="./admin.html">Повернутися до адміністрування</a></p>
   </main>
 
