@@ -1,5 +1,12 @@
 @layer reset, base, components, utilities;
 
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; }
+  img, video { max-inline-size: 100%; block-size: auto; }
+  input, select, textarea, button { font: inherit; }
+}
+
 @layer base {
   /* Палітра й розміри */
   :root {
@@ -26,4 +33,52 @@
     --radius-card: 1.25rem;
     --shadow: 0 0.4rem 1.5rem rgb(35 54 40 / 9%);
   }
+
+  /* Текст і взаємодія */
+  body {
+    background: var(--page);
+    color: var(--text);
+    font: 1rem/1.6 var(--font);
+    overflow-wrap: anywhere;
+  }
+
+  h1, h2, h3 {
+    font-family: Georgia, serif;
+    line-height: 1.2;
+    margin-block: var(--space-l) var(--space-s);
+  }
+
+  h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.35rem; }
+  p, ul, ol { margin-block: var(--space-s); max-inline-size: 65ch; }
+  ul, ol { padding-inline-start: var(--space-l); }
+  li::marker { color: var(--accent); }
+  mark { background: var(--sand); color: var(--text); }
+  a { color: var(--accent); text-underline-offset: 0.2em; }
+  a:hover { color: var(--hover); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  figure { margin-inline: 0; }
+  img, video { display: block; border-radius: var(--radius); }
+  figcaption, small {
+    display: block;
+    margin-block-start: var(--space-xs);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* Таблиці та характеристики */
+  table {
+    inline-size: 100%;
+    background: var(--surface);
+    border-collapse: collapse;
+    text-align: start;
+  }
+
+  caption { text-align: start; padding-block: var(--space-s); font-weight: 700; }
+  th, td { text-align: start; padding: var(--space-s); }
+  thead { background: var(--accent); color: var(--on-accent); }
+  tbody tr:nth-child(even) { background: var(--sage); }
+  dt { color: var(--muted); font-size: 0.9rem; margin-block-start: var(--space-s); }
+  dd { margin: 0; font-weight: 600; }
 }
