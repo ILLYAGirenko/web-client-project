@@ -1,6 +1,6 @@
 import { normalize } from "./collection.js";
 
-export function createHighlightedText(title, query) {
+export function createHighlightedText(title: string, query: string): DocumentFragment {
   const fragment = document.createDocumentFragment();
   const term = normalize(query);
   const text = title.toLocaleLowerCase("uk-UA");

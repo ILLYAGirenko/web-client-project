@@ -1,8 +1,9 @@
+import type { Breed } from "./types/breed.js";
 import { createCard } from "./card.js";
 import { requireElement } from "./dom.js";
 import { createHighlightedText } from "./highlight.js";
 
-export function createEmptyState(doc, query, category, hasData) {
+export function createEmptyState(doc: Document, query: string, category: string, hasData: boolean) {
   const message = doc.createElement("li");
   message.className = "breed-list__empty";
   if (!hasData) {
@@ -21,14 +22,24 @@ export function createEmptyState(doc, query, category, hasData) {
   return message;
 }
 
-export function renderCatalog(items, list, template, { query, category, hasData, favoriteIds }) {
+interface CatalogOptions {
+  query: string;
+  category: string;
+  hasData: boolean;
+  favoriteIds: ReadonlySet<string>;
+}
+
+export function renderCatalog(
+  items: readonly Breed[], list: HTMLUListElement, template: HTMLTemplateElement,
+  { query, category, hasData, favoriteIds }: CatalogOptions,
+): number {
   const cards = items.map((item, index) => {
     const entry = createCard(item, template, index === 0);
     if (query.trim()) {
-      requireElement(entry, "h3", HTMLElement).replaceChildren(createHighlightedText(item.title, query));
+      requireElement(entry, "h3", HTMLHeadingElement).replaceChildren(createHighlightedText(item.title, query));
     }
     if (favoriteIds.has(item.id)) {
-      requireElement(entry, '[data-action="favorite"]', HTMLElement).setAttribute("aria-pressed", "true");
+      requireElement(entry, '[data-action="favorite"]', HTMLButtonElement).setAttribute("aria-pressed", "true");
     }
     return entry;
   });
