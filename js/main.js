@@ -13,9 +13,12 @@ const form = requireElement(document, "#catalog-filters", HTMLFormElement);
 const panel = requireElement(document, "#catalog-stats", HTMLElement);
 const favoriteIds = new Set();
 const status = requireElement(document, "#catalog-status", HTMLElement);
+const empty = requireElement(document, "#catalog-empty", HTMLElement);
+const error = requireElement(document, "#catalog-error", HTMLElement);
+const retry = requireElement(error, "button", HTMLButtonElement);
 const service = createMockService(readMockOptions(location.search));
 const { loadCatalog, cancel } = createCatalogLoader(service, {
-    list, template, count, form, panel, status, favoriteIds,
+    list, template, count, panel, status, favoriteIds, empty, error, retry,
 });
 function applyForm() {
     delayedSearch.cancel();
@@ -39,10 +42,11 @@ form.addEventListener("submit", event => {
 });
 form.addEventListener("reset", () => {
     delayedSearch.cancel();
-    if (list.contains(document.activeElement))
+    if (empty.contains(document.activeElement))
         requireElement(form, "#search-input", HTMLInputElement).focus();
     void loadCatalog(DEFAULT_STATE);
 });
+retry.addEventListener("click", applyForm);
 list.addEventListener("click", event => handleCatalogClick(event, list, favorites, favoriteIds));
 void loadCatalog(restoreFilters(form, new URLSearchParams(location.search)));
 //# sourceMappingURL=main.js.map

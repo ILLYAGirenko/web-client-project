@@ -304,6 +304,31 @@
     background: var(--accent);
   }
 
+  .load-error p { margin-block-end: var(--space-m); }
+  .skeleton {
+    grid-template-rows: 2.5rem auto 15rem;
+    align-content: start;
+    pointer-events: none;
+  }
+  .breed-card.skeleton::before, .skeleton span, .skeleton::after {
+    content: "";
+    position: static;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--muted) 18%, var(--surface));
+  }
+  .breed-card.skeleton::before { inline-size: 75%; }
+  .skeleton span { aspect-ratio: 4 / 3; }
+  .skeleton::after {
+    background: repeating-linear-gradient(transparent 0 1rem,
+      color-mix(in srgb, var(--muted) 15%, var(--surface)) 1rem 2rem);
+  }
+  @keyframes pulse { to { opacity: 0.5; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .skeleton { animation: pulse 0.9s ease-in-out infinite alternate; }
+  }
+
   .breed-card__title { margin: 0; font-size: 1.7rem; }
   .breed-card img { inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   .breed-card .breed-meta, .breed-description { margin: 0; }

@@ -1,38 +1,20 @@
 import { applyFilters } from "./collection.js";
-import { createLatestRequest, withTimeout } from "./latest-request.js";
+import { createLatestRequest } from "./latest-request.js";
 import { isAbortError } from "./errors.js";
 import { updateUrl } from "./filters.js";
-import { pluralize } from "./format.js";
-import { renderCatalog } from "./catalog.js";
-import { renderStats } from "./stats.js";
-import { requireElement } from "./dom.js";
+import { describeError, toListState } from "./load-state.js";
+import { renderCatalogState } from "./catalog-view.js";
 export function createCatalogLoader(service, view) {
     const latest = createLatestRequest();
-    const { list, template, count, form, panel, status, favoriteIds } = view;
     let initialAnchor = location.hash.slice(1);
     async function loadCatalog(state) {
         const query = state.q.trim();
-        status.textContent = "Завантаження…";
-        status.classList.remove("load-error");
-        list.setAttribute("aria-busy", "true");
-        list.replaceChildren();
-        count.hidden = true;
-        panel.hidden = true;
+        renderCatalogState(view, { status: "loading" }, state);
         try {
             updateUrl(state);
-            const data = await latest.run(signal => withTimeout(timed => query ? service.searchItems(query, timed) : service.getItems(timed), signal));
+            const data = await latest.run(signal => query ? service.searchItems(query, signal) : service.getItems(signal));
             const items = applyFilters(data, { ...state, q: "" });
-            const category = requireElement(form, "#size-" + (state.category || "all"), HTMLInputElement);
-            renderCatalog(items, list, template, {
-                query, category: category.labels?.[0]?.textContent ?? "",
-                hasData: data.length > 0 || query.length > 0, favoriteIds,
-            });
-            renderStats(panel, items);
-            panel.hidden = false;
-            count.value = String(items.length);
-            count.textContent = pluralize(items.length);
-            count.hidden = false;
-            status.textContent = "Знайдено";
+            renderCatalogState(view, toListState(items), state);
             if (initialAnchor.startsWith("breed-")) {
                 document.getElementById(initialAnchor)?.scrollIntoView();
                 initialAnchor = "";
@@ -42,12 +24,8 @@ export function createCatalogLoader(service, view) {
             if (isAbortError(error))
                 return;
             console.error(error);
-            status.classList.add("load-error");
-            status.textContent = error instanceof Error && error.name === "TimeoutError"
-                ? "Час очікування вичерпано. Спробуйте ще раз."
-                : "Не вдалося завантажити каталог. Спробуйте ще раз.";
+            renderCatalogState(view, { status: "error", ...describeError(error) }, state);
         }
-        list.removeAttribute("aria-busy");
     }
     return { loadCatalog, cancel: latest.cancel };
 }

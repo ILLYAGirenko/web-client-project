@@ -93,6 +93,14 @@
         <div><dt>Без визначеної групи</dt><dd data-stat="unassigned">0</dd></div>
       </dl>
       <noscript>Щоб переглянути породи, увімкніть JavaScript.</noscript>
+      <div id="catalog-error" class="load-error" role="alert" hidden>
+        <p></p>
+        <button type="button">Спробувати ще раз</button>
+      </div>
+      <div id="catalog-empty" class="breed-list__empty" hidden>
+        <p role="status"></p>
+        <button type="reset" form="catalog-filters">Скинути фільтри</button>
+      </div>
       <ul id="breed-list" class="breed-list"></ul>
       <template id="breed-template">
         <li class="breed-item">
