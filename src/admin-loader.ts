@@ -28,6 +28,17 @@ function renderTable(items: readonly Breed[]): void {
   }
 }
 
+function bindDelete(form: HTMLFormElement, item: Breed, remove: () => void): void {
+  const dialog = requireElement(document, "#delete-dialog", HTMLDialogElement);
+  requireElement(dialog, "p", HTMLElement).textContent = `Породу «${item.title}» буде вилучено з каталогу.`;
+  requireElement(form, "#delete-breed", HTMLButtonElement).addEventListener("click", () => dialog.showModal());
+  requireElement(dialog, "#cancel-delete", HTMLButtonElement).addEventListener("click", () => dialog.close());
+  requireElement(dialog, "#confirm-delete", HTMLButtonElement).addEventListener("click", () => {
+    dialog.close();
+    remove();
+  });
+}
+
 function bindActions(service: BreedService, form: HTMLFormElement, items: Breed[], original?: Breed): void {
   const status = requireElement(form, "#save-status", HTMLElement);
   async function perform(message: string, operation: () => Promise<URL>) {
@@ -66,6 +77,12 @@ function bindActions(service: BreedService, form: HTMLFormElement, items: Breed[
     });
   }
 
+  if (original) {
+    bindDelete(form, original, () => void perform("Видалення породи…", async () => {
+      await service.deleteItem(original.id);
+      return pageUrl("./index.html");
+    }));
+  }
   setupAdmin(form, items, save, original);
 }
 

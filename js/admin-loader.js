@@ -24,6 +24,16 @@ function renderTable(items) {
         row.insertCell().append(link);
     }
 }
+function bindDelete(form, item, remove) {
+    const dialog = requireElement(document, "#delete-dialog", HTMLDialogElement);
+    requireElement(dialog, "p", HTMLElement).textContent = `Породу «${item.title}» буде вилучено з каталогу.`;
+    requireElement(form, "#delete-breed", HTMLButtonElement).addEventListener("click", () => dialog.showModal());
+    requireElement(dialog, "#cancel-delete", HTMLButtonElement).addEventListener("click", () => dialog.close());
+    requireElement(dialog, "#confirm-delete", HTMLButtonElement).addEventListener("click", () => {
+        dialog.close();
+        remove();
+    });
+}
 function bindActions(service, form, items, original) {
     const status = requireElement(form, "#save-status", HTMLElement);
     async function perform(message, operation) {
@@ -62,6 +72,12 @@ function bindActions(service, form, items, original) {
             const updated = await service.updateItem(original.id, patch);
             return pageUrl("./details.html", updated.id);
         });
+    }
+    if (original) {
+        bindDelete(form, original, () => void perform("Видалення породи…", async () => {
+            await service.deleteItem(original.id);
+            return pageUrl("./index.html");
+        }));
     }
     setupAdmin(form, items, save, original);
 }

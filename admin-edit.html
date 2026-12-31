@@ -116,8 +116,17 @@
         <button type="submit">Зберегти зміни</button>
         <button type="submit" id="preview-button">Переглянути</button>
         <button type="reset">Скасувати зміни</button>
+        <button type="button" id="delete-breed" class="danger">Видалити</button>
       </div>
     </form>
+    <dialog id="delete-dialog" aria-labelledby="delete-heading">
+      <h2 id="delete-heading">Видалити породу?</h2>
+      <p></p>
+      <div class="actions">
+        <button type="button" id="cancel-delete" autofocus>Скасувати</button>
+        <button type="button" id="confirm-delete" class="danger">Видалити породу</button>
+      </div>
+    </dialog>
     <section id="preview" tabindex="-1" aria-labelledby="preview-title" hidden>
       <h2 id="preview-title">Попередній перегляд</h2>
       <div class="preview-content">
