@@ -37,6 +37,12 @@ form.addEventListener("input", event => {
         delayedSearch();
     }
 });
+form.addEventListener("focusin", event => {
+    const field = event.target;
+    if (field instanceof HTMLInputElement && field.name === "category") {
+        field.labels?.[0]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+});
 form.addEventListener("change", event => {
     if ((event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) &&
         event.target.name !== "q")

@@ -9,6 +9,7 @@
   <script type="module" src="./js/admin-edit-page.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Перейти до змісту</a>
   <header id="site-header" class="site-header">
     <p><strong>ЛапаДовідник</strong></p>
     <button type="button" class="menu-button" popovertarget="main-nav">Меню</button>
@@ -21,12 +22,13 @@
       </ul>
     </nav>
     <form class="header-search" action="./index.html#catalog" method="get" role="search">
-      <input type="search" name="q" aria-label="Пошук породи в каталозі" placeholder="Знайти породу">
+      <label for="header-query">Пошук</label>
+      <input id="header-query" type="search" name="q" placeholder="Знайти породу">
       <button type="submit">Знайти</button>
     </form>
   </header>
 
-  <main id="main-content" class="main-content">
+  <main id="main-content" tabindex="-1" class="main-content">
     <nav class="breadcrumbs" aria-label="Хлібні крихти">
       <ol>
         <li><a href="./index.html#catalog">Каталог порід</a></li>

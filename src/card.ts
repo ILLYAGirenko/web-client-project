@@ -16,7 +16,13 @@ export function createCard(item: CardBreed, template: HTMLTemplateElement): HTML
   });
   card.classList.toggle("breed-card--unavailable", !item.available);
   fillBreed(card, item);
-  find("h3").textContent = item.title;
+  const heading = find("h3");
+  heading.id = "title-" + item.id;
+  heading.textContent = item.title;
+  for (const button of card.querySelectorAll("button[data-action]")) {
+    button.id = button.getAttribute("data-action") + "-" + item.id;
+    button.setAttribute("aria-labelledby", button.id + " " + heading.id);
+  }
   find(".breed-card__allergy").textContent = `Гіпоалергенна: ${item.hypoallergenic ? "так" : "ні"}`;
   const description = find(".breed-description");
   description.textContent = item.description;

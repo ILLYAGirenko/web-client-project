@@ -152,7 +152,23 @@
     box-shadow: none;
   }
 
+  .header-search label { margin: 0; }
+  @media (width < 25rem) {
+    .header-search { flex-wrap: wrap; }
+    .header-search label { flex-basis: 100%; }
+    .header-search input { flex: 1; }
+  }
   .header-search button { flex: none; }
+  .skip-link {
+    position: fixed;
+    inset: 0.5rem auto auto 0.5rem;
+    z-index: 10;
+    padding: var(--space-s);
+    background: var(--surface);
+    border-radius: var(--radius);
+  }
+  .skip-link:not(:focus) { transform: translateY(-150%); }
+  #main-content:focus-visible { outline-offset: -3px; }
   .site-header { border-block-start: 0.35rem solid var(--accent); }
   .site-header p { font-size: 1.4rem; color: var(--accent); }
   .site-footer { color: var(--muted); font-size: 0.95rem; }
@@ -263,6 +279,7 @@
     border-radius: 2rem;
   }
 
+  .chips input:checked + label::before { content: "✓ " / ""; }
   .chips input:checked + label {
     background: var(--accent);
     border-color: var(--accent);
@@ -391,7 +408,7 @@
     background: var(--sage);
     color: var(--text);
   }
-  .breed-card button[aria-pressed="true"]::before { content: "✓ "; }
+  .breed-card button[aria-pressed="true"]::before { content: "✓ " / ""; }
   .breed-card__bottom { border-block-start: 1px solid var(--border); }
   .breed-card__allergy { font-size: 0.875rem; }
   .breed-meta data, .breed-card__bottom data { color: var(--accent); font-size: 1.2rem; }
@@ -486,8 +503,8 @@
   .measurements tbody tr, .measurements td { display: grid; }
   .measurements td { grid-template-columns: 1fr 1fr; }
   .measurements td::before { text-align: start; color: var(--muted); }
-  .measurements td:nth-child(2)::before { content: "Самець"; }
-  .measurements td:nth-child(3)::before { content: "Самиця"; }
+  .measurements td:nth-child(2)::before { content: "Самець" / ""; }
+  .measurements td:nth-child(3)::before { content: "Самиця" / ""; }
   @media (width >= 40rem) {
     .measurements { display: table; }
     .measurements caption { display: table-caption; }
