@@ -12,8 +12,8 @@ export function renderCatalog(
   items: readonly Breed[], list: HTMLUListElement, template: HTMLTemplateElement,
   { query, favoriteIds }: CatalogOptions,
 ): void {
-  const cards = items.map((item, index) => {
-    const entry = createCard(item, template, index === 0);
+  const cards = items.map(item => {
+    const entry = createCard(item, template);
     if (query.trim()) {
       requireElement(entry, "h3", HTMLHeadingElement).replaceChildren(createHighlightedText(item.title, query));
     }

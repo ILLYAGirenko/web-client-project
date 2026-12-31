@@ -1,3 +1,4 @@
+import { buildImagePath, imageProfile, setBreedImage } from "./images.js";
 import { categoryLabel, formatDate, formatWeight } from "./format.js";
 export function requireElement(root, selector, expected) {
     const element = root.querySelector(selector);
@@ -8,26 +9,16 @@ export function requireElement(root, selector, expected) {
     }
     return element;
 }
-const photoCodes = new Set([
-    "beagle", "bichon-frise", "british-shorthair", "egyptian-mau",
-    "giant-schnauzer", "golden-retriever", "greyhound", "irish-setter",
-    "maine-coon", "medium-poodle", "norwegian-forest-cat", "pug",
-    "siamese-cat", "siberian-husky",
-]);
 export function photoUrl(code) {
-    return photoCodes.has(code) ? `./images/breeds/${code}-800.jpg` : null;
+    const profile = imageProfile(code);
+    return profile ? buildImagePath(code, profile.card[3]) : null;
 }
-export function fillBreed(root, item, priority) {
+export function fillBreed(root, item) {
     const find = (selector) => requireElement(root, selector, HTMLElement);
     const image = requireElement(root, "img", HTMLImageElement);
-    const path = `./images/breeds/${item.code}`;
     image.alt = item.imageAlt;
     image.title = item.title;
-    if (priority)
-        image.fetchPriority = "high";
-    else
-        image.loading = "lazy";
-    if (item.previewImage === null || (item.previewImage === undefined && photoUrl(item.code) === null)) {
+    if (item.previewImage === null || (item.previewImage === undefined && imageProfile(item.code) === undefined)) {
         const placeholder = image.ownerDocument.createElement("p");
         placeholder.textContent = "Фото не додано";
         (image.closest("picture") ?? image).replaceWith(placeholder);
@@ -36,8 +27,7 @@ export function fillBreed(root, item, priority) {
         image.src = item.previewImage;
     }
     else {
-        image.srcset = `${path}-480.jpg 480w, ${path}-800.jpg 800w`;
-        image.src = `${path}-800.jpg`;
+        setBreedImage(image, item.code);
     }
     find(".species").textContent = item.species === "dog" ? "Собака" : "Кішка";
     find(".size").textContent = categoryLabel(item.category);

@@ -46,7 +46,7 @@ export function renderDetails(
     source.srcset = "./images/breeds/golden-retriever-800.webp";
     find("picture").prepend(source);
   }
-  fillBreed(content, item, true);
+  fillBreed(content, item);
   find("#description p").textContent = item.description;
   find("figcaption").textContent = item.title;
   find(".allergy").textContent = item.hypoallergenic ? "Так" : "Ні";
@@ -78,7 +78,7 @@ export function renderRelated({ tips, similar }: DetailsData): void {
   }
   const cards = requireElement(document, "#similar ul", HTMLUListElement);
   const template = requireElement(document, "#breed-template", HTMLTemplateElement);
-  cards.replaceChildren(...similar.map(item => createCard(item, template, false)));
+  cards.replaceChildren(...similar.map(item => createCard(item, template)));
   if (similar.length === 0) {
     const empty = document.createElement("li");
     empty.textContent = "Інших порід цієї групи немає.";

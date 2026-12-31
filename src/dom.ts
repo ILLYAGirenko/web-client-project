@@ -1,3 +1,4 @@
+import { buildImagePath, imageProfile, setBreedImage } from "./images.js";
 import { categoryLabel, formatDate, formatWeight } from "./format.js";
 import type { Breed } from "./types/breed.js";
 
@@ -14,34 +15,24 @@ export function requireElement<T extends Element>(
   return element;
 }
 
-const photoCodes = new Set([
-  "beagle", "bichon-frise", "british-shorthair", "egyptian-mau",
-  "giant-schnauzer", "golden-retriever", "greyhound", "irish-setter",
-  "maine-coon", "medium-poodle", "norwegian-forest-cat", "pug",
-  "siamese-cat", "siberian-husky",
-]);
-
 export function photoUrl(code: string): string | null {
-  return photoCodes.has(code) ? `./images/breeds/${code}-800.jpg` : null;
+  const profile = imageProfile(code);
+  return profile ? buildImagePath(code, profile.card[3]) : null;
 }
 
-export function fillBreed(root: ParentNode, item: CardBreed, priority: boolean) {
+export function fillBreed(root: ParentNode, item: CardBreed) {
   const find = (selector: string) => requireElement(root, selector, HTMLElement);
   const image = requireElement(root, "img", HTMLImageElement);
-  const path = `./images/breeds/${item.code}`;
   image.alt = item.imageAlt;
   image.title = item.title;
-  if (priority) image.fetchPriority = "high";
-  else image.loading = "lazy";
-  if (item.previewImage === null || (item.previewImage === undefined && photoUrl(item.code) === null)) {
+  if (item.previewImage === null || (item.previewImage === undefined && imageProfile(item.code) === undefined)) {
     const placeholder = image.ownerDocument.createElement("p");
     placeholder.textContent = "Фото не додано";
     (image.closest("picture") ?? image).replaceWith(placeholder);
   } else if (item.previewImage) {
     image.src = item.previewImage;
   } else {
-    image.srcset = `${path}-480.jpg 480w, ${path}-800.jpg 800w`;
-    image.src = `${path}-800.jpg`;
+    setBreedImage(image, item.code);
   }
 
   find(".species").textContent = item.species === "dog" ? "Собака" : "Кішка";

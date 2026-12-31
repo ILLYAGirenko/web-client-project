@@ -1,5 +1,5 @@
 import { createCard } from "./card.js";
-import { requireElement, photoUrl } from "./dom.js";
+import { requireElement } from "./dom.js";
 import { getFields } from "./form-fields.js";
 import { bindValidation, showFieldError } from "./form-validation.js";
 import { parseOptionalNumber, readText } from "./form-values.js";
@@ -83,8 +83,8 @@ export function setupAdmin(form, items, save, original) {
             id: item.id ?? "preview-breed",
             available: true,
             imageAlt: item.title,
-            previewImage: imageUrl ?? photoUrl(item.code),
-        }, template, true);
+            previewImage: imageUrl ?? undefined,
+        }, template);
         list.replaceChildren(card);
         json.textContent = JSON.stringify({ ...item, image: item.image?.name ?? null }, null, 2);
         preview.hidden = false;

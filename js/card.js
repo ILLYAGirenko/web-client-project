@@ -1,6 +1,6 @@
 import { fillBreed, requireElement } from "./dom.js";
 import { buildDetailsUrl } from "./format.js";
-export function createCard(item, template, priority) {
+export function createCard(item, template) {
     const content = document.importNode(template.content, true);
     const entry = requireElement(content, "li", HTMLLIElement);
     const find = (selector) => requireElement(entry, selector, HTMLElement);
@@ -14,7 +14,7 @@ export function createCard(item, template, priority) {
         available: String(item.available),
     });
     card.classList.toggle("breed-card--unavailable", !item.available);
-    fillBreed(card, item, priority);
+    fillBreed(card, item);
     find("h3").textContent = item.title;
     find(".breed-card__allergy").textContent = `Гіпоалергенна: ${item.hypoallergenic ? "так" : "ні"}`;
     const description = find(".breed-description");
