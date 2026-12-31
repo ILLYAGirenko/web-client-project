@@ -39,9 +39,11 @@ function decode(json: string): unknown {
   }
 }
 
-export function parseList<T>(json: string, guard: Guard<T>): T[] {
+export function parseList<T>(json: string, guard: Guard<T>, strictList = false): T[] {
   const data = decode(json);
-  return Array.isArray(data) ? data.filter(guard) : [];
+  if (Array.isArray(data)) return data.filter(guard);
+  if (strictList === false) return [];
+  throw new ServiceError("Очікувався масив записів");
 }
 
 export function parseOne<T>(json: string, guard: Guard<T>): T {

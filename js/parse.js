@@ -30,9 +30,13 @@ function decode(json) {
         throw new ServiceError("Некоректний JSON у відповіді сервісу");
     }
 }
-export function parseList(json, guard) {
+export function parseList(json, guard, strictList = false) {
     const data = decode(json);
-    return Array.isArray(data) ? data.filter(guard) : [];
+    if (Array.isArray(data))
+        return data.filter(guard);
+    if (strictList === false)
+        return [];
+    throw new ServiceError("Очікувався масив записів");
 }
 export function parseOne(json, guard) {
     const data = decode(json);
