@@ -21,10 +21,12 @@ export function createCard(item: CardBreed, template: HTMLTemplateElement, prior
   const description = find(".breed-description");
   description.textContent = item.description;
   const toggle = entry.querySelector('[data-action="toggle-description"]');
-  if (!(toggle instanceof HTMLButtonElement)) return entry;
-  description.id = `description-${item.id}`;
-  toggle.setAttribute("aria-controls", description.id);
-  const link = requireElement(entry, "a", HTMLAnchorElement);
+  if (toggle instanceof HTMLButtonElement) {
+    description.id = `description-${item.id}`;
+    toggle.setAttribute("aria-controls", description.id);
+  }
+  const link = entry.querySelector("a");
+  if (link === null) return entry;
   link.href = buildDetailsUrl(item.id, template.baseURI);
   link.setAttribute("aria-label", `Детальніше про породу — ${item.title}`);
   return entry;

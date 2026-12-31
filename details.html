@@ -34,6 +34,7 @@
     </nav>
     <h1>Деталі породи</h1>
     <noscript>Для перегляду характеристик увімкніть JavaScript.</noscript>
+    <p id="details-status" role="status"></p>
     <template id="details-template">
       <nav class="page-nav" aria-label="На цій сторінці">
         <p>На цій сторінці</p>
@@ -41,6 +42,8 @@
           <li><a href="#description">Опис породи</a></li>
           <li><a href="#traits">Характеристики</a></li>
           <li><a href="#measurements">Розміри за статтю</a></li>
+          <li><a href="#tips">Поради власників</a></li>
+          <li><a href="#similar">Схожі породи</a></li>
           <li><a href="#review">Відгук</a></li>
         </ul>
       </nav>
@@ -99,8 +102,43 @@
           <tbody></tbody>
         </table>
       </section>
+      <section id="tips">
+        <h2>Поради власників</h2>
+        <ul class="owner-tips"></ul>
+      </section>
+      <section id="similar">
+        <h2>Схожі породи</h2>
+        <ul class="breed-list"></ul>
+      </section>
     </template>
-    <section id="review" aria-labelledby="review-heading">
+    <template id="breed-template">
+      <li class="breed-item">
+        <article class="breed-card">
+          <h3 class="breed-card__title">Назва породи</h3>
+          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="800" height="600" alt="" sizes="(width < 35rem) calc(100vw - 4rem),
+                   (width < 52rem) calc(50vw - 3.5rem),
+                   (width < 69rem) calc((100vw - 10rem) / 3),
+                   (width < 74rem) calc(25vw - 3.25rem),
+                   15.25rem">
+          <span class="breed-card__size size"></span>
+          <dl class="breed-meta">
+            <dt>Вид</dt>
+            <dd class="species"></dd>
+            <dt>Очікувана тривалість життя</dt>
+            <dd class="life"></dd>
+            <dt>Додано до каталогу</dt>
+            <dd><time></time></dd>
+          </dl>
+          <p class="breed-description"></p>
+          <div class="breed-card__bottom">
+            <p>Середня вага <data value=""></data></p>
+            <p class="breed-card__allergy"></p>
+            <a>Детальніше</a>
+          </div>
+        </article>
+      </li>
+    </template>
+    <section id="review" hidden aria-labelledby="review-heading">
       <h2 id="review-heading">Відгук</h2>
       <p>Для навчальної перевірки використовуйте вигадані дані. Без JavaScript вони з’являться в адресі сторінки. Відгук не публікується, запит не обробляється.</p>
       <div class="error-summary" tabindex="-1" hidden></div>
@@ -192,7 +230,7 @@
       </form>
       <p id="review-status" aria-live="polite"></p>
     </section>
-    <p><a id="back-to-card" href="./index.html#catalog">Повернутися до картки в каталозі</a></p>
+    <p><a id="back-to-card" hidden href="./index.html#catalog">Повернутися до картки в каталозі</a></p>
   </main>
 
   <footer id="contacts" class="site-footer">

@@ -232,6 +232,20 @@
   .load-error { color: var(--error); font-weight: 600; }
   .catalog-summary [hidden], .catalog-stats[hidden],
   #catalog:has(.catalog-stats[hidden]) > h3 { display: none; }
+  .owner-tips {
+    display: grid;
+    gap: var(--space-s);
+    padding: 0;
+    list-style: none;
+  }
+  .owner-tips li {
+    background: var(--sage);
+    border-inline-start: 0.25rem solid var(--accent);
+    border-radius: var(--radius-card);
+    padding: var(--space-m);
+    overflow-wrap: anywhere;
+  }
+
   .catalog-stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
