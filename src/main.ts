@@ -1,4 +1,4 @@
-import { createMockService, readMockOptions } from "./mock-service.js";
+import { createService } from "./create-service.js";
 import { createCatalogLoader } from "./catalog-loader.js";
 import { requireElement } from "./dom.js";
 import { handleCatalogClick } from "./actions.js";
@@ -17,7 +17,7 @@ const status = requireElement(document, "#catalog-status", HTMLElement);
 const empty = requireElement(document, "#catalog-empty", HTMLElement);
 const error = requireElement(document, "#catalog-error", HTMLElement);
 const retry = requireElement(error, "button", HTMLButtonElement);
-const service = createMockService(readMockOptions(location.search));
+const service = createService();
 const { loadCatalog, cancel } = createCatalogLoader(service, {
   list, template, count, panel, status, favoriteIds, empty, error, retry,
 });

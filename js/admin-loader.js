@@ -1,3 +1,4 @@
+import { describeError } from "./load-state.js";
 import { lookupItem } from "./collection.js";
 import { requireElement } from "./dom.js";
 import { fillForm, setupAdmin } from "./form-data.js";
@@ -34,7 +35,7 @@ export async function loadAdmin(service, form, id) {
     catch (error) {
         console.error(error);
         status.classList.add("load-error");
-        status.textContent = "Не вдалося завантажити породи. Оновіть сторінку.";
+        status.textContent = describeError(error).message;
         form.remove();
     }
 }

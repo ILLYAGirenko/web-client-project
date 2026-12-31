@@ -1,7 +1,7 @@
 import { requireElement } from "./dom.js";
-import { createMockService, readMockOptions } from "./mock-service.js";
+import { createService } from "./create-service.js";
 import { showDetails } from "./details-view.js";
-const service = createMockService(readMockOptions(location.search));
+const service = createService();
 const id = new URLSearchParams(location.search).get("id");
 const retry = requireElement(document, "#details-error button", HTMLButtonElement);
 retry.addEventListener("click", () => void showDetails(service, id));
