@@ -110,7 +110,7 @@ export function bindValidation(form, context, onSuccess, clearResult) {
         event.preventDefault();
         clearResult();
         if (validateForm(form, summary, currentContext()))
-            onSuccess();
+            onSuccess(event.submitter);
     });
     form.addEventListener("reset", () => {
         for (const field of fields(form))

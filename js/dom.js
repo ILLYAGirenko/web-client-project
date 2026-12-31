@@ -8,6 +8,15 @@ export function requireElement(root, selector, expected) {
     }
     return element;
 }
+const photoCodes = new Set([
+    "beagle", "bichon-frise", "british-shorthair", "egyptian-mau",
+    "giant-schnauzer", "golden-retriever", "greyhound", "irish-setter",
+    "maine-coon", "medium-poodle", "norwegian-forest-cat", "pug",
+    "siamese-cat", "siberian-husky",
+]);
+export function photoUrl(code) {
+    return photoCodes.has(code) ? `./images/breeds/${code}-800.jpg` : null;
+}
 export function fillBreed(root, item, priority) {
     const find = (selector) => requireElement(root, selector, HTMLElement);
     const image = requireElement(root, "img", HTMLImageElement);
@@ -18,10 +27,10 @@ export function fillBreed(root, item, priority) {
         image.fetchPriority = "high";
     else
         image.loading = "lazy";
-    if (item.previewImage === null) {
+    if (item.previewImage === null || (item.previewImage === undefined && photoUrl(item.code) === null)) {
         const placeholder = image.ownerDocument.createElement("p");
         placeholder.textContent = "Фото не додано";
-        image.replaceWith(placeholder);
+        (image.closest("picture") ?? image).replaceWith(placeholder);
     }
     else if (item.previewImage) {
         image.src = item.previewImage;

@@ -33,9 +33,9 @@
       </ol>
     </nav>
     <h1>Редагування породи</h1>
-    <p id="edit-note">Навчальний режим. Зміни не зберігаються.</p>
+    <p id="admin-status" role="status">Завантаження…</p>
     <div class="error-summary" tabindex="-1" hidden></div>
-    <form class="field-grid" id="admin-edit-form" action="./admin-edit.html" method="get">
+    <form class="field-grid" id="admin-edit-form" hidden action="./admin-edit.html" method="get">
       <input type="hidden" name="id">
       <fieldset>
         <legend>Основні дані</legend>
@@ -63,7 +63,7 @@
         <p>
           <label for="image">Фото (необов’язково)</label>
           <input id="image" name="image" type="file" accept="image/jpeg,image/webp" aria-describedby="image-hint image-error">
-          <small id="image-hint">Оберіть JPEG або WebP.</small>
+          <small id="image-hint">JPEG або WebP лише для перегляду. Фото в каталозі визначає код породи.</small>
           <small class="field-error" id="image-error"></small>
         </p>
         <p>
@@ -111,8 +111,9 @@
           <small class="field-error" id="hypoallergenic-error"></small>
         </p>
       </fieldset>
+      <p id="save-status" role="status"></p>
       <div class="actions">
-        <button type="submit">Зберегти зміни</button>
+        <button type="submit">Переглянути</button>
         <button type="reset">Скасувати зміни</button>
       </div>
     </form>

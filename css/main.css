@@ -561,4 +561,6 @@
     background: var(--accent);
     text-decoration: none;
   }
+  .field-grid[hidden], #save-status:empty { display: none; }
+  button:disabled { opacity: 0.65; cursor: wait; }
 }

@@ -1,10 +1,10 @@
 import { createCard } from "./card.js";
-import { requireElement } from "./dom.js";
+import { requireElement, photoUrl } from "./dom.js";
 import { getFields } from "./form-fields.js";
 import { bindValidation, showFieldError } from "./form-validation.js";
 import { parseOptionalNumber, readText } from "./form-values.js";
 import { isCategory, isSpecies } from "./guards.js";
-import type { Breed } from "./types/breed.js";
+import type { Breed, NewBreed } from "./types/breed.js";
 
 type AdminItem = Omit<Breed, "id" | "stats" | "available" | "imageAlt"> & {
   id?: string;
@@ -19,8 +19,8 @@ export function formDataToItem(data: FormData): ParseResult {
   const text = (name: keyof AdminItem) => readText(data, name).trim();
   const species = text("species");
   const category = text("category");
-  if (!isSpecies(species)) return { ok: false, field: "species", message: "Оберіть вид зі списку." };
-  if (!isCategory(category) || category === "unassigned") {
+  if (isSpecies(species) === false) return { ok: false, field: "species", message: "Оберіть вид зі списку." };
+  if (isCategory(category) === false || category === "unassigned") {
     return { ok: false, field: "category", message: "Оберіть розмірну групу зі списку." };
   }
   const weight = parseOptionalNumber(text("weight"));
@@ -45,22 +45,11 @@ export function formDataToItem(data: FormData): ParseResult {
   };
 }
 
-export function fillForm(form: HTMLFormElement, item: Breed): void {
-  const values = new Map<string, unknown>(Object.entries(item));
-  for (const field of getFields(form)) {
-    const value = values.get(field.name);
-    if (field.type === "file" || value === undefined) continue;
-    if (field instanceof HTMLInputElement && field.type === "checkbox") {
-      field.defaultChecked = value === true;
-    } else if (field instanceof HTMLSelectElement) {
-      for (const option of field.options) option.defaultSelected = option.value === value;
-    } else field.defaultValue = String(value);
-  }
-  form.reset();
-}
-
-export function setupAdmin(form: HTMLFormElement, items: readonly Breed[], original?: Breed): void {
+export function setupAdmin(
+  form: HTMLFormElement, items: readonly Breed[], save: (data: NewBreed) => void, original?: Breed,
+): void {
   const doc = form.ownerDocument;
+  const status = requireElement(form, "#save-status", HTMLElement);
   const preview = requireElement(doc, "#preview", HTMLElement);
   const list = requireElement(preview, "ul", HTMLUListElement);
   const json = requireElement(preview, "pre", HTMLPreElement);
@@ -68,6 +57,8 @@ export function setupAdmin(form: HTMLFormElement, items: readonly Breed[], origi
   let imageUrl: string | null = null;
 
   function clearPreview() {
+    status.textContent = "";
+    status.classList.remove("load-error");
     if (imageUrl) URL.revokeObjectURL(imageUrl);
     imageUrl = null;
     preview.hidden = true;
@@ -75,24 +66,34 @@ export function setupAdmin(form: HTMLFormElement, items: readonly Breed[], origi
     json.textContent = "";
   }
 
-  function showPreview() {
+  function submit(submitter: HTMLElement | null) {
     const result = formDataToItem(new FormData(form));
-    if (!result.ok) {
+    if (result.ok === false) {
       const field = getFields(form).find(input => input.name === result.field);
-      if (!field) throw new Error("Поле не знайдено — " + result.field);
+      if (field === undefined) throw new Error("Поле не знайдено — " + result.field);
       field.setCustomValidity(result.message);
       showFieldError(field, result.message);
       field.focus();
       return;
     }
     const { item } = result;
+    if (original === undefined && submitter?.id !== "preview-button") {
+      const { id, image, ...fields } = item;
+      save({
+        ...fields,
+        available: true,
+        imageAlt: item.title,
+        stats: [],
+      });
+      return;
+    }
     imageUrl = item.image ? URL.createObjectURL(item.image) : null;
     const card = createCard({
       ...item,
       id: item.id ?? "preview-breed",
       available: true,
       imageAlt: item.title,
-      previewImage: imageUrl ?? (original ? `./images/breeds/${original.code}-800.jpg` : null),
+      previewImage: imageUrl ?? photoUrl(item.code),
     }, template, true);
     list.replaceChildren(card);
     json.textContent = JSON.stringify({ ...item, image: item.image?.name ?? null }, null, 2);
@@ -100,5 +101,5 @@ export function setupAdmin(form: HTMLFormElement, items: readonly Breed[], origi
     preview.focus();
   }
 
-  bindValidation(form, { items, id: original?.id }, showPreview, clearPreview);
+  bindValidation(form, { items, id: original?.id }, submit, clearPreview);
 }

@@ -77,7 +77,7 @@ export function validateForm(form: HTMLFormElement, summary: HTMLElement, contex
 
 export function bindValidation(
   form: HTMLFormElement, context: Omit<ValidationContext, "today">,
-  onSuccess: () => void, clearResult: () => void,
+  onSuccess: (submitter: HTMLElement | null) => void, clearResult: () => void,
 ) {
   const summary = requireElement(form.ownerDocument, ".error-summary", HTMLElement);
   form.noValidate = true;
@@ -113,7 +113,7 @@ export function bindValidation(
   form.addEventListener("submit", event => {
     event.preventDefault();
     clearResult();
-    if (validateForm(form, summary, currentContext())) onSuccess();
+    if (validateForm(form, summary, currentContext())) onSuccess(event.submitter);
   });
   form.addEventListener("reset", () => {
     for (const field of fields(form)) clearFieldError(field);

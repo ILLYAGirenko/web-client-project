@@ -20,7 +20,7 @@ export function renderDetails(result, template, heading, crumb) {
     const item = result.status === "found" ? result.item : undefined;
     const doc = template.ownerDocument;
     const title = item?.title ?? "Породу не знайдено";
-    doc.title = `${title} — ЛапаДовідник`;
+    requireElement(doc, "title", HTMLTitleElement).textContent = `${title} — ЛапаДовідник`;
     heading.textContent = title;
     crumb.textContent = title;
     if (item === undefined) {
@@ -42,7 +42,13 @@ export function renderDetails(result, template, heading, crumb) {
     find("#description p").textContent = item.description;
     find("figcaption").textContent = item.title;
     find(".allergy").textContent = item.hypoallergenic ? "Так" : "Ні";
-    renderStats(requireElement(content, "tbody", HTMLTableSectionElement), item.stats);
+    if (item.stats.length)
+        renderStats(requireElement(content, "tbody", HTMLTableSectionElement), item.stats);
+    else {
+        const message = doc.createElement("p");
+        message.textContent = "Показники ще не додано.";
+        find(".measurements").replaceWith(message);
+    }
     template.replaceWith(content);
 }
 export function renderRelated({ tips, similar }) {

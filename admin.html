@@ -32,7 +32,7 @@
       </ol>
     </nav>
     <h1>Адміністрування</h1>
-    <p>Це навчальна імітація керування каталогом. Дані не зберігаються.</p>
+    <p id="admin-status" role="status">Завантаження…</p>
     <p><a href="#add-breed">Додати породу</a></p>
     <section class="table-scroll" aria-label="Таблиця порід" tabindex="0">
       <table class="catalog-table">
@@ -46,50 +46,7 @@
             <th scope="col">Дії</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Бішон фрізе</th>
-            <td>Мала</td>
-            <td>5,5</td>
-            <td>Так</td>
-            <td><div class="actions"><a href="./admin-edit.html?id=breed-bichon-frise">Редагувати: Бішон фрізе</a></div></td>
-          </tr>
-          <tr>
-            <th scope="row">Сіамська кішка</th>
-            <td>Мала</td>
-            <td>4,0</td>
-            <td>Ні</td>
-            <td><div class="actions"><a href="./admin-edit.html?id=breed-siamese-cat">Редагувати: Сіамська кішка</a></div></td>
-          </tr>
-          <tr>
-            <th scope="row">Середній пудель</th>
-            <td>Середня</td>
-            <td>12,0</td>
-            <td>Так</td>
-            <td><div class="actions"><a href="./admin-edit.html?id=breed-medium-poodle">Редагувати: Середній пудель</a></div></td>
-          </tr>
-          <tr>
-            <th scope="row">Бігль</th>
-            <td>Середня</td>
-            <td>11,5</td>
-            <td>Ні</td>
-            <td><div class="actions"><a href="./admin-edit.html?id=breed-beagle">Редагувати: Бігль</a></div></td>
-          </tr>
-          <tr>
-            <th scope="row">Різеншнауцер</th>
-            <td>Велика</td>
-            <td>38,0</td>
-            <td>Так</td>
-            <td><div class="actions"><a href="./admin-edit.html?id=breed-giant-schnauzer">Редагувати: Різеншнауцер</a></div></td>
-          </tr>
-          <tr>
-            <th scope="row">Золотистий ретривер</th>
-            <td>Велика</td>
-            <td>30,0</td>
-            <td>Ні</td>
-            <td><div class="actions"><a href="./admin-edit.html?id=breed-golden-retriever">Редагувати: Золотистий ретривер</a></div></td>
-          </tr>
-        </tbody>
+        <tbody></tbody>
       </table>
     </section>
     <h2 id="add-breed">Додавання породи</h2>
@@ -120,7 +77,7 @@
         <p>
           <label for="image">Фото (необов’язково)</label>
           <input id="image" name="image" type="file" accept="image/jpeg,image/webp" aria-describedby="image-hint image-error">
-          <small id="image-hint">Оберіть JPEG або WebP.</small>
+          <small id="image-hint">JPEG або WebP лише для перегляду. Фото в каталозі визначає код породи.</small>
           <small class="field-error" id="image-error"></small>
         </p>
         <p>
@@ -168,8 +125,10 @@
           <small class="field-error" id="hypoallergenic-error"></small>
         </p>
       </fieldset>
+      <p id="save-status" role="status"></p>
       <div class="actions">
         <button type="submit">Додати</button>
+        <button type="submit" id="preview-button">Переглянути</button>
         <button type="reset">Очистити</button>
       </div>
     </form>
