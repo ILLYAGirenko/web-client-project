@@ -1,5 +1,6 @@
 import { requireElement } from "./dom.js";
-import { breeds } from "./data.js";
-import { setupAdmin } from "./form-data.js";
-setupAdmin(requireElement(document, "#admin-form", HTMLFormElement), breeds);
+import { createMockService } from "./mock-service.js";
+import { loadAdmin } from "./admin-loader.js";
+const service = createMockService();
+void loadAdmin(service, requireElement(document, "#admin-form", HTMLFormElement));
 //# sourceMappingURL=admin-page.js.map
