@@ -134,7 +134,7 @@
     padding-block: var(--space-l);
   }
 
-  .site-header, .site-footer, .catalog-page {
+  .site-header, .site-footer, .catalog-page, .details-page {
     padding-inline: max(var(--space-m), (100% - 72rem) / 2);
   }
 
@@ -152,7 +152,7 @@
     padding-block: var(--space-m);
   }
 
-  .site-header > *, .site-footer > *, .filters-form > * { min-inline-size: 0; }
+  .site-header > *, .site-footer > *, .filters-form > p { min-inline-size: 0; }
   .site-header p, .site-footer p { margin: 0; }
   .site-footer { justify-content: space-between; align-items: flex-start; }
   .site-footer address { flex: 1 1 22rem; }
@@ -203,6 +203,30 @@
   }
 
   /* Каталог */
+  .catalog-page {
+    display: grid;
+    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "filters" "catalog";
+    column-gap: 1rem;
+  }
+  .catalog-intro { grid-area: intro; }
+  .catalog-intro h1 { margin-block-start: 0; }
+  .filters-section { grid-area: filters; }
+  .catalog-section { grid-area: catalog; }
+  .chips { position: relative; flex-wrap: nowrap; overflow-x: auto; padding: 0.4rem; }
+  .chips label { flex: none; }
+  @media (width >= 40rem) {
+    .chips { flex-wrap: wrap; overflow: visible; }
+    .chips label { flex: 0 1 auto; }
+  }
+  @media (width >= 58rem) {
+    .catalog-page {
+      grid-template-columns: 19rem minmax(0, 1fr);
+      grid-template-areas: "intro intro" "filters catalog";
+    }
+  }
+
   .filters-form {
     max-inline-size: none;
     gap: var(--space-m);
@@ -268,10 +292,17 @@
 
   .breed-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-m);
     max-inline-size: none;
     margin-block-start: var(--space-m);
+  }
+
+  @media (width >= 40rem) {
+    .breed-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (width >= 74rem) {
+    .catalog-page .breed-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
   .breed-list__empty {
@@ -374,14 +405,26 @@
   /* Сторінка породи */
   .details-page {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    column-gap: var(--space-l);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "breed" "similar" "review";
+    column-gap: 1rem;
     align-content: start;
   }
+  .details-intro { grid-area: intro; }
+  .details-body { grid-area: breed; }
+  #similar { grid-area: similar; }
+  #review { grid-area: review; }
+  .details-page > p { grid-column: 1 / -1; }
+  .details-body img { inline-size: 100%; }
+  @media (width >= 58rem) {
+    .details-page {
+      grid-template-columns: minmax(0, 1fr) 14rem;
+      grid-template-areas: "intro intro" "breed similar" "review review";
+    }
+    #similar .breed-list { grid-template-columns: minmax(0, 1fr); }
+    #similar h2 { margin-block-start: 0; }
+  }
 
-  .details-page > :not(figure, #traits) { grid-column: 1 / -1; }
-  .details-page > figure, #traits { margin-block: var(--space-l) 0; }
-  #traits h2 { margin-block-start: 0; }
   #traits .breed-meta {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -405,6 +448,24 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* На телефоні кожен показник має дві підписані пари значень. */
+  .measurements, .measurements tbody { display: block; }
+  .measurements caption { display: block; }
+  .measurements thead { position: absolute; clip-path: inset(50%); inline-size: 1px; overflow: hidden; }
+  .measurements tbody tr, .measurements td { display: grid; }
+  .measurements td { grid-template-columns: 1fr 1fr; }
+  .measurements td::before { text-align: start; color: var(--muted); }
+  .measurements td:nth-child(2)::before { content: "Самець"; }
+  .measurements td:nth-child(3)::before { content: "Самиця"; }
+  @media (width >= 40rem) {
+    .measurements { display: table; }
+    .measurements caption { display: table-caption; }
+    .measurements thead { position: static; clip-path: none; inline-size: auto; overflow: visible; }
+    .measurements tbody { display: table-row-group; }
+    .measurements tbody tr { display: table-row; }
+    .measurements td { display: table-cell; }
+    .measurements td::before { display: none; }
+  }
   .table-scroll { overflow-x: auto; }
   .catalog-table { min-inline-size: 40rem; }
 

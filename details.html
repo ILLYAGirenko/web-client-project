@@ -26,91 +26,95 @@
   </header>
 
   <main id="main-content" class="main-content details-page">
-    <nav class="breadcrumbs" aria-label="Хлібні крихти">
-      <ol>
-        <li><a href="./index.html#catalog">Каталог порід</a></li>
-        <li aria-current="page">Деталі породи</li>
-      </ol>
-    </nav>
-    <h1>Деталі породи</h1>
-    <noscript>Для перегляду характеристик увімкніть JavaScript.</noscript>
-    <p id="notice" role="status"></p>
-    <p id="details-status" role="status"></p>
-    <div id="details-error" class="load-error" role="alert" hidden>
-      <p></p>
-      <button type="button">Спробувати ще раз</button>
-    </div>
-    <template id="details-template">
-      <nav class="page-nav" aria-label="На цій сторінці">
-        <p>На цій сторінці</p>
-        <ul>
-          <li><a href="#description">Опис породи</a></li>
-          <li><a href="#traits">Характеристики</a></li>
-          <li><a href="#measurements">Розміри за статтю</a></li>
-          <li><a href="#tips">Поради власників</a></li>
-          <li><a href="#similar">Схожі породи</a></li>
-          <li><a href="#review">Відгук</a></li>
-        </ul>
+    <header class="details-intro">
+      <nav class="breadcrumbs" aria-label="Хлібні крихти">
+        <ol>
+          <li><a href="./index.html#catalog">Каталог порід</a></li>
+          <li aria-current="page">Деталі породи</li>
+        </ol>
       </nav>
-
-      <section id="description">
-        <h2>Опис породи</h2>
+      <h1>Деталі породи</h1>
+      <noscript>Для перегляду характеристик увімкніть JavaScript.</noscript>
+      <p id="notice" role="status"></p>
+      <p id="details-status" role="status"></p>
+      <div id="details-error" class="load-error" role="alert" hidden>
         <p></p>
-      </section>
-      <figure>
-        <picture>
-          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="800" height="600" sizes="(max-width: 48rem) 100vw, 36rem" alt="">
-        </picture>
-        <figcaption></figcaption>
-      </figure>
-      <section id="traits">
-        <h2>Характеристики</h2>
-        <dl class="breed-meta">
-          <div>
-            <dt>Вид</dt>
-            <dd class="species"></dd>
-          </div>
-          <div>
-            <dt>Розмірна група</dt>
-            <dd class="size"></dd>
-          </div>
-          <div>
-            <dt>Середня вага</dt>
-            <dd><data value=""></data></dd>
-          </div>
-          <div>
-            <dt>Очікувана тривалість життя</dt>
-            <dd class="life"></dd>
-          </div>
-          <div>
-            <dt>Гіпоалергенна</dt>
-            <dd class="allergy"></dd>
-          </div>
-          <div>
-            <dt>Додано до каталогу</dt>
-            <dd><time></time></dd>
-          </div>
-        </dl>
-      </section>
+        <button type="button">Спробувати ще раз</button>
+      </div>
+    </header>
+    <template id="details-template">
+      <div class="details-body">
+        <nav class="page-nav" aria-label="На цій сторінці">
+          <p>На цій сторінці</p>
+          <ul>
+            <li><a href="#description">Опис породи</a></li>
+            <li><a href="#traits">Характеристики</a></li>
+            <li><a href="#measurements">Розміри за статтю</a></li>
+            <li><a href="#tips">Поради власників</a></li>
+            <li><a href="#similar">Схожі породи</a></li>
+            <li><a href="#review">Відгук</a></li>
+          </ul>
+        </nav>
 
-      <section id="measurements">
-        <h2>Розміри за статтю</h2>
-        <table class="measurements">
-          <caption>Орієнтовні розміри дорослих тварин (навчальні дані)</caption>
-          <thead>
-            <tr>
-              <th scope="col">Показник</th>
-              <th scope="col">Самець</th>
-              <th scope="col">Самиця</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </section>
-      <section id="tips">
-        <h2>Поради власників</h2>
-        <ul class="owner-tips"></ul>
-      </section>
+        <section id="description">
+          <h2>Опис породи</h2>
+          <p></p>
+        </section>
+        <figure>
+          <picture>
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="800" height="600" sizes="(max-width: 48rem) 100vw, 36rem" alt="">
+          </picture>
+          <figcaption></figcaption>
+        </figure>
+        <section id="traits">
+          <h2>Характеристики</h2>
+          <dl class="breed-meta">
+            <div>
+              <dt>Вид</dt>
+              <dd class="species"></dd>
+            </div>
+            <div>
+              <dt>Розмірна група</dt>
+              <dd class="size"></dd>
+            </div>
+            <div>
+              <dt>Середня вага</dt>
+              <dd><data value=""></data></dd>
+            </div>
+            <div>
+              <dt>Очікувана тривалість життя</dt>
+              <dd class="life"></dd>
+            </div>
+            <div>
+              <dt>Гіпоалергенна</dt>
+              <dd class="allergy"></dd>
+            </div>
+            <div>
+              <dt>Додано до каталогу</dt>
+              <dd><time></time></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section id="measurements">
+          <h2>Розміри за статтю</h2>
+          <table class="measurements">
+            <caption>Орієнтовні розміри дорослих тварин (навчальні дані)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Показник</th>
+                <th scope="col">Самець</th>
+                <th scope="col">Самиця</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+        <section id="tips">
+          <h2>Поради власників</h2>
+          <ul class="owner-tips"></ul>
+        </section>
+      </div>
       <section id="similar">
         <h2>Схожі породи</h2>
         <ul class="breed-list"></ul>
