@@ -333,6 +333,7 @@
     .catalog-page .breed-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
+  .breed-item { container: card / inline-size; }
   .breed-list__empty {
     grid-column: 1 / -1;
     padding: var(--space-l);
@@ -394,7 +395,7 @@
     .skeleton { animation: pulse 0.9s ease-in-out infinite alternate; }
   }
 
-  .breed-card__title { margin: 0; font-size: 1.7rem; }
+  .breed-card__title { margin: 0; font-size: clamp(1.1rem, 0.65rem + 5cqi, 1.7rem); }
   .breed-card img { inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   .breed-card .breed-meta, .breed-description { margin: 0; }
   .breed-card dt:first-child { margin-block-start: 0; }
@@ -428,6 +429,21 @@
     content: " (недоступно)";
     color: var(--muted);
     font: 1rem var(--font);
+  }
+
+  @container card (width < 15rem) {
+    .breed-card {
+      grid-template-columns: 4rem minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      gap: var(--space-s);
+      align-items: center;
+      padding: var(--space-s);
+    }
+    .breed-card img { grid-area: 1 / 1; }
+    .breed-card__title { grid-area: 1 / 2; }
+    .breed-card__bottom { grid-column: 1 / -1; padding-block-start: var(--space-xs); }
+    .breed-card :is(.breed-meta, .breed-description, .breed-card__size, .breed-card__bottom p),
+    .breed-card [data-action="toggle-description"] { display: none; }
   }
 
   /* Сторінка породи */
