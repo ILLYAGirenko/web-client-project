@@ -1,3 +1,4 @@
+import type { Page } from "./types/catalog-query.js";
 import type { Breed, BreedStat } from "./types/breed.js";
 import type { OwnerTip } from "./types/owner-tip.js";
 import { isCategory, isSpecies } from "./guards.js";
@@ -50,4 +51,28 @@ export function parseOne<T>(json: string, guard: Guard<T>): T {
   const data = decode(json);
   if (guard(data)) return data;
   throw new ServiceError("Некоректна структура відповіді сервісу");
+}
+
+interface PageResponse {
+  first: number;
+  prev: number | null;
+  pages: number;
+  items: number;
+  data: unknown[];
+}
+
+function natural(value: unknown): value is number {
+  return typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
+}
+
+export function isPageResponse(value: unknown): value is PageResponse {
+  return isRecord(value) && value.first === 1 && natural(value.pages) && value.pages >= 1 &&
+    (value.prev === null || (natural(value.prev) && value.prev > 0 && value.prev < value.pages)) &&
+    natural(value.items) && Array.isArray(value.data);
+}
+
+export function parsePageResponse(value: unknown): Page<Breed> | null {
+  if (isPageResponse(value) === false) return null;
+  const page = value.prev === null ? value.first : value.prev + 1;
+  return { page, pages: value.pages, total: value.items, data: value.data.filter(isBreed) };
 }

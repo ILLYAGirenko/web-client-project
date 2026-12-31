@@ -1,7 +1,8 @@
+import { buildCatalogParams } from "./catalog-query.js";
 import type { BreedService } from "./breed-service.js";
 import { normalize } from "./collection.js";
 import { HttpError, NetworkError, NotFoundError, ParseError, isAbortError, isTimeoutError } from "./errors.js";
-import { isBreed, isOwnerTip, parseList, parseOne } from "./parse.js";
+import { parsePageResponse, isBreed, isOwnerTip, parseList, parseOne } from "./parse.js";
 
 export type FetchFn = typeof fetch;
 
@@ -74,6 +75,12 @@ export function createHttpService(base: string, fetchFn: FetchFn = fetch): Breed
   }
 
   return {
+    async getPage(query, signal) {
+      const text = await requestText(fetchFn, buildUrl(base, "breeds", buildCatalogParams(query)), signal);
+      const page = parseResponse(() => parsePageResponse(JSON.parse(text)));
+      if (page === null) throw new ParseError();
+      return page;
+    },
     async createItem(item, signal) {
       const data = { ...item, lifeAverage: (item.lifeMin + item.lifeMax) / 2 };
       const text = await requestText(fetchFn, buildUrl(base, "breeds"), signal, "POST", data);

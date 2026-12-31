@@ -37,6 +37,7 @@ export function createService(url = new URL(location.href)): BreedService {
   }
 
   return {
+    getPage: (query, signal) => run(timed => service.getPage(query, timed), signal),
     createItem: (item, signal) => write(timed => service.createItem(item, timed), signal),
     updateItem: (id, patch, signal) => write(timed => service.updateItem(id, patch, timed), signal),
     deleteItem: (id, signal) => write(timed => service.deleteItem(id, timed), signal),

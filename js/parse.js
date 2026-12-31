@@ -44,4 +44,18 @@ export function parseOne(json, guard) {
         return data;
     throw new ServiceError("Некоректна структура відповіді сервісу");
 }
+function natural(value) {
+    return typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
+}
+export function isPageResponse(value) {
+    return isRecord(value) && value.first === 1 && natural(value.pages) && value.pages >= 1 &&
+        (value.prev === null || (natural(value.prev) && value.prev > 0 && value.prev < value.pages)) &&
+        natural(value.items) && Array.isArray(value.data);
+}
+export function parsePageResponse(value) {
+    if (isPageResponse(value) === false)
+        return null;
+    const page = value.prev === null ? value.first : value.prev + 1;
+    return { page, pages: value.pages, total: value.items, data: value.data.filter(isBreed) };
+}
 //# sourceMappingURL=parse.js.map

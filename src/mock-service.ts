@@ -1,8 +1,9 @@
 import type { Breed } from "./types/breed.js";
+import { paginate } from "./paginate.js";
 import type { BreedService } from "./breed-service.js";
 import { breeds } from "./data.js";
 import { ownerTips } from "./owner-tips-data.js";
-import { filterByQuery, filterByCategory, findById } from "./collection.js";
+import { applyFilters, filterByQuery, filterByCategory, findById } from "./collection.js";
 import { delay } from "./delay.js";
 import { NotFoundError, ServiceError } from "./errors.js";
 import { isBreed, isOwnerTip, parseList, parseOne } from "./parse.js";
@@ -53,6 +54,8 @@ export function createMockService(options: Partial<MockOptions> = {}): BreedServ
   }
 
   return {
+    getPage: (query, signal) => request(() =>
+      structuredClone(paginate(applyFilters(records, query), query.page)), signal),
     createItem: (data, signal) => request(() => {
       const item = { ...structuredClone(data), id: createId() };
       records.push(item);
