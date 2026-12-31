@@ -6,6 +6,7 @@ import { DEFAULT_QUERY } from "./types/catalog-query.js";
 import { readCatalogQuery } from "./catalog-query.js";
 import { fillFilterForm, readQueryFromForm } from "./filter-form.js";
 import { readLinkTarget } from "./pagination-view.js";
+import { showNotice } from "./notice.js";
 import { debounce } from "./debounce.js";
 
 const list = requireElement(document, "#breed-list", HTMLUListElement);
@@ -21,6 +22,7 @@ const error = requireElement(document, "#catalog-error", HTMLElement);
 const retry = requireElement(error, "button", HTMLButtonElement);
 const nav = requireElement(document, "#pagination", HTMLElement);
 const heading = requireElement(document, "#catalog-heading", HTMLElement);
+showNotice(requireElement(document, "#notice", HTMLElement));
 const service = createService();
 const { loadCatalog, cancel } = createCatalogLoader(service, {
   nav, heading, list, template, count, panel, status, favoriteIds, empty, error, retry,

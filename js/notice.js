@@ -1,4 +1,21 @@
-export function pageUrl(path, id) {
+export const NOTICES = {
+    created: "Позицію додано",
+    updated: "Зміни збережено",
+    deleted: "Позицію видалено",
+};
+export function readNotice(value) {
+    return value === "created" || value === "updated" || value === "deleted" ? value : null;
+}
+export function showNotice(element) {
+    const url = new URL(location.href);
+    const notice = readNotice(url.searchParams.get("notice"));
+    element.textContent = notice ? NOTICES[notice] : "";
+    if (url.searchParams.has("notice")) {
+        url.searchParams.delete("notice");
+        history.replaceState(history.state, "", url);
+    }
+}
+export function pageUrl(path, id, notice) {
     const url = new URL(path, location.href);
     const params = new URLSearchParams(location.search);
     for (const key of ["source", "delay", "failureRate"]) {
@@ -8,6 +25,8 @@ export function pageUrl(path, id) {
     }
     if (id)
         url.searchParams.set("id", id);
+    if (notice)
+        url.searchParams.set("notice", notice);
     return url;
 }
 //# sourceMappingURL=notice.js.map

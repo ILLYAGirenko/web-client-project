@@ -58,7 +58,7 @@ function bindActions(service, form, items, original) {
         if (original === undefined) {
             void perform("Додавання породи…", async () => {
                 const created = await service.createItem(data);
-                return pageUrl("./details.html", created.id);
+                return pageUrl("./details.html", created.id, "created");
             });
             return;
         }
@@ -70,13 +70,13 @@ function bindActions(service, form, items, original) {
         }
         void perform("Збереження змін…", async () => {
             const updated = await service.updateItem(original.id, patch);
-            return pageUrl("./details.html", updated.id);
+            return pageUrl("./details.html", updated.id, "updated");
         });
     }
     if (original) {
         bindDelete(form, original, () => void perform("Видалення породи…", async () => {
             await service.deleteItem(original.id);
-            return pageUrl("./index.html");
+            return pageUrl("./index.html", undefined, "deleted");
         }));
     }
     setupAdmin(form, items, save, original);
