@@ -67,7 +67,8 @@ export function renderRelated({ tips, similar }) {
     }
     const cards = requireElement(document, "#similar ul", HTMLUListElement);
     const template = requireElement(document, "#breed-template", HTMLTemplateElement);
-    cards.replaceChildren(...similar.map(item => createCard(item, template)));
+    const sidebar = matchMedia("(width >= 58rem)").matches;
+    cards.replaceChildren(...similar.map(item => createCard(item, template, sidebar ? "sidebar" : undefined)));
     if (similar.length === 0) {
         const empty = document.createElement("li");
         empty.textContent = "Інших порід цієї групи немає.";

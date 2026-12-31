@@ -1,3 +1,4 @@
+import { preloadDetailsImage } from "./images.js";
 import { pageUrl } from "./notice.js";
 import { readCatalogQuery, writeCatalogQuery } from "./catalog-query.js";
 import { renderDetails, renderRelated } from "./details.js";
@@ -57,7 +58,7 @@ export async function showDetails(service, id) {
     try {
         if (id === null || id === "")
             throw new NotFoundError("");
-        data = await loadDetails(service, id);
+        data = await loadDetails(service, id, item => preloadDetailsImage(item.code));
     }
     catch (error) {
         if (error instanceof NotFoundError) {

@@ -31,18 +31,38 @@ export function buildSrcset(code: string, widths: readonly number[], crop: Crop 
 
 // auto враховує фактичну ширину мініатюри. Запасний розрахунок для сітки
 // віднімає поля сторінки, панель із проміжком, проміжки колонок і поля картки.
-export const CARD_SIZES = "auto, (width >= 74rem) calc(44rem / 3), " +
+const GRID_SIZES = "(width >= 74rem) calc(44rem / 3), " +
   "(width >= 58rem) calc(50vw - 13.5rem), (width >= 40rem) calc(50vw - 3.5rem), calc(100vw - 4rem)";
 
-export function setBreedImage(image: HTMLImageElement, code: string): void {
+export const CARD_SIZES = "auto, " + GRID_SIZES;
+const WIDE_SIZES = "(width >= 74rem) 57rem, (width >= 58rem) calc(100vw - 17rem), calc(100vw - 2rem)";
+const SQUARE_SIZE = "calc(100vw - 2rem)";
+
+// Запит фотографії починається, поки ще завантажуються схожі породи.
+export function preloadDetailsImage(code: string): void {
+  const profile = imageProfile(code);
+  if (profile === undefined) return;
+  const wide = matchMedia("(width >= 40rem)").matches;
+  const crop = wide ? "wide" : "square";
+  const link = document.createElement("link");
+  link.rel = "preload";
+  link.as = "image";
+  link.fetchPriority = "high";
+  link.imageSizes = wide ? WIDE_SIZES : SQUARE_SIZE;
+  link.imageSrcset = buildSrcset(code, profile[crop], crop);
+  document.head.append(link);
+}
+
+export function setBreedImage(image: HTMLImageElement, code: string, priority = false): void {
   const profile = imageProfile(code);
   if (profile === undefined) return;
   const picture = image.closest("picture");
   if (picture === null) {
-    image.loading = "lazy";
+    image.loading = priority ? "eager" : "lazy";
+    image.fetchPriority = priority ? "high" : "auto";
     image.width = 480;
     image.height = 360;
-    image.sizes = CARD_SIZES;
+    image.sizes = priority ? GRID_SIZES : CARD_SIZES;
     image.srcset = buildSrcset(code, profile.card);
     image.src = buildImagePath(code, 480);
     return;
@@ -52,9 +72,7 @@ export function setBreedImage(image: HTMLImageElement, code: string): void {
     const source = image.ownerDocument.createElement("source");
     source.type = "image/webp";
     if (crop === "wide") source.media = "(width >= 40rem)";
-    source.sizes = crop === "wide"
-      ? "(width >= 74rem) 57rem, (width >= 58rem) calc(100vw - 17rem), calc(100vw - 2rem)"
-      : "calc(100vw - 2rem)";
+    source.sizes = crop === "wide" ? WIDE_SIZES : SQUARE_SIZE;
     source.width = profile[crop][0];
     source.height = crop === "wide" ? source.width * 9 / 16 : source.width;
     source.srcset = buildSrcset(code, profile[crop], crop);

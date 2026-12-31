@@ -668,6 +668,13 @@
 }
 
 @layer components {
+  /* Резервуємо рядок навігації до отримання кількості сторінок. */
+  #catalog:has(#breed-list[aria-busy="true"]) #pagination[hidden] {
+    display: block;
+    visibility: hidden;
+    block-size: 2.75rem;
+    margin-block: var(--space-m);
+  }
   #pagination:not([hidden]) {
     display: flex;
     align-items: center;

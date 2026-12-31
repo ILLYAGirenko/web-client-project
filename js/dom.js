@@ -13,7 +13,7 @@ export function photoUrl(code) {
     const profile = imageProfile(code);
     return profile ? buildImagePath(code, profile.card[3]) : null;
 }
-export function fillBreed(root, item) {
+export function fillBreed(root, item, priority = false) {
     const find = (selector) => requireElement(root, selector, HTMLElement);
     const image = requireElement(root, "img", HTMLImageElement);
     image.alt = item.imageAlt;
@@ -27,7 +27,7 @@ export function fillBreed(root, item) {
         image.src = item.previewImage;
     }
     else {
-        setBreedImage(image, item.code);
+        setBreedImage(image, item.code, priority);
     }
     find(".species").textContent = item.species === "dog" ? "Собака" : "Кішка";
     find(".size").textContent = categoryLabel(item.category);

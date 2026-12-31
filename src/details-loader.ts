@@ -8,14 +8,16 @@ export interface DetailsData {
   similar: Breed[];
 }
 
-export async function loadDetails(service: BreedService, id: string): Promise<DetailsData> {
-  const [breed, tips] = await Promise.allSettled([service.getItem(id), service.getOwnerTips(id)]);
-  if (breed.status === "rejected") throw breed.reason;
-  const item = breed.value;
-  const group = await service.getByCategory(item.category);
+export async function loadDetails(
+  service: BreedService, id: string, onItem?: (item: Breed) => void,
+): Promise<DetailsData> {
+  const tipsRequest = service.getOwnerTips(id).catch(() => null);
+  const item = await service.getItem(id);
+  onItem?.(item);
+  const [group, tips] = await Promise.all([service.getByCategory(item.category), tipsRequest]);
   return {
     item,
-    tips: tips.status === "fulfilled" ? tips.value : null,
+    tips,
     similar: group.filter(other => other.id !== item.id).slice(0, 3),
   };
 }

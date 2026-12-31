@@ -1,7 +1,15 @@
 import { type CardBreed, fillBreed, requireElement } from "./dom.js";
 import { buildDetailsUrl } from "./format.js";
 
-export function createCard(item: CardBreed, template: HTMLTemplateElement): HTMLLIElement {
+function isFirstRow(index: number): boolean {
+  if (index === 0) return true;
+  if (index === 1) return matchMedia("(width >= 40rem)").matches;
+  return index === 2 && matchMedia("(width >= 74rem)").matches;
+}
+
+export function createCard(
+  item: CardBreed, template: HTMLTemplateElement, position?: number | "sidebar",
+): HTMLLIElement {
   const content = document.importNode(template.content, true);
   const entry = requireElement(content, "li", HTMLLIElement);
   const find = (selector: string) => requireElement(entry, selector, HTMLElement);
@@ -15,7 +23,12 @@ export function createCard(item: CardBreed, template: HTMLTemplateElement): HTML
     available: String(item.available),
   });
   card.classList.toggle("breed-card--unavailable", !item.available);
-  fillBreed(card, item);
+  const priority = position === "sidebar" || (position !== undefined && isFirstRow(position));
+  fillBreed(card, item, priority);
+  if (position === "sidebar") {
+    const photo = card.querySelector("img");
+    if (photo) photo.sizes = "(width >= 58rem) 4rem, " + photo.sizes;
+  }
   const heading = find("h3");
   heading.id = "title-" + item.id;
   heading.textContent = item.title;
