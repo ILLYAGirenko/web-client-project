@@ -25,7 +25,8 @@
           "male": "5–7",
           "female": "4–6"
         }
-      ]
+      ],
+      "lifeAverage": 13.5
     },
     {
       "id": "breed-siamese-cat",
@@ -52,7 +53,8 @@
           "male": "4–6",
           "female": "3–5"
         }
-      ]
+      ],
+      "lifeAverage": 17.5
     },
     {
       "id": "breed-medium-poodle",
@@ -79,7 +81,8 @@
           "male": "11–15",
           "female": "9–13"
         }
-      ]
+      ],
+      "lifeAverage": 13.5
     },
     {
       "id": "breed-beagle",
@@ -106,7 +109,8 @@
           "male": "10–14",
           "female": "9–12"
         }
-      ]
+      ],
+      "lifeAverage": 13.5
     },
     {
       "id": "breed-giant-schnauzer",
@@ -133,7 +137,8 @@
           "male": "35–47",
           "female": "30–40"
         }
-      ]
+      ],
+      "lifeAverage": 13.5
     },
     {
       "id": "breed-golden-retriever",
@@ -165,7 +170,8 @@
           "male": "63,7–66,5",
           "female": "59,6–62,3"
         }
-      ]
+      ],
+      "lifeAverage": 11.0
     },
     {
       "id": "breed-norwegian-forest-cat",
@@ -192,7 +198,8 @@
           "male": "5–9",
           "female": "4–6"
         }
-      ]
+      ],
+      "lifeAverage": 14.0
     },
     {
       "id": "breed-pug",
@@ -219,7 +226,8 @@
           "male": "6–8",
           "female": "6–8"
         }
-      ]
+      ],
+      "lifeAverage": 13.5
     },
     {
       "id": "breed-egyptian-mau",
@@ -246,7 +254,8 @@
           "male": "4–6",
           "female": "3–5"
         }
-      ]
+      ],
+      "lifeAverage": 13.5
     },
     {
       "id": "breed-irish-setter",
@@ -273,7 +282,8 @@
           "male": "27–32",
           "female": "24–29"
         }
-      ]
+      ],
+      "lifeAverage": 13.5
     },
     {
       "id": "breed-siberian-husky",
@@ -300,7 +310,8 @@
           "male": "20,5–28",
           "female": "15,5–23"
         }
-      ]
+      ],
+      "lifeAverage": 13.0
     },
     {
       "id": "breed-greyhound",
@@ -327,7 +338,64 @@
           "male": "29–34",
           "female": "26–32"
         }
-      ]
+      ],
+      "lifeAverage": 12.0
+    },
+    {
+      "id": "breed-maine-coon",
+      "code": "maine-coon",
+      "title": "Мейн-кун",
+      "species": "cat",
+      "category": "small",
+      "weight": 7,
+      "lifeMin": 12,
+      "lifeMax": 16,
+      "hypoallergenic": false,
+      "addedAt": "2026-12-29",
+      "description": "Товариський і допитливий кіт. Любить спостерігати за господарем і гратися, потребує регулярного догляду за довгою шерстю.",
+      "imageAlt": "Мейн-кун",
+      "available": true,
+      "stats": [
+        {
+          "metric": "Висота в холці, см",
+          "male": "30–40",
+          "female": "25–35"
+        },
+        {
+          "metric": "Маса тіла, кг",
+          "male": "6–9",
+          "female": "4–6"
+        }
+      ],
+      "lifeAverage": 14.0
+    },
+    {
+      "id": "breed-british-shorthair",
+      "code": "british-shorthair",
+      "title": "Британська короткошерста кішка",
+      "species": "cat",
+      "category": "small",
+      "weight": 5,
+      "lifeMin": 13,
+      "lifeMax": 16,
+      "hypoallergenic": false,
+      "addedAt": "2026-12-30",
+      "description": "Спокійна кішка з густою короткою шерстю. Охоче проводить час поруч із родиною, але цінує власний простір.",
+      "imageAlt": "Британська короткошерста кішка",
+      "available": true,
+      "stats": [
+        {
+          "metric": "Висота в холці, см",
+          "male": "30–35",
+          "female": "25–30"
+        },
+        {
+          "metric": "Маса тіла, кг",
+          "male": "5–8",
+          "female": "4–6"
+        }
+      ],
+      "lifeAverage": 14.5
     }
   ],
   "tips": [
