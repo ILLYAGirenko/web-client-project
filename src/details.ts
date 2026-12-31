@@ -40,12 +40,6 @@ export function renderDetails(
 
   const content = doc.importNode(template.content, true);
   const find = (selector: string) => requireElement(content, selector, HTMLElement);
-  if (item.code === "golden-retriever") {
-    const source = doc.createElement("source");
-    source.type = "image/webp";
-    source.srcset = "./images/breeds/golden-retriever-800.webp";
-    find("picture").prepend(source);
-  }
   fillBreed(content, item);
   find("#description p").textContent = item.description;
   find("figcaption").textContent = item.title;

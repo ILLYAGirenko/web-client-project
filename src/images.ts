@@ -48,7 +48,18 @@ export function setBreedImage(image: HTMLImageElement, code: string): void {
     return;
   }
 
+  for (const crop of ["wide", "square"] as const) {
+    const source = image.ownerDocument.createElement("source");
+    source.type = "image/webp";
+    if (crop === "wide") source.media = "(width >= 40rem)";
+    source.sizes = crop === "wide"
+      ? "(width >= 74rem) 57rem, (width >= 58rem) calc(100vw - 17rem), calc(100vw - 2rem)"
+      : "calc(100vw - 2rem)";
+    source.width = profile[crop][0];
+    source.height = crop === "wide" ? source.width * 9 / 16 : source.width;
+    source.srcset = buildSrcset(code, profile[crop], crop);
+    picture.insertBefore(source, image);
+  }
   image.fetchPriority = "high";
-  image.srcset = `./images/breeds/${code}-480.jpg 480w, ./images/breeds/${code}-800.jpg 800w`;
-  image.src = `./images/breeds/${code}-800.jpg`;
+  image.src = buildImagePath(code, profile.square[0], "square");
 }
