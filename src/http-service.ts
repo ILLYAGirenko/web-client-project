@@ -17,10 +17,26 @@ export function buildSearchParams(query: string): Record<string, string> {
   return { _where: JSON.stringify({ or: [{ title: { contains } }, { description: { contains } }] }) };
 }
 
-export async function requestText(fetchFn: FetchFn, url: URL, signal?: AbortSignal): Promise<string> {
+export type HttpMethod = "GET" | "POST" | "PATCH" | "DELETE";
+
+export function createRequestInit(method: HttpMethod, signal?: AbortSignal, data?: object): RequestInit {
+  const headers: Record<string, string> = { Accept: "application/json" };
+  const init: RequestInit = { method, headers, signal };
+  if (method === "POST" || method === "PATCH") {
+    headers["Content-Type"] = "application/json";
+    const body: Record<string, unknown> = { ...data };
+    delete body.id;
+    init.body = JSON.stringify(body);
+  }
+  return init;
+}
+
+export async function requestText(
+  fetchFn: FetchFn, url: URL, signal?: AbortSignal, method: HttpMethod = "GET", data?: object,
+): Promise<string> {
   try {
     signal?.throwIfAborted();
-    const response = await fetchFn(url, { signal, headers: { Accept: "application/json" } });
+    const response = await fetchFn(url, createRequestInit(method, signal, data));
     if (response.ok === false) throw new HttpError(response.status);
     return await response.text();
   } catch (error) {
@@ -46,21 +62,37 @@ export function createHttpService(base: string, fetchFn: FetchFn = fetch): Breed
     return parseResponse(() => parseList(text, guard, true));
   }
 
+  async function byId(id: string, method: HttpMethod, signal?: AbortSignal, data?: object) {
+    if (id === "" || id === "." || id === "..") throw new NotFoundError(id);
+    const url = buildUrl(base, `breeds/${encodeURIComponent(id)}`);
+    try {
+      return await requestText(fetchFn, url, signal, method, data);
+    } catch (error) {
+      if (error instanceof HttpError && error.status === 404) throw new NotFoundError(id);
+      throw error;
+    }
+  }
+
   return {
+    async createItem(item, signal) {
+      const data = { ...item, lifeAverage: (item.lifeMin + item.lifeMax) / 2 };
+      const text = await requestText(fetchFn, buildUrl(base, "breeds"), signal, "POST", data);
+      return parseResponse(() => parseOne(text, isBreed));
+    },
+    async updateItem(id, patch, signal) {
+      const text = await byId(id, "PATCH", signal, patch);
+      return parseResponse(() => parseOne(text, isBreed));
+    },
+    async deleteItem(id, signal) {
+      await byId(id, "DELETE", signal);
+    },
     getItems: signal => getList("breeds", {}, isBreed, signal),
     searchItems: (query, signal) => getList("breeds", buildSearchParams(query), isBreed, signal),
     getByCategory: (category, signal) => getList("breeds", { category }, isBreed, signal),
     getOwnerTips: (breedId, signal) => getList("tips", { breedId }, isOwnerTip, signal),
     async getItem(id, signal) {
-      if (id === "" || id === "." || id === "..") throw new NotFoundError(id);
-      const url = buildUrl(base, `breeds/${encodeURIComponent(id)}`);
-      try {
-        const text = await requestText(fetchFn, url, signal);
-        return parseResponse(() => parseOne(text, isBreed));
-      } catch (error) {
-        if (error instanceof HttpError && error.status === 404) throw new NotFoundError(id);
-        throw error;
-      }
+      const text = await byId(id, "GET", signal);
+      return parseResponse(() => parseOne(text, isBreed));
     },
   };
 }

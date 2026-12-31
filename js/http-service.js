@@ -13,10 +13,21 @@ export function buildSearchParams(query) {
         return {};
     return { _where: JSON.stringify({ or: [{ title: { contains } }, { description: { contains } }] }) };
 }
-export async function requestText(fetchFn, url, signal) {
+export function createRequestInit(method, signal, data) {
+    const headers = { Accept: "application/json" };
+    const init = { method, headers, signal };
+    if (method === "POST" || method === "PATCH") {
+        headers["Content-Type"] = "application/json";
+        const body = { ...data };
+        delete body.id;
+        init.body = JSON.stringify(body);
+    }
+    return init;
+}
+export async function requestText(fetchFn, url, signal, method = "GET", data) {
     try {
         signal?.throwIfAborted();
-        const response = await fetchFn(url, { signal, headers: { Accept: "application/json" } });
+        const response = await fetchFn(url, createRequestInit(method, signal, data));
         if (response.ok === false)
             throw new HttpError(response.status);
         return await response.text();
@@ -41,24 +52,39 @@ export function createHttpService(base, fetchFn = fetch) {
         const text = await requestText(fetchFn, buildUrl(base, path, params), signal);
         return parseResponse(() => parseList(text, guard, true));
     }
+    async function byId(id, method, signal, data) {
+        if (id === "" || id === "." || id === "..")
+            throw new NotFoundError(id);
+        const url = buildUrl(base, `breeds/${encodeURIComponent(id)}`);
+        try {
+            return await requestText(fetchFn, url, signal, method, data);
+        }
+        catch (error) {
+            if (error instanceof HttpError && error.status === 404)
+                throw new NotFoundError(id);
+            throw error;
+        }
+    }
     return {
+        async createItem(item, signal) {
+            const data = { ...item, lifeAverage: (item.lifeMin + item.lifeMax) / 2 };
+            const text = await requestText(fetchFn, buildUrl(base, "breeds"), signal, "POST", data);
+            return parseResponse(() => parseOne(text, isBreed));
+        },
+        async updateItem(id, patch, signal) {
+            const text = await byId(id, "PATCH", signal, patch);
+            return parseResponse(() => parseOne(text, isBreed));
+        },
+        async deleteItem(id, signal) {
+            await byId(id, "DELETE", signal);
+        },
         getItems: signal => getList("breeds", {}, isBreed, signal),
         searchItems: (query, signal) => getList("breeds", buildSearchParams(query), isBreed, signal),
         getByCategory: (category, signal) => getList("breeds", { category }, isBreed, signal),
         getOwnerTips: (breedId, signal) => getList("tips", { breedId }, isOwnerTip, signal),
         async getItem(id, signal) {
-            if (id === "" || id === "." || id === "..")
-                throw new NotFoundError(id);
-            const url = buildUrl(base, `breeds/${encodeURIComponent(id)}`);
-            try {
-                const text = await requestText(fetchFn, url, signal);
-                return parseResponse(() => parseOne(text, isBreed));
-            }
-            catch (error) {
-                if (error instanceof HttpError && error.status === 404)
-                    throw new NotFoundError(id);
-                throw error;
-            }
+            const text = await byId(id, "GET", signal);
+            return parseResponse(() => parseOne(text, isBreed));
         },
     };
 }

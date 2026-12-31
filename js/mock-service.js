@@ -6,6 +6,7 @@ import { NotFoundError, ServiceError } from "./errors.js";
 import { isBreed, isOwnerTip, parseList, parseOne } from "./parse.js";
 export const DEFAULT_MOCK_OPTIONS = {
     minDelay: 300, maxDelay: 1200, failureRate: 0, random: Math.random,
+    createId: () => crypto.randomUUID(),
 };
 export function readMockOptions(search) {
     const params = new URLSearchParams(search);
@@ -21,7 +22,14 @@ export function readMockOptions(search) {
     return options;
 }
 export function createMockService(options = {}) {
-    const { minDelay, maxDelay, random, failureRate } = { ...DEFAULT_MOCK_OPTIONS, ...options };
+    const { minDelay, maxDelay, random, failureRate, createId } = { ...DEFAULT_MOCK_OPTIONS, ...options };
+    const records = [...(options.initial ?? breeds)];
+    function requireItem(id) {
+        const item = findById(records, id);
+        if (item === undefined)
+            throw new NotFoundError(id);
+        return item;
+    }
     async function request(read, signal) {
         const ms = minDelay === maxDelay ? minDelay : minDelay + Math.floor(random() * (maxDelay - minDelay + 1));
         await delay(ms, signal);
@@ -30,15 +38,30 @@ export function createMockService(options = {}) {
         return read();
     }
     return {
-        getItems: signal => request(() => parseList(JSON.stringify(breeds), isBreed), signal),
+        createItem: (data, signal) => request(() => {
+            const item = { ...structuredClone(data), id: createId() };
+            records.push(item);
+            options.onChange?.(records);
+            return structuredClone(item);
+        }, signal),
+        updateItem: (id, patch, signal) => request(() => {
+            const original = requireItem(id);
+            const item = { ...original, ...patch, id };
+            records[records.indexOf(original)] = item;
+            options.onChange?.(records);
+            return structuredClone(item);
+        }, signal),
+        deleteItem: (id, signal) => request(() => {
+            records.splice(records.indexOf(requireItem(id)), 1);
+            options.onChange?.(records);
+        }, signal),
+        getItems: signal => request(() => parseList(JSON.stringify(records), isBreed), signal),
         getItem: (id, signal) => request(() => {
-            const item = findById(breeds, id);
-            if (item === undefined)
-                throw new NotFoundError(id);
+            const item = requireItem(id);
             return parseOne(JSON.stringify(item), isBreed);
         }, signal),
-        getByCategory: (category, signal) => request(() => parseList(JSON.stringify(filterByCategory(breeds, category)), isBreed), signal),
-        searchItems: (query, signal) => request(() => parseList(JSON.stringify(filterByQuery(breeds, query)), isBreed), signal),
+        getByCategory: (category, signal) => request(() => parseList(JSON.stringify(filterByCategory(records, category)), isBreed), signal),
+        searchItems: (query, signal) => request(() => parseList(JSON.stringify(filterByQuery(records, query)), isBreed), signal),
         getOwnerTips: (id, signal) => request(() => parseList(JSON.stringify(ownerTips.filter(tip => tip.breedId === id)), isOwnerTip), signal),
     };
 }
