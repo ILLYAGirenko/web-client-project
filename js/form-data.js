@@ -67,13 +67,13 @@ export function setupAdmin(form, items, save, original) {
             return;
         }
         const { item } = result;
-        if (original === undefined && submitter?.id !== "preview-button") {
+        if (submitter?.id !== "preview-button") {
             const { id, image, ...fields } = item;
             save({
                 ...fields,
-                available: true,
-                imageAlt: item.title,
-                stats: [],
+                available: original?.available ?? true,
+                imageAlt: original?.imageAlt ?? item.title,
+                stats: original?.stats ?? [],
             });
             return;
         }

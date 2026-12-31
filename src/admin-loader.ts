@@ -6,6 +6,7 @@ import { photoUrl, requireElement } from "./dom.js";
 import { categoryLabel } from "./format.js";
 import { setupAdmin } from "./form-data.js";
 import { fillForm, setPending } from "./form-state.js";
+import { diffItem, isEmptyPatch } from "./breed-diff.js";
 import { pageUrl } from "./notice.js";
 
 function renderTable(items: readonly Breed[]): void {
@@ -53,6 +54,16 @@ function bindActions(service: BreedService, form: HTMLFormElement, items: Breed[
       });
       return;
     }
+    const patch = diffItem(original, data);
+    if (isEmptyPatch(patch)) {
+      status.classList.remove("load-error");
+      status.textContent = "Змін немає";
+      return;
+    }
+    void perform("Збереження змін…", async () => {
+      const updated = await service.updateItem(original.id, patch);
+      return pageUrl("./details.html", updated.id);
+    });
   }
 
   setupAdmin(form, items, save, original);
