@@ -1,3 +1,4 @@
+import { updateDetailsMetadata } from "./metadata.js";
 import { createCard } from "./card.js";
 import type { DetailsData } from "./details-loader.js";
 import type { LookupResult } from "./collection.js";
@@ -27,10 +28,10 @@ export function renderDetails(
   const item = result.status === "found" ? result.item : undefined;
   const doc = template.ownerDocument;
   const title = item?.title ?? "Породу не знайдено";
-  requireElement(doc, "title", HTMLTitleElement).textContent = `${title} — ЛапаДовідник`;
   heading.textContent = title;
   crumb.textContent = title;
   if (item === undefined) {
+    requireElement(doc, "title", HTMLTitleElement).textContent = title + " — ЛапаДовідник";
     const link = doc.createElement("a");
     link.href = "./index.html#catalog";
     link.textContent = "Повернутися до каталогу";
@@ -38,6 +39,7 @@ export function renderDetails(
     return;
   }
 
+  updateDetailsMetadata(doc, item);
   const content = doc.importNode(template.content, true);
   const find = (selector: string) => requireElement(content, selector, HTMLElement);
   fillBreed(content, item);
