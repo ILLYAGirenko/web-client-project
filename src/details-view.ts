@@ -1,3 +1,5 @@
+import { pageUrl } from "./notice.js";
+import { readCatalogQuery, writeCatalogQuery } from "./catalog-query.js";
 import { renderDetails, renderRelated } from "./details.js";
 import { requireElement } from "./dom.js";
 import { setupFeedback } from "./feedback.js";
@@ -35,7 +37,13 @@ export function renderDetailsState(state: DetailsState): void {
       setupFeedback(requireElement(document, "#review-form", HTMLFormElement), item.id);
       requireElement(document, "#review", HTMLElement).hidden = false;
       const back = requireElement(document, "#back-to-card", HTMLAnchorElement);
-      back.href = `./index.html#${encodeURIComponent(item.id)}`;
+      const target = pageUrl("./index.html");
+      const query = writeCatalogQuery(readCatalogQuery(new URLSearchParams(location.search)));
+      if (query) {
+        for (const [key, value] of new URLSearchParams(query)) target.searchParams.set(key, value);
+      } else target.searchParams.set("q", item.title);
+      target.hash = item.id;
+      back.href = target.href;
       back.hidden = false;
       if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
       return;

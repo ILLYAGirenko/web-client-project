@@ -1,4 +1,5 @@
 import type { Breed } from "./types/breed.js";
+import { PER_PAGE } from "./types/catalog-query.js";
 import type { FilterState } from "./types/filter-state.js";
 import type { LoadState } from "./load-state.js";
 import { pluralize, categoryLabel } from "./format.js";
@@ -7,6 +8,8 @@ import { renderStats } from "./stats.js";
 import { requireElement } from "./dom.js";
 
 export interface CatalogView {
+  nav: HTMLElement;
+  heading: HTMLElement;
   list: HTMLUListElement;
   template: HTMLTemplateElement;
   count: HTMLDataElement;
@@ -26,7 +29,7 @@ function skeleton(): HTMLLIElement {
   return entry;
 }
 
-export function renderCatalogState(view: CatalogView, state: LoadState<Breed[]>, filters: FilterState): void {
+export function renderCatalogState(view: CatalogView, state: LoadState<Breed[]>, filters: FilterState, total = 0): void {
   const { list, template, count, panel, status, empty, error, retry, favoriteIds } = view;
   const query = filters.q.trim();
   const loading = state.status === "loading";
@@ -43,16 +46,21 @@ export function renderCatalogState(view: CatalogView, state: LoadState<Breed[]>,
   switch (state.status) {
     case "loading":
       status.textContent = "Завантаження…";
-      list.replaceChildren(...Array.from({ length: 6 }, skeleton));
+      list.replaceChildren(...Array.from({ length: PER_PAGE }, skeleton));
       return;
     case "success":
       renderCatalog(state.data, list, template, { query, favoriteIds });
       renderStats(panel, state.data);
-      count.value = String(state.data.length);
-      count.textContent = pluralize(state.data.length);
+      count.value = String(total);
+      count.textContent = pluralize(total);
       status.textContent = "Знайдено";
       return;
     case "empty": {
+      if (total > 0) {
+        requireElement(empty, "p", HTMLElement).textContent = "На цій сторінці немає коректних записів.";
+        requireElement(empty, "button", HTMLButtonElement).hidden = true;
+        return;
+      }
       const group = filters.category ? ` Розмірна група — ${categoryLabel(filters.category)}.` : "";
       const filtered = Boolean(query || group || filters.hypoallergenic);
       const message = query ? `Нічого не знайдено за запитом «${query}».`

@@ -75,13 +75,13 @@
     </section>
 
     <section id="catalog" class="catalog-section" aria-labelledby="catalog-heading">
-      <h2 id="catalog-heading">Каталог порід</h2>
+      <h2 id="catalog-heading" tabindex="-1">Каталог порід</h2>
       <p id="catalog-summary" class="catalog-summary">
         <span role="status" aria-atomic="true"><span id="catalog-status"></span> <data id="catalog-count" value="0" hidden></data></span>
-        Останнє оновлення: <time datetime="2026-12-30">30 грудня 2026 року</time>.
       </p>
 
-      <h3>Статистика відібраних порід</h3>
+      <nav id="pagination" aria-label="Сторінки каталогу" hidden></nav>
+      <h3>Статистика поточної сторінки</h3>
       <dl id="catalog-stats" class="catalog-stats" hidden>
         <div><dt>Середня вага</dt><dd data-stat="average">—</dd></div>
         <div><dt>Найлегша порода</dt><dd data-stat="lightest">—</dd></div>

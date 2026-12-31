@@ -538,3 +538,27 @@
     border-radius: var(--radius);
   }
 }
+
+@layer components {
+  #pagination:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    flex-wrap: wrap;
+    margin-block: var(--space-m);
+  }
+  #pagination a {
+    display: grid;
+    place-items: center;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  #pagination [aria-current="page"], #pagination a:hover {
+    color: var(--on-accent);
+    background: var(--accent);
+    text-decoration: none;
+  }
+}

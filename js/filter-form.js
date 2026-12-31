@@ -1,0 +1,13 @@
+import { readFilterState } from "./filters.js";
+import { requireElement } from "./dom.js";
+export function readQueryFromForm(form) {
+    const state = readFilterState(new FormData(form));
+    return { ...state, q: state.q.trim(), page: 1 };
+}
+export function fillFilterForm(form, state) {
+    requireElement(form, "#search-input", HTMLInputElement).value = state.q;
+    requireElement(form, "#hypoallergenic-filter", HTMLInputElement).checked = state.hypoallergenic;
+    requireElement(form, `[name="category"][value="${state.category}"]`, HTMLInputElement).checked = true;
+    requireElement(form, "#sort-select", HTMLSelectElement).value = state.sort;
+}
+//# sourceMappingURL=filter-form.js.map

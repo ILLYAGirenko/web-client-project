@@ -1,3 +1,4 @@
+import { PER_PAGE } from "./types/catalog-query.js";
 import { pluralize, categoryLabel } from "./format.js";
 import { renderCatalog } from "./catalog.js";
 import { renderStats } from "./stats.js";
@@ -9,7 +10,7 @@ function skeleton() {
     entry.append(document.createElement("span"));
     return entry;
 }
-export function renderCatalogState(view, state, filters) {
+export function renderCatalogState(view, state, filters, total = 0) {
     const { list, template, count, panel, status, empty, error, retry, favoriteIds } = view;
     const query = filters.q.trim();
     const loading = state.status === "loading";
@@ -27,16 +28,21 @@ export function renderCatalogState(view, state, filters) {
     switch (state.status) {
         case "loading":
             status.textContent = "Завантаження…";
-            list.replaceChildren(...Array.from({ length: 6 }, skeleton));
+            list.replaceChildren(...Array.from({ length: PER_PAGE }, skeleton));
             return;
         case "success":
             renderCatalog(state.data, list, template, { query, favoriteIds });
             renderStats(panel, state.data);
-            count.value = String(state.data.length);
-            count.textContent = pluralize(state.data.length);
+            count.value = String(total);
+            count.textContent = pluralize(total);
             status.textContent = "Знайдено";
             return;
         case "empty": {
+            if (total > 0) {
+                requireElement(empty, "p", HTMLElement).textContent = "На цій сторінці немає коректних записів.";
+                requireElement(empty, "button", HTMLButtonElement).hidden = true;
+                return;
+            }
             const group = filters.category ? ` Розмірна група — ${categoryLabel(filters.category)}.` : "";
             const filtered = Boolean(query || group || filters.hypoallergenic);
             const message = query ? `Нічого не знайдено за запитом «${query}».`

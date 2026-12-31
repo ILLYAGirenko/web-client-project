@@ -2,8 +2,10 @@ import { createService } from "./create-service.js";
 import { createCatalogLoader } from "./catalog-loader.js";
 import { requireElement } from "./dom.js";
 import { handleCatalogClick } from "./actions.js";
-import { DEFAULT_STATE } from "./types/filter-state.js";
-import { readFilterState, restoreFilters } from "./filters.js";
+import { DEFAULT_QUERY } from "./types/catalog-query.js";
+import { readCatalogQuery } from "./catalog-query.js";
+import { fillFilterForm, readQueryFromForm } from "./filter-form.js";
+import { readLinkTarget } from "./pagination-view.js";
 import { debounce } from "./debounce.js";
 const list = requireElement(document, "#breed-list", HTMLUListElement);
 const template = requireElement(document, "#breed-template", HTMLTemplateElement);
@@ -16,15 +18,17 @@ const status = requireElement(document, "#catalog-status", HTMLElement);
 const empty = requireElement(document, "#catalog-empty", HTMLElement);
 const error = requireElement(document, "#catalog-error", HTMLElement);
 const retry = requireElement(error, "button", HTMLButtonElement);
+const nav = requireElement(document, "#pagination", HTMLElement);
+const heading = requireElement(document, "#catalog-heading", HTMLElement);
 const service = createService();
 const { loadCatalog, cancel } = createCatalogLoader(service, {
-    list, template, count, panel, status, favoriteIds, empty, error, retry,
+    nav, heading, list, template, count, panel, status, favoriteIds, empty, error, retry,
 });
-function applyForm() {
+function applyForm(push = true) {
     delayedSearch.cancel();
-    void loadCatalog(readFilterState(new FormData(form)));
+    void loadCatalog(readQueryFromForm(form), push);
 }
-const delayedSearch = debounce(applyForm, 250);
+const delayedSearch = debounce(() => applyForm(false), 250);
 form.addEventListener("input", event => {
     if (event.target instanceof HTMLInputElement && event.target.name === "q") {
         cancel();
@@ -44,9 +48,24 @@ form.addEventListener("reset", () => {
     delayedSearch.cancel();
     if (empty.contains(document.activeElement))
         requireElement(form, "#search-input", HTMLInputElement).focus();
-    void loadCatalog(DEFAULT_STATE);
+    void loadCatalog(DEFAULT_QUERY, true);
 });
-retry.addEventListener("click", applyForm);
+function restore() {
+    delayedSearch.cancel();
+    const state = readCatalogQuery(new URLSearchParams(location.search));
+    fillFilterForm(form, state);
+    void loadCatalog(state);
+}
+nav.addEventListener("click", event => {
+    const state = readLinkTarget(event);
+    if (state === null)
+        return;
+    delayedSearch.cancel();
+    fillFilterForm(form, state);
+    void loadCatalog(state, true, true);
+});
+window.addEventListener("popstate", restore);
+retry.addEventListener("click", restore);
 list.addEventListener("click", event => handleCatalogClick(event, list, favorites, favoriteIds));
-void loadCatalog(restoreFilters(form, new URLSearchParams(location.search)));
+restore();
 //# sourceMappingURL=main.js.map
