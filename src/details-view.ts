@@ -1,0 +1,64 @@
+import { renderDetails, renderRelated } from "./details.js";
+import { requireElement } from "./dom.js";
+import { setupFeedback } from "./feedback.js";
+import { describeError, type LoadState } from "./load-state.js";
+import { NotFoundError } from "./errors.js";
+import type { BreedService } from "./breed-service.js";
+import { loadDetails, type DetailsData } from "./details-loader.js";
+
+type DetailsState = Exclude<LoadState<DetailsData>, { status: "empty" }>
+  | { status: "not-found"; id: string | null };
+
+export function renderDetailsState(state: DetailsState): void {
+  const status = requireElement(document, "#details-status", HTMLElement);
+  const error = requireElement(document, "#details-error", HTMLElement);
+  const template = requireElement(document, "#details-template", HTMLTemplateElement);
+  const heading = requireElement(document, "h1", HTMLHeadingElement);
+  const crumb = requireElement(document, '.breadcrumbs [aria-current="page"]', HTMLElement);
+  error.hidden = state.status !== "error";
+  status.hidden = state.status !== "loading";
+  switch (state.status) {
+    case "loading":
+      status.textContent = "Завантаження…";
+      return;
+    case "not-found":
+      renderDetails(state, template, heading, crumb);
+      return;
+    case "error":
+      requireElement(error, "p", HTMLElement).textContent = state.message;
+      requireElement(error, "button", HTMLButtonElement).hidden = state.canRetry === false;
+      return;
+    case "success": {
+      const { item } = state.data;
+      renderDetails({ status: "found", item }, template, heading, crumb);
+      renderRelated(state.data);
+      setupFeedback(requireElement(document, "#review-form", HTMLFormElement), item.id);
+      requireElement(document, "#review", HTMLElement).hidden = false;
+      const back = requireElement(document, "#back-to-card", HTMLAnchorElement);
+      back.href = `./index.html#${encodeURIComponent(item.id)}`;
+      back.hidden = false;
+      if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      return;
+    }
+    default:
+      state satisfies never;
+  }
+}
+
+export async function showDetails(service: BreedService, id: string | null): Promise<void> {
+  renderDetailsState({ status: "loading" });
+  let data: DetailsData;
+  try {
+    if (id === null || id === "") throw new NotFoundError("");
+    data = await loadDetails(service, id);
+  } catch (error) {
+    if (error instanceof NotFoundError) {
+      renderDetailsState({ status: "not-found", id });
+    } else {
+      console.error(error);
+      renderDetailsState({ status: "error", ...describeError(error) });
+    }
+    return;
+  }
+  renderDetailsState({ status: "success", data });
+}

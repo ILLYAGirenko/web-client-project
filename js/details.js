@@ -1,7 +1,4 @@
 import { createCard } from "./card.js";
-import { loadDetails } from "./details-loader.js";
-import { NotFoundError } from "./errors.js";
-import { setupFeedback } from "./feedback.js";
 import { fillBreed, requireElement } from "./dom.js";
 function renderStats(body, stats) {
     const doc = body.ownerDocument;
@@ -22,11 +19,11 @@ function renderStats(body, stats) {
 export function renderDetails(result, template, heading, crumb) {
     const item = result.status === "found" ? result.item : undefined;
     const doc = template.ownerDocument;
-    const title = item?.title ?? "Позицію не знайдено";
+    const title = item?.title ?? "Породу не знайдено";
     doc.title = `${title} — ЛапаДовідник`;
     heading.textContent = title;
     crumb.textContent = title;
-    if (!item) {
+    if (item === undefined) {
         const link = doc.createElement("a");
         link.href = "./index.html#catalog";
         link.textContent = "Повернутися до каталогу";
@@ -48,7 +45,7 @@ export function renderDetails(result, template, heading, crumb) {
     renderStats(requireElement(content, "tbody", HTMLTableSectionElement), item.stats);
     template.replaceWith(content);
 }
-function renderRelated({ tips, similar }) {
+export function renderRelated({ tips, similar }) {
     const list = requireElement(document, "#tips ul", HTMLUListElement);
     if (tips === null || tips.length === 0) {
         const message = document.createElement("p");
@@ -73,43 +70,6 @@ function renderRelated({ tips, similar }) {
         const empty = document.createElement("li");
         empty.textContent = "Інших порід цієї групи немає.";
         cards.append(empty);
-    }
-}
-export async function showDetails(service, id) {
-    const start = performance.now();
-    const status = requireElement(document, "#details-status", HTMLElement);
-    const template = requireElement(document, "#details-template", HTMLTemplateElement);
-    const heading = requireElement(document, "h1", HTMLHeadingElement);
-    const crumb = requireElement(document, '.breadcrumbs [aria-current="page"]', HTMLElement);
-    status.textContent = "Завантаження…";
-    try {
-        if (id === null)
-            throw new NotFoundError("");
-        const data = await loadDetails(service, id);
-        renderDetails({ status: "found", item: data.item }, template, heading, crumb);
-        renderRelated(data);
-        setupFeedback(requireElement(document, "#review-form", HTMLFormElement), data.item.id);
-        requireElement(document, "#review", HTMLElement).hidden = false;
-        const back = requireElement(document, "#back-to-card", HTMLAnchorElement);
-        back.href = `./index.html#${encodeURIComponent(data.item.id)}`;
-        back.hidden = false;
-        status.remove();
-        if (location.hash)
-            document.getElementById(location.hash.slice(1))?.scrollIntoView();
-    }
-    catch (error) {
-        if (error instanceof NotFoundError) {
-            renderDetails({ status: "not-found", id }, template, heading, crumb);
-            status.remove();
-        }
-        else {
-            console.error(error);
-            status.classList.add("load-error");
-            status.textContent = "Не вдалося завантажити дані породи. Спробуйте ще раз.";
-        }
-    }
-    finally {
-        console.log(`Завантаження деталей — ${Math.round(performance.now() - start)} мс`);
     }
 }
 //# sourceMappingURL=details.js.map
