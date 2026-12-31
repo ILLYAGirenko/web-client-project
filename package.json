@@ -6,9 +6,12 @@
     "build": "tsc",
     "watch": "tsc --watch",
     "typecheck": "tsc --noEmit",
-    "checks": "npm run build && node js/checks.js"
+    "checks": "npm run build && node js/checks.js",
+    "api": "json-server api/db.json --host 127.0.0.1 --port 3000",
+    "api:reset": "node scripts/reset-db.mjs"
   },
   "devDependencies": {
+    "json-server": "1.0.0-beta.15",
     "typescript": "7.1.2"
   }
 }
