@@ -63,7 +63,11 @@
   li::marker { color: var(--accent); }
   mark { background: var(--sand); color: var(--text); }
   a { color: var(--accent); text-underline-offset: 0.2em; }
-  a:hover { color: var(--hover); }
+  :where(a[href]:not([hidden]), summary) { display: inline-block; min-inline-size: 24px; min-block-size: 24px; }
+  summary { display: list-item; }
+  @media (hover: hover) {
+    a:hover { color: var(--hover); }
+  }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   figure { margin-inline: 0; }
   img, video { display: block; border-radius: var(--radius); }
@@ -265,7 +269,9 @@
     color: var(--on-accent);
   }
 
-  .chips label:hover { box-shadow: 0 0 0 2px var(--hover); }
+  @media (hover: hover) {
+    .chips label:hover { box-shadow: 0 0 0 2px var(--hover); }
+  }
   .chips input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 3px; }
 
   .load-error { color: var(--error); font-weight: 600; }
@@ -551,7 +557,18 @@
     gap: var(--space-s);
   }
 
-  .choice input { flex: none; margin: 0; }
+  .field-grid button { max-inline-size: 100%; white-space: normal; }
+  .choice input { flex: none; margin: 0; inline-size: 24px; block-size: 24px; }
+  .choice label { min-inline-size: 24px; min-block-size: 24px; }
+  @media (pointer: coarse) {
+    .chips input + label, .main-nav a, .breed-card a, .choice label {
+      display: inline-flex;
+      align-items: center;
+    }
+    .chips label, .main-nav a, .breed-card a, .choice label, button, #pagination a {
+      min-block-size: 2.75rem;
+    }
+  }
   .choice label { margin: 0; }
   .ratings { gap: var(--space-m); }
 
@@ -588,8 +605,10 @@
   }
 
   button[type="reset"] { background: var(--surface); color: var(--accent); }
-  button:hover { background: var(--hover); border-color: var(--hover); color: var(--on-accent); }
-  button[type="reset"]:hover { background: var(--sage); color: var(--text); }
+  @media (hover: hover) {
+    button:hover { background: var(--hover); border-color: var(--hover); color: var(--on-accent); }
+    button[type="reset"]:hover { background: var(--sage); color: var(--text); }
+  }
 }
 
 @layer utilities {
@@ -648,10 +667,13 @@
     border-radius: var(--radius);
     background: var(--surface);
   }
-  #pagination [aria-current="page"], #pagination a:hover {
+  #pagination [aria-current="page"] {
     color: var(--on-accent);
     background: var(--accent);
     text-decoration: none;
+  }
+  @media (hover: hover) {
+    #pagination a:hover { color: var(--on-accent); background: var(--accent); }
   }
   .field-grid[hidden], #notice:empty, #save-status:empty { display: none; }
   #notice:not(:empty) {
@@ -661,7 +683,9 @@
   }
   button:disabled { opacity: 0.65; cursor: wait; }
   button.danger { background: var(--surface); color: var(--error); border-color: currentColor; }
-  button.danger:hover { background: var(--clay); }
+  @media (hover: hover) {
+    button.danger:hover { background: var(--clay); }
+  }
   #delete-dialog {
     max-inline-size: min(28rem, 92vw);
     color: var(--text);
