@@ -17,6 +17,19 @@ export const DEFAULT_MOCK_OPTIONS: MockOptions = {
   minDelay: 300, maxDelay: 1200, failureRate: 0, random: Math.random,
 };
 
+export function readMockOptions(search: string): MockOptions {
+  const params = new URLSearchParams(search);
+  const options = { ...DEFAULT_MOCK_OPTIONS };
+  const ms = Number(params.get("delay")?.trim() || NaN);
+  const rate = Number(params.get("failureRate")?.trim() || NaN);
+  if (Number.isInteger(ms) && ms >= 0 && ms <= 2147483647) {
+    options.minDelay = ms;
+    options.maxDelay = ms;
+  }
+  if (rate >= 0 && rate <= 1) options.failureRate = rate;
+  return options;
+}
+
 export function createMockService(options: Partial<MockOptions> = {}): BreedService {
   const { minDelay, maxDelay, random, failureRate } = { ...DEFAULT_MOCK_OPTIONS, ...options };
   async function request<T>(read: () => T, signal?: AbortSignal): Promise<T> {

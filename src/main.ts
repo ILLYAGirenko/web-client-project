@@ -1,4 +1,4 @@
-import { createMockService } from "./mock-service.js";
+import { createMockService, readMockOptions } from "./mock-service.js";
 import { createCatalogLoader } from "./catalog-loader.js";
 import { requireElement } from "./dom.js";
 import { handleCatalogClick } from "./actions.js";
@@ -14,7 +14,7 @@ const form = requireElement(document, "#catalog-filters", HTMLFormElement);
 const panel = requireElement(document, "#catalog-stats", HTMLElement);
 const favoriteIds = new Set<string>();
 const status = requireElement(document, "#catalog-status", HTMLElement);
-const service = createMockService();
+const service = createMockService(readMockOptions(location.search));
 const { loadCatalog, cancel } = createCatalogLoader(service, {
   list, template, count, form, panel, status, favoriteIds,
 });
