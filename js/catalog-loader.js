@@ -1,10 +1,13 @@
 import { applyFilters } from "./collection.js";
+import { createLatestRequest, withTimeout } from "./latest-request.js";
+import { isAbortError } from "./errors.js";
 import { updateUrl } from "./filters.js";
 import { pluralize } from "./format.js";
 import { renderCatalog } from "./catalog.js";
 import { renderStats } from "./stats.js";
 import { requireElement } from "./dom.js";
 export function createCatalogLoader(service, view) {
+    const latest = createLatestRequest();
     const { list, template, count, form, panel, status, favoriteIds } = view;
     let initialAnchor = location.hash.slice(1);
     async function loadCatalog(state) {
@@ -17,7 +20,7 @@ export function createCatalogLoader(service, view) {
         panel.hidden = true;
         try {
             updateUrl(state);
-            const data = query ? await service.searchItems(query) : await service.getItems();
+            const data = await latest.run(signal => withTimeout(timed => query ? service.searchItems(query, timed) : service.getItems(timed), signal));
             const items = applyFilters(data, { ...state, q: "" });
             const category = requireElement(form, "#size-" + (state.category || "all"), HTMLInputElement);
             renderCatalog(items, list, template, {
@@ -36,12 +39,16 @@ export function createCatalogLoader(service, view) {
             }
         }
         catch (error) {
+            if (isAbortError(error))
+                return;
             console.error(error);
             status.classList.add("load-error");
-            status.textContent = "Не вдалося завантажити каталог. Спробуйте ще раз.";
+            status.textContent = error instanceof Error && error.name === "TimeoutError"
+                ? "Час очікування вичерпано. Спробуйте ще раз."
+                : "Не вдалося завантажити каталог. Спробуйте ще раз.";
         }
         list.removeAttribute("aria-busy");
     }
-    return { loadCatalog };
+    return { loadCatalog, cancel: latest.cancel };
 }
 //# sourceMappingURL=catalog-loader.js.map

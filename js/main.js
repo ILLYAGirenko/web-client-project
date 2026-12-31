@@ -14,7 +14,7 @@ const panel = requireElement(document, "#catalog-stats", HTMLElement);
 const favoriteIds = new Set();
 const status = requireElement(document, "#catalog-status", HTMLElement);
 const service = createMockService();
-const { loadCatalog } = createCatalogLoader(service, {
+const { loadCatalog, cancel } = createCatalogLoader(service, {
     list, template, count, form, panel, status, favoriteIds,
 });
 function applyForm() {
@@ -24,6 +24,7 @@ function applyForm() {
 const delayedSearch = debounce(applyForm, 250);
 form.addEventListener("input", event => {
     if (event.target instanceof HTMLInputElement && event.target.name === "q") {
+        cancel();
         delayedSearch();
     }
 });
