@@ -1,12 +1,10 @@
-import { breeds } from "./data.js";
+import { createMockService } from "./mock-service.js";
+import { createCatalogLoader } from "./catalog-loader.js";
 import { requireElement } from "./dom.js";
-import { renderCatalog } from "./catalog.js";
 import { handleCatalogClick } from "./actions.js";
-import { applyFilters } from "./collection.js";
 import { DEFAULT_STATE } from "./types/filter-state.js";
-import { readFilterState, restoreFilters, updateUrl } from "./filters.js";
+import { readFilterState, restoreFilters } from "./filters.js";
 import { debounce } from "./debounce.js";
-import { renderStats } from "./stats.js";
 
 const list = requireElement(document, "#breed-list", HTMLUListElement);
 const template = requireElement(document, "#breed-template", HTMLTemplateElement);
@@ -15,31 +13,22 @@ const count = requireElement(document, "#catalog-count", HTMLDataElement);
 const form = requireElement(document, "#catalog-filters", HTMLFormElement);
 const panel = requireElement(document, "#catalog-stats", HTMLElement);
 const favoriteIds = new Set<string>();
-let state = restoreFilters(form, new URLSearchParams(location.search));
+const status = requireElement(document, "#catalog-status", HTMLElement);
+const service = createMockService();
+const { loadCatalog } = createCatalogLoader(service, {
+  list, template, count, form, panel, status, favoriteIds,
+});
 
-function updatePage() {
-  const items = applyFilters(breeds, state);
-  const category = requireElement(form, "#size-" + (state.category || "all"), HTMLInputElement);
-  count.value = String(renderCatalog(items, list, template, {
-    query: state.q,
-    category: category.labels?.[0]?.textContent ?? "",
-    hasData: breeds.length > 0,
-    favoriteIds,
-  }));
-  count.textContent = count.value;
-  renderStats(panel, items);
-  updateUrl(state);
-}
-
-function applyForm() {
+function applyForm(): void {
   delayedSearch.cancel();
-  state = readFilterState(new FormData(form));
-  updatePage();
+  void loadCatalog(readFilterState(new FormData(form)));
 }
 
 const delayedSearch = debounce(applyForm, 250);
 form.addEventListener("input", event => {
-  if (event.target instanceof HTMLInputElement && event.target.name === "q") delayedSearch();
+  if (event.target instanceof HTMLInputElement && event.target.name === "q") {
+    delayedSearch();
+  }
 });
 form.addEventListener("change", event => {
   if ((event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) &&
@@ -52,8 +41,7 @@ form.addEventListener("submit", event => {
 form.addEventListener("reset", () => {
   delayedSearch.cancel();
   if (list.contains(document.activeElement)) requireElement(form, "#search-input", HTMLInputElement).focus();
-  state = DEFAULT_STATE;
-  updatePage();
+  void loadCatalog(DEFAULT_STATE);
 });
 list.addEventListener("click", event => handleCatalogClick(event, list, favorites, favoriteIds));
-updatePage();
+void loadCatalog(restoreFilters(form, new URLSearchParams(location.search)));

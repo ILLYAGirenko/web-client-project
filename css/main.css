@@ -229,6 +229,9 @@
   .chips label:hover { box-shadow: 0 0 0 2px var(--hover); }
   .chips input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 3px; }
 
+  .load-error { color: var(--error); font-weight: 600; }
+  .catalog-summary [hidden], .catalog-stats[hidden],
+  #catalog:has(.catalog-stats[hidden]) > h3 { display: none; }
   .catalog-stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
